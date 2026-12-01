@@ -16,7 +16,7 @@
   :root {
     color-scheme: light;
     --cream: #FDFBFE;
-    --card: #FFFFFF;
+    --card: #FFF9EC;
     --line: #E7D9F2;
     --line-strong: #DAC3ED;
     --ink: #5B4B7A;
@@ -276,6 +276,23 @@
     color: #8A5A2B;
   }
   .collapse-btn.collapsed { opacity: 1; }
+  #recipeSelectBtn, #recipeTabSelectBtn, #loafQtyBox {
+    position: relative;
+    background: linear-gradient(180deg, #FDF0DD 0%, #F7E2CB 55%, #F0D2AF 100%) !important;
+    border: 1px solid #E0BE92 !important; color: var(--ink);
+    box-shadow: 0 4px 0 #C9A271, 0 7px 10px rgba(110,80,40,0.2), inset 0 1px 0 rgba(255,255,255,0.9);
+    text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+  }
+  #loafQtyBox { background: linear-gradient(180deg, #FBF3D2 0%, #F5E8BE 55%, #EBD998 100%) !important; border-color: #DCC77F !important; box-shadow: 0 4px 0 #BFA758, 0 7px 10px rgba(110,90,30,0.2), inset 0 1px 0 rgba(255,255,255,0.9); }
+  #recipeSelectBtn, #recipeTabSelectBtn { top: 0; transition: top .08s ease, box-shadow .08s ease; }
+  #recipeSelectBtn:active { transform: none; top: 3px; box-shadow: 0 1px 0 #C9A271, 0 2px 4px rgba(110,80,40,0.2), inset 0 1px 0 rgba(255,255,255,0.7); }
+  #loafQtyBox .stepper-btn {
+    background: radial-gradient(circle at 35% 28%, #FFFFFF 0%, #F6EBDD 55%, #E4CDAE 100%) !important;
+    border: 1px solid #D2B48A !important; color: #8A5A2B !important;
+    box-shadow: 0 3px 0 #B9946A, 0 4px 6px rgba(110,80,40,0.28), inset 0 1px 1px rgba(255,255,255,0.95);
+    position: relative; top: 0;
+  }
+  #loafQtyBox .stepper-btn:active { transform: none; top: 2px; box-shadow: 0 1px 0 #B9946A, inset 0 1px 1px rgba(255,255,255,0.8); }
   button.collapse-btn { position: relative; top: 0; }
   button.collapse-btn:active { top: 2px; box-shadow: 0 1px 0 #B9946A, 0 2px 3px rgba(110,80,40,0.25), inset 0 1px 1px rgba(255,255,255,0.8); }
   #phaseBody { display: flex; flex-direction: column; gap: 12px; }
@@ -480,6 +497,100 @@
   .dropbox[open] > summary .dropbox-chevron { transform: rotate(90deg); }
   .dropbox > summary:hover { color: var(--ink); }
   .dropbox-body { padding: 0 14px 14px; }
+  .donebig, .btn-row .donebig {
+    display: flex !important; align-items: center; justify-content: center; gap: 12px; width: 100%; padding: 10px 14px !important; border-radius: 18px;
+    border: 1px solid var(--tink, #5E8F5A); background: linear-gradient(180deg, var(--tb1, #A9D89C), var(--tb2, #7DB872)); color: #3B2F22; font-size: 18px !important;
+    box-shadow: 0 5px 0 var(--tedge, #3F6E3B), 0 9px 12px rgba(60,40,20,0.2), inset 0 1px 0 rgba(255,255,255,0.55);
+    text-shadow: none;
+    position: relative; top: 0; cursor: pointer; font-family: inherit; flex: 1;
+    transition: top .08s ease, box-shadow .08s ease;
+  }
+  .donebig:active { transform: none; top: 3px; box-shadow: 0 2px 0 var(--tedge, #3F6E3B), inset 0 1px 0 rgba(255,255,255,0.5); }
+  .donebig .tb-text { display: flex; flex-direction: column; align-items: flex-start; }
+  .donebig .tb-text b { font-size: 18px; font-weight: 800; line-height: 1.15; }
+  .donebig .tb-text small { font-size: 11.5px; font-weight: 600; opacity: .9; }
+  .donebig .tb-text small:empty { display: none; }
+  .donebig.isdone { background: linear-gradient(180deg, #FFFDF6 0%, #F3E5C9 100%); border-color: #D2B48A; color: var(--ink); text-shadow: none; box-shadow: 0 5px 0 #B9946A, 0 9px 12px rgba(90,58,26,0.2), inset 0 1px 0 #fff; }
+  /* tinted windows: solid pills + muted text follow the window color; Loaf Weight tiles */
+  .tinted .pill.solid {
+    background: linear-gradient(180deg, var(--tb1, #F2B0DA), var(--tb2, #E091C7)); border-color: var(--tink, #C0629F); color: #3B2F22; text-shadow: none;
+    box-shadow: 0 3px 0 var(--tedge, #A94E8C), 0 6px 10px rgba(60,40,20,0.2), inset 0 1px 0 rgba(255,255,255,0.55);
+  }
+  .tinted .pill.solid:active { box-shadow: 0 1px 0 var(--tedge, #A94E8C), inset 0 1px 0 rgba(255,255,255,0.5); }
+  .tinted [style*="color:var(--muted)"], .tinted .ingredients-title { color: color-mix(in srgb, var(--tink, #6b5a8a) 65%, #3B2F22) !important; }
+  .tinted [style*="color:var(--muted-light)"] { color: color-mix(in srgb, var(--tink, #6b5a8a) 55%, #5B4B7A) !important; }
+  .lw-tile { box-shadow: 0 3px 0 rgba(90,58,26,0.25), inset 0 1px 0 rgba(255,255,255,0.8); }
+  .lw-old { background: linear-gradient(180deg, #FFFDF6, #FBF3DD); border: 1px solid rgba(0,0,0,0.07); }
+  .lw-new { background: linear-gradient(180deg, var(--tb1), var(--tb2)); border: 1px solid var(--tink); box-shadow: 0 3px 0 var(--tedge), inset 0 1px 0 rgba(255,255,255,0.55); }
+  .lw-new input::placeholder { color: rgba(30,23,16,0.45); }
+  #tab-loafweight h1 .h1-ico { display: inline-flex; vertical-align: middle; margin-right: 8px; width: 44px; height: 44px; }
+  #tab-loafweight h1 .h1-ico svg { width: 44px; height: 44px; overflow: visible; }
+  .ddt-card input, .lw-card input:not(#loafCalcNewTotal) { background: #FFFDF6; }
+  #tab-ddt h1 .h1-ico { display: inline-flex; vertical-align: middle; margin-right: 8px; width: 44px; height: 44px; }
+  #tab-ddt h1 .h1-ico svg { width: 44px; height: 44px; overflow: visible; }
+  .timerbig {
+    display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 18px;
+    border: 1px solid var(--tink, #C0629F); color: #3B2F22;
+    background: linear-gradient(180deg, var(--tb1, #F9D3E9), var(--tb2, #EFA9D2));
+    box-shadow: 0 5px 0 var(--tedge, #A94E8C), 0 9px 12px rgba(60,40,20,0.2), inset 0 1px 0 rgba(255,255,255,0.55);
+    position: relative; top: 0; cursor: pointer; text-align: left; font-family: inherit;
+    transition: top .08s ease, box-shadow .08s ease;
+  }
+  .timerbig:active { transform: none; top: 3px; box-shadow: 0 2px 0 var(--tedge, #A94E8C), inset 0 1px 0 rgba(255,255,255,0.5); }
+  .timerbig .tb-ico { flex-shrink: 0; }
+  .timerbig .tb-ico circle:nth-of-type(1), .timerbig .tb-ico rect { fill: var(--tink, #B3712F); }
+  .timerbig .tb-ico g { stroke: var(--tink, #B3712F); }
+  .timerbig .tb-text { display: flex; flex-direction: column; min-width: 0; }
+  .timerbig .tb-text b { white-space: nowrap; font-size: 17px; font-weight: 800; line-height: 1.15; }
+  .timerbig .tb-text small { font-size: 11.5px; font-weight: 700; opacity: .75; }
+  .timerbig .tb-text small:empty { display: none; }
+  .timerbig .tb-disp { margin-left: auto; background: linear-gradient(180deg, #FFFDF6, #FBF3DD); color: #1E1710; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 16px; font-weight: 800; padding: 6px 8px; border-radius: 10px; box-shadow: inset 0 2px 3px rgba(0,0,0,0.2), 0 1px 0 rgba(255,255,255,0.6); border: 1px solid rgba(0,0,0,0.07); letter-spacing: .04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  /* ===== App-wide warm theme: cards, windows, boxes, buttons ===== */
+  .card, .recipe-phase-card {
+    background: linear-gradient(180deg, #FFFCF4 0%, #FBF0DA 100%);
+    border: 1px solid #E6CFA0;
+    box-shadow: 0 4px 0 #D9BE8C, 0 8px 14px rgba(110,80,40,0.16), inset 0 1px 0 rgba(255,255,255,0.9);
+  }
+  .card .card, .card .recipe-phase-card, .recipe-phase-card .card { box-shadow: inset 0 1px 0 rgba(255,255,255,0.8); }
+  .tinted.card, .tinted.recipe-phase-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 55%), var(--tint-bg) !important;
+    border: 1px solid var(--tint-border);
+    box-shadow: 0 4px 0 color-mix(in srgb, var(--tint-border) 70%, #6b5a4a), 0 8px 14px rgba(110,80,40,0.16), inset 0 1px 0 rgba(255,255,255,0.85);
+  }
+  .tinted .card, .tinted .recipe-phase-card { box-shadow: none; }
+  .ingredients-box, .fold-box { background: rgba(255,255,255,0.45); border: 1px solid rgba(180,140,80,0.25); }
+  .stepper-btn, .x-btn {
+    background: radial-gradient(circle at 35% 28%, #FFFFFF 0%, #F6EBDD 55%, #E4CDAE 100%);
+    border: 1px solid #D2B48A; color: #8A5A2B;
+    box-shadow: 0 3px 0 #B9946A, 0 4px 6px rgba(110,80,40,0.28), inset 0 1px 1px rgba(255,255,255,0.95);
+    position: relative; top: 0;
+  }
+  .stepper-btn:active, .x-btn:active { top: 2px; box-shadow: 0 1px 0 #B9946A, inset 0 1px 1px rgba(255,255,255,0.8); }
+  button[style*="var(--card)"] {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F6EBDD 100%) !important;
+    border-color: #D9BE8C !important;
+    box-shadow: 0 3px 0 #C9A271, 0 5px 8px rgba(110,80,40,0.2), inset 0 1px 0 rgba(255,255,255,0.9) !important;
+    position: relative; top: 0;
+  }
+  button[style*="var(--card)"]:active { top: 2px; box-shadow: 0 1px 0 #C9A271, inset 0 1px 0 rgba(255,255,255,0.7) !important; transform: none; }
+  /* 3D, colored dropboxes (Progress, Notes) */
+  .dropbox {
+    --tint-bg:#E3EBCB; --tint-border:#C6D3A0; --tint-edge:#9FB06A;
+    overflow: visible; position: relative; top: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 55%), var(--tint-bg);
+    border: 1px solid var(--tint-border);
+    box-shadow: 0 4px 0 var(--tint-edge), 0 7px 10px rgba(110,80,40,0.16), inset 0 1px 0 rgba(255,255,255,0.85);
+  }
+  .dropbox:has(#notes) { --tint-bg:#E4DEEC; --tint-border:#C6BBD6; --tint-edge:#A597BF; }
+  .dropbox > summary { color: var(--ink); border-radius: 16px; }
+  .dropbox > summary .dropbox-chevron {
+    display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 28%, #FFFFFF 0%, #F6EBDD 55%, #E4CDAE 100%);
+    border: 1px solid #D2B48A; color: #8A5A2B; font-size: 13px;
+    box-shadow: 0 3px 0 #B9946A, 0 4px 6px rgba(110,80,40,0.28), inset 0 1px 1px rgba(255,255,255,0.95);
+  }
+  .dropbox:not([open]):active { top: 3px; box-shadow: 0 1px 0 var(--tint-edge), inset 0 1px 0 rgba(255,255,255,0.6); }
+  .dropbox .dropbox-body { padding-top: 4px; }
 
   .section-label::before {
     content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
@@ -945,7 +1056,7 @@
           </button>
           <div id="recipeDropdownPanel" class="card" style="display:none; position:absolute; top:calc(100% + 6px); left:0; right:auto; z-index:60; min-width:220px; max-width:min(320px, 92vw); padding:10px; gap:4px; box-shadow: var(--shadow-lg);"></div>
         </div>
-        <div style="display:inline-flex; align-items:center; gap:4px; flex:0 0 auto; background:var(--cyan-bg); border:1px solid var(--cyan); border-radius:999px; padding:8px 8px 8px 12px;">
+        <div id="loafQtyBox" style="display:inline-flex; align-items:center; gap:4px; flex:0 0 auto; background:var(--cyan-bg); border:1px solid var(--cyan); border-radius:999px; padding:8px 8px 8px 12px;">
           <span style="font-size:15px; font-weight:700; color:var(--ink); white-space:nowrap;">Qty</span>
           <button type="button" id="loafQtyMinusBtn" class="stepper-btn" style="width:28px; height:28px; font-size:16px;">&#8722;</button>
           <span id="loafQtyDisplay" class="serif" style="font-size:18px; min-width:18px; text-align:center;">1</span>
@@ -980,7 +1091,7 @@
 
     <div style="height:1px; background:var(--line); margin:8px 4px 0;"></div>
 
-    <button type="button" id="openSaveBtn" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:2px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.25</button>
+    <button type="button" id="openSaveBtn" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:2px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.33</button>
   </div>
 
   <!-- RECIPE TAB -->
@@ -1003,12 +1114,12 @@
       <p class="subtitle" id="recipeTabSubtitle" style="margin:8px 0 0;">All the ingredients for your current recipe, in one place. Edit here or on the Bake tab &mdash; both stay in sync.</p>
     </div>
     <div id="recipeTabBody"></div>
-    <div class="recipe-phase-card">
+    <div class="recipe-phase-card tinted" style="--tint-bg:#F2E3C8; --tint-border:#DCC49A;">
       <p class="ingredients-title" style="margin:0 0 6px;">Notes</p>
       <textarea id="recipeNotesInput" placeholder="Anything you want to remember about this recipe&hellip;" style="width:100%; box-sizing:border-box; height:120px; max-height:220px; overflow-y:auto; resize:vertical; border-radius:12px; border:1px solid var(--line-strong); padding:10px 12px; font-size:15px; font-family:inherit; color:var(--ink); line-height:1.4;"></textarea>
     </div>
     <button type="button" id="recipeBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <button type="button" id="openSaveBtnRecipe" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.25</button>
+    <button type="button" id="openSaveBtnRecipe" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.33</button>
   </div>
 
   <!-- TESTIMONIALS TAB -->
@@ -1030,7 +1141,7 @@
       </label>
     </div>
     <button type="button" id="testimonialsBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <button type="button" id="openSaveBtnTestimonials" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.25</button>
+    <button type="button" id="openSaveBtnTestimonials" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.33</button>
   </div>
 
   <!-- CALCULATOR TAB -->
@@ -1043,7 +1154,7 @@
     </div>
     <p class="subtitle" style="margin:0;">Build the right amount of starter or levain for any recipe. Enter your hydration and inoculation percentages.</p>
 
-    <div class="recipe-phase-card">
+    <div class="recipe-phase-card tinted" style="--tint-bg:#F5E8BE; --tint-border:#E4D393;">
       <p class="ingredients-title" style="margin:0 0 4px;">Build Parameters</p>
 
       <div style="display:flex; flex-direction:column; gap:16px; margin-top:8px;">
@@ -1092,7 +1203,7 @@
       </div>
     </div>
 
-    <div class="recipe-phase-card">
+    <div class="recipe-phase-card tinted" style="--tint-bg:#F7E2CB; --tint-border:#E8C8A4;">
       <p class="ingredients-title" style="margin:0 0 10px;">Calculated Ingredients</p>
       <div style="display:flex; gap:8px;">
         <div style="flex:1; background:var(--accent-tint); border-radius:12px; padding:12px; text-align:center;">
@@ -1125,7 +1236,7 @@
       </div>
     </div>
 
-    <div class="recipe-phase-card" style="background:var(--accent-bg);">
+    <div class="recipe-phase-card tinted" style="--tint-bg:#EEDDE6; --tint-border:#D8BDCB;">
       <p class="ingredients-title" style="margin:0 0 10px;">&#9201; Est. Fermentation Time</p>
       <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
         <span style="font-size:13px; color:var(--muted);">Temp:</span>
@@ -1140,7 +1251,7 @@
     <button type="button" class="pill solid" id="levainCalcApplyBtn" style="width:100%; box-sizing:border-box; justify-content:center;">Use these amounts for Levain</button>
 
     <button type="button" id="calculatorBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <button type="button" id="openSaveBtnCalculator" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.25</button>
+    <button type="button" id="openSaveBtnCalculator" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.33</button>
   </div>
 
   <!-- DDT CALCULATOR TAB -->
@@ -1153,7 +1264,7 @@
     </div>
     <p class="subtitle" style="margin:0;">Calculate the water temperature you need to hit your target Desired Dough Temperature.</p>
 
-    <div class="recipe-phase-card">
+    <div class="recipe-phase-card tinted ddt-card" style="--tint-bg:#D8E4EA; --tint-border:#B2C8D4; --tb1:#B4D2E3; --tb2:#86B3CC; --tink:#3F7391; --tedge:#2F5972;">
       <p class="ingredients-title" style="margin:0 0 4px;">Desired Dough Temperature (DDT)</p>
       <p style="font-size:13px; color:var(--muted); margin:0 0 10px;">DDT &times; 4 = X &nbsp;&middot;&nbsp; Flour + Room + Starter + Friction = Y &nbsp;&middot;&nbsp; X &minus; Y = Water Temp. Machine friction factor is 0 when mixing by hand.</p>
       <div style="display:flex; flex-direction:column; gap:10px;">
@@ -1178,7 +1289,7 @@
           <input type="number" id="ddtFriction" inputmode="decimal" value="20" style="border-radius:10px; border:1px solid var(--line-strong); padding:8px 10px; font-size:16px; font-family:inherit; color:var(--ink);" />
           <span style="font-size:12px; color:var(--muted-light);">Ooni Halo Pro spiral mixer: 20&deg;F.</span>
         </label>
-        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--ink); color:#FBF3E9; border-radius:12px; padding:12px 16px; font-weight:700;">
+        <div class="lw-tile lw-new" style="display:flex; justify-content:space-between; align-items:center; color:#1E1710; border-radius:14px; padding:12px 16px; font-weight:800;">
           <span>Water Temp Needed</span>
           <span id="ddtWaterTempOut">--&deg;F</span>
         </div>
@@ -1187,7 +1298,7 @@
     </div>
 
     <button type="button" id="ddtBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <button type="button" id="openSaveBtnDDT" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.25</button>
+    <button type="button" id="openSaveBtnDDT" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.33</button>
   </div>
 
   <!-- LOAF WEIGHT CALCULATOR TAB -->
@@ -1200,15 +1311,15 @@
     </div>
     <p class="subtitle" style="margin:0;">Scale any recipe to a new total dough weight, keeping the same baker's percentages &mdash; the "New ÷ Old" method.</p>
 
-    <div class="recipe-phase-card">
+    <div class="recipe-phase-card tinted lw-card" style="--tint-bg:#F6DDD3; --tint-border:#E6BFB0; --tb1:#F8C9BA; --tb2:#EBA290; --tink:#B96B55; --tedge:#9B4F3B;">
       <div style="display:flex; gap:8px; margin-bottom:4px;">
-        <div style="flex:1; background:var(--accent-tint); border-radius:12px; padding:10px; text-align:center;">
+        <div class="lw-tile lw-old" style="flex:1; border-radius:14px; padding:10px; text-align:center;">
           <p style="margin:0; font-size:11px; letter-spacing:0.05em; text-transform:uppercase; color:var(--muted);">Old Total</p>
           <p id="loafCalcCurrentTotal" style="margin:4px 0 0; font-size:19px; font-weight:700; color:var(--ink);">0g</p>
         </div>
-        <div style="flex:1; background:var(--accent); border-radius:12px; padding:10px; text-align:center;">
-          <p style="margin:0; font-size:11px; letter-spacing:0.05em; text-transform:uppercase; color:#FBF3E9;">New Total</p>
-          <input type="number" id="loafCalcNewTotal" inputmode="decimal" placeholder="0" style="width:100%; box-sizing:border-box; text-align:center; font-size:19px; font-weight:700; border:none; background:transparent; color:#FBF3E9; font-family:inherit; padding:4px 0 0;" />
+        <div class="lw-tile lw-new" style="flex:1; border-radius:14px; padding:10px; text-align:center;">
+          <p style="margin:0; font-size:11px; letter-spacing:0.05em; text-transform:uppercase; color:#3B2F22;">New Total</p>
+          <input type="number" id="loafCalcNewTotal" inputmode="decimal" placeholder="0" style="width:100%; box-sizing:border-box; text-align:center; font-size:19px; font-weight:700; border:none; background:transparent; color:#1E1710; font-family:inherit; padding:4px 0 0;" />
         </div>
       </div>
       <p id="loafCalcRatioNote" style="font-size:12px; color:var(--muted-light); margin:0 0 10px; text-align:center;"></p>
@@ -1228,7 +1339,7 @@
     </div>
 
     <button type="button" id="loafWeightBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <button type="button" id="openSaveBtnLoafWeight" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.25</button>
+    <button type="button" id="openSaveBtnLoafWeight" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.33</button>
   </div>
 
   <nav class="tabbar">
@@ -1453,15 +1564,15 @@
   // Dough Temping Guide (approx. target % rise by dough temperature)
   // Pastel rainbow palette, applied in order down the phase list
   const RAINBOW_PALETTE = [
-    { bg: "#F6DDD3", border: "#E6BFB0", ink: "#C98A74" }, // blush
-    { bg: "#F7E2CB", border: "#E8C8A4", ink: "#C99A62" }, // peach
-    { bg: "#F5E8BE", border: "#E4D393", ink: "#B8A04A" }, // butter
-    { bg: "#E3EBCB", border: "#C6D3A0", ink: "#8FA25A" }, // sage
-    { bg: "#D6E8DB", border: "#B0CDB8", ink: "#6FA282" }, // mint
-    { bg: "#D8E4EA", border: "#B2C8D4", ink: "#6D97AB" }, // blue-gray
-    { bg: "#E4DEEC", border: "#C6BBD6", ink: "#9484B0" }, // lavender
-    { bg: "#EEDDE6", border: "#D8BDCB", ink: "#B88AA3" }, // mauve
-    { bg: "#F2E3C8", border: "#DCC49A", ink: "#B8975A" }, // wheat
+    { bg: "#F6DDD3", border: "#E6BFB0", ink: "#C98A74", b1: "#F8C9BA", b2: "#EBA290", tink: "#B96B55", tedge: "#9B4F3B" }, // blush
+    { bg: "#F7E2CB", border: "#E8C8A4", ink: "#C99A62", b1: "#F9D3A5", b2: "#EDB36F", tink: "#B67A2E", tedge: "#94601F" }, // peach
+    { bg: "#F5E8BE", border: "#E4D393", ink: "#B8A04A", b1: "#F6E08A", b2: "#E7C54F", tink: "#A88A18", tedge: "#85700F" }, // butter
+    { bg: "#E3EBCB", border: "#C6D3A0", ink: "#8FA25A", b1: "#CFE09B", b2: "#AFC768", tink: "#6F8A30", tedge: "#587021" }, // sage
+    { bg: "#D6E8DB", border: "#B0CDB8", ink: "#6FA282", b1: "#B3DCC1", b2: "#86C29C", tink: "#3F8A5E", tedge: "#2F6D49" }, // mint
+    { bg: "#D8E4EA", border: "#B2C8D4", ink: "#6D97AB", b1: "#B4D2E3", b2: "#86B3CC", tink: "#3F7391", tedge: "#2F5972" }, // blue-gray
+    { bg: "#E4DEEC", border: "#C6BBD6", ink: "#9484B0", b1: "#D3C6EA", b2: "#B3A0D6", tink: "#6B58A0", tedge: "#51417F" }, // lavender
+    { bg: "#EEDDE6", border: "#D8BDCB", ink: "#B88AA3", b1: "#EBC2D8", b2: "#D895BA", tink: "#A34F80", tedge: "#7F3B63" }, // mauve
+    { bg: "#F2E3C8", border: "#DCC49A", ink: "#B8975A", b1: "#EBD39A", b2: "#D9B86A", tink: "#9A7A2E", tedge: "#7A5F1E" }, // wheat
   ];
 
   const TEMP_RISE_CHART = [
@@ -2206,6 +2317,45 @@
     ).join('') + '</div>';
   }
 
+  function fmtElapsedHMS(ms) {
+    const s = Math.max(0, Math.floor(ms / 1000));
+    const hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60;
+    return hh + ":" + String(mm).padStart(2, "0") + ":" + String(ss).padStart(2, "0");
+  }
+  const TIMER_ICON_SVG = '<svg class="tb-ico" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect x="27" y="3" width="10" height="7" rx="2" fill="#C98A47"/><rect x="45" y="11" width="7" height="6" rx="2" fill="#C98A47" transform="rotate(40 48 14)"/><circle cx="32" cy="36" r="24" fill="#B3712F"/><circle cx="32" cy="36" r="20" fill="#FFF3DC"/><g stroke="#B3712F" stroke-width="2" stroke-linecap="round"><path d="M32 18v4M32 50v4M14 36h4M46 36h4"/></g><path d="M32 36V23" stroke="#5B4B7A" stroke-width="3" stroke-linecap="round"/><path d="M32 36l8 5" stroke="#E091C7" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="36" r="3" fill="#5B4B7A"/></svg>';
+  function timerBtnInner(startedAt) {
+    const since = startedAt ? "Since " + formatTimeInputDisplay(toTimeInputValue(new Date(startedAt))) : "";
+    return TIMER_ICON_SVG + '<span class="tb-text"><b>' + (startedAt ? "Stop Timer" : "Start Timer") + '</b><small>' + since + '</small></span><span class="tb-disp">' + (startedAt ? fmtElapsedHMS(Date.now() - startedAt) : "0:00:00") + '</span>';
+  }
+  const DONE_ICON_SVG = '<svg class="tb-ico" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="25" fill="#5E8F5A"/><circle cx="32" cy="32" r="23" fill="#8FC585"/><circle cx="32" cy="32" r="18" fill="#B6DEA8"/><path d="M21 33l8 8 15-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function doneBtnInner(completed) {
+    return DONE_ICON_SVG + '<span class="tb-text"><b>' + (completed ? "Mark Not Done" : "Mark Done") + '</b><small>' + (completed ? "Tap to undo" : "") + '</small></span>';
+  }
+  (function addPageHeaderIcons() {
+    [["tab-loafweight", "tabBtn_loafweight_7"], ["tab-ddt", "tabBtn_ddt_7"]].forEach(([panelId, btnId]) => {
+      try {
+        const h1 = document.querySelector("#" + panelId + " h1");
+        const svg = document.querySelector("#" + btnId + " .tabbtn-icon svg");
+        if (!h1 || !svg || h1.querySelector(".h1-ico")) return;
+        const sfx = "_h1";
+        const html = svg.outerHTML.replace(/id="([^"]+)"/g, 'id="$1' + sfx + '"').replace(/url\(#([^)]+)\)/g, "url(#$1" + sfx + ")").replace(/href="#([^"]+)"/g, 'href="#$1' + sfx + '"');
+        const span = document.createElement("span");
+        span.className = "h1-ico";
+        span.innerHTML = html;
+        h1.insertBefore(span, h1.firstChild);
+      } catch (e) {}
+    });
+  })();
+
+  function tickTimerButtons() {
+    document.querySelectorAll("button.timerbig[data-timer-start]").forEach((b) => {
+      const ts = Number(b.getAttribute("data-timer-start"));
+      const d = b.querySelector(".tb-disp");
+      if (ts && d) d.textContent = fmtElapsedHMS(Date.now() - ts);
+    });
+  }
+  setInterval(tickTimerButtons, 1000);
+
   function render() {
     el("sessionStatus").style.display = sessionStarted ? "block" : "none";
     el("loafQtyDisplay").textContent = loafMultiplier;
@@ -2241,7 +2391,7 @@
         ${tag}
         <span class="collapse-btn${p.open ? "" : " collapsed"}" style="pointer-events:none; width:32px; height:32px; font-size:16px;">&#127838;</span>
       </button>
-      <div class="card tinted" id="phasePanel-${p.key}" style="display:none; --tint-bg:${color.bg}; --tint-border:${color.border};"></div>`;
+      <div class="card tinted" id="phasePanel-${p.key}" style="display:none; --tint-bg:${color.bg}; --tint-border:${color.border}; --tb1:${color.b1}; --tb2:${color.b2}; --tink:${color.tink}; --tedge:${color.tedge};"></div>`;
       if (p.key === "bulk") {
         const foldColor = RAINBOW_PALETTE[colorIdx % RAINBOW_PALETTE.length];
         colorIdx++;
@@ -2260,7 +2410,7 @@
             ${foldsCompleted ? `<span class="check" style="color:${foldColor.border};">&#9829;</span>` : ""}
             <span class="collapse-btn" id="foldsToggleChevron" style="pointer-events:none; width:32px; height:32px; font-size:16px;">&#127838;</span>
           </button>
-          <div class="tinted" id="foldCardsContainer" style="display:none; margin-bottom:36px; --tint-bg:${foldColor.bg}; --tint-border:${foldColor.border};"></div>
+          <div class="tinted" id="foldCardsContainer" style="display:none; margin-bottom:36px; --tint-bg:${foldColor.bg}; --tint-border:${foldColor.border}; --tb1:${foldColor.b1}; --tb2:${foldColor.b2}; --tink:${foldColor.tink}; --tedge:${foldColor.tedge};"></div>
         `;
       }
       return rowHtml;
@@ -2289,7 +2439,7 @@
           ${bakeAllDone ? `<span class="check" style="color:${bakeColor.border};">&#9829;</span>` : ""}
           <span class="collapse-btn" id="bakeToggleChevron" style="pointer-events:none; width:32px; height:32px; font-size:16px;">&#127838;</span>
         </button>
-        <div class="tinted" id="bakeCardsContainer" style="display:none; --tint-bg:${bakeColor.bg}; --tint-border:${bakeColor.border};"></div>
+        <div class="tinted" id="bakeCardsContainer" style="display:none; --tint-bg:${bakeColor.bg}; --tint-border:${bakeColor.border}; --tb1:${bakeColor.b1}; --tb2:${bakeColor.b2}; --tink:${bakeColor.tink}; --tedge:${bakeColor.tedge};"></div>
       `;
     })() + (() => {
       const weightColor = RAINBOW_PALETTE[colorIdx % RAINBOW_PALETTE.length];
@@ -2550,7 +2700,7 @@
           <button class="stepper-btn" id="recipeAddInclusionBtn-${key}" type="button" title="Add inclusion">&#43;</button>
         </div>` : "";
       return `
-        <div class="recipe-phase-card">
+        <div class="recipe-phase-card tinted" style="--tint-bg:${RAINBOW_PALETTE[RECIPE_TAB_KEYS.indexOf(key) % RAINBOW_PALETTE.length].bg}; --tint-border:${RAINBOW_PALETTE[RECIPE_TAB_KEYS.indexOf(key) % RAINBOW_PALETTE.length].border};">
           <div class="recipe-phase-head">
             <span class="rp-icon">${phaseIco(key) || icon}</span>
             <p class="serif rp-title">${p.label}</p>
@@ -2773,10 +2923,7 @@
     const durationSeconds = durationBetweenTimes(p.startTime, p.endTime);
     panel.innerHTML = `
       <div class="ingredients-box">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%;">
-          <button type="button" data-role="phaseTimerBtn" class="pill ${p.timerStartedAt ? "solid" : ""}" style="font-size:14px; padding:9px 16px;">${p.timerStartedAt ? "\u25A0 Stop Timer" : "\u25B6 Start Timer"}</button>
-          <span style="font-size:12.5px; color:var(--muted); text-align:right;">${p.timerStartedAt ? "Running since " + formatTimeInputDisplay(toTimeInputValue(new Date(p.timerStartedAt))) : "Fills the times below \u2014 keeps counting if your phone sleeps"}</span>
-        </div>
+        <button type="button" data-role="phaseTimerBtn" class="timerbig ${p.timerStartedAt ? "running" : ""}" ${p.timerStartedAt ? `data-timer-start="${p.timerStartedAt}"` : ""}>${timerBtnInner(p.timerStartedAt)}</button>
         <div style="display:flex; gap:10px; width:100%;">
           <div style="display:flex; flex-direction:column; gap:6px; flex:1;">
             <label style="font-size:14px; font-weight:600; color:var(--ink);">Start time</label>
@@ -2886,7 +3033,7 @@
       </div>` : ""}
       ${p.doneNote ? `<p class="phase-sub" style="margin:0;">${p.doneNote}</p>` : ""}
       <div class="btn-row btn-row-compact">
-        <button class="pill solid" data-role="done">${p.completed ? "Mark Not Done" : "Mark Done"}</button>
+        <button class="donebig ${p.completed ? "isdone" : ""}" data-role="done">${doneBtnInner(p.completed)}</button>
       </div>
       <div data-role="banner"></div>
       ${(!BAKE_SUB_KEYS.includes(p.key) || p.key === "uncoveredBake" || (p.key === "coveredBake" && getFlatBakePreset())) ? `
@@ -3397,10 +3544,7 @@
         <p class="phase-sub" style="margin:0; font-style:italic;">&#128161; Enter when this fold's rest period started and ended (about 30 minutes), then log it.</p>
 
         <div class="ingredients-box">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%;">
-            <button type="button" data-role="foldsTimerBtn" class="pill ${foldsTimerStartedAt ? "solid" : ""}" style="font-size:14px; padding:9px 16px;">${foldsTimerStartedAt ? "\u25A0 Stop Timer" : "\u25B6 Start Timer"}</button>
-            <span style="font-size:12.5px; color:var(--muted); text-align:right;">${foldsTimerStartedAt ? "Running since " + formatTimeInputDisplay(toTimeInputValue(new Date(foldsTimerStartedAt))) : "Fills the times below \u2014 keeps counting if your phone sleeps"}</span>
-          </div>
+          <button type="button" data-role="foldsTimerBtn" class="timerbig ${foldsTimerStartedAt ? "running" : ""}" ${foldsTimerStartedAt ? `data-timer-start="${foldsTimerStartedAt}"` : ""}>${timerBtnInner(foldsTimerStartedAt)}</button>
           <div style="display:flex; gap:10px; width:100%;">
             <div style="display:flex; flex-direction:column; gap:6px; flex:1;">
               <label style="font-size:14px; font-weight:600; color:var(--ink);">Start time</label>
@@ -3441,7 +3585,7 @@
         </div>
         ${foldsDoneNote ? `<p class="phase-sub" style="margin:0;">${foldsDoneNote}</p>` : ""}
         <div class="btn-row">
-          <button class="pill solid" id="foldsDoneBtn">${foldsCompleted ? "Mark Not Done" : "Done"}</button>
+          <button class="donebig ${foldsCompleted ? "isdone" : ""}" id="foldsDoneBtn">${doneBtnInner(foldsCompleted)}</button>
         </div>
         <div style="display:flex; justify-content:center; margin:-6px 0 -10px;">
           <button class="collapse-btn" id="closeFoldsBtn" title="Close" style="width:32px; height:32px; font-size:16px;">&#9650;</button>
@@ -3463,14 +3607,9 @@
       }
       const timerBtn = el("foldCard") ? el("foldCard").querySelector('[data-role="foldsTimerBtn"]') : null;
       if (timerBtn) {
-        timerBtn.textContent = foldsTimerStartedAt ? "\u25A0 Stop Timer" : "\u25B6 Start Timer";
-        timerBtn.classList.toggle("solid", !!foldsTimerStartedAt);
-        const timerLabel = timerBtn.nextElementSibling;
-        if (timerLabel) {
-          timerLabel.textContent = foldsTimerStartedAt
-            ? "Running since " + formatTimeInputDisplay(toTimeInputValue(new Date(foldsTimerStartedAt)))
-            : "Fills the times below \u2014 keeps counting if your phone sleeps";
-        }
+        timerBtn.innerHTML = timerBtnInner(foldsTimerStartedAt);
+        timerBtn.classList.toggle("running", !!foldsTimerStartedAt);
+        if (foldsTimerStartedAt) timerBtn.setAttribute("data-timer-start", String(foldsTimerStartedAt)); else timerBtn.removeAttribute("data-timer-start");
       }
       const durationNote = el("foldDurationNote");
       if (durationNote) {
@@ -7200,4 +7339,3 @@ async function actionCreatePdfBakeLog() {
 
 </body>
 </html>
-
