@@ -1116,6 +1116,38 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
 /* === v2.47 iPhone Alarm (starts the iPhone Clock timer through a Shortcut) === */
 .ios-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--ink); line-height: 1.4; }
 #iosAlarmOverlay .pill-ico { width: 26px; height: 26px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,.6); font-size: 15px; margin-right: 6px; }
+
+/* === v2.50 OONI Mixer Pro === */
+#mixerPanel { flex-direction: column; gap: 10px; }
+.mixer-box { gap: 6px !important; }
+.mixer-row { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; border-bottom: 1px solid color-mix(in srgb, var(--tint-border) 70%, transparent); }
+.mixer-row:last-of-type { border-bottom: none; }
+.mx-line1 { display: flex; align-items: center; gap: 8px; }
+.mx-num { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: #fff; background: var(--tink); }
+.mx-line2 { display: flex; align-items: center; gap: 8px; padding-left: 30px; }
+.mx-line2 label { font-size: 13px; font-weight: 600; color: var(--ink); }
+.mixer-row .field-input { box-sizing: border-box; text-align: center; padding-left: 4px !important; padding-right: 4px !important; }
+.mixer-row .mx-name { flex: 1; width: 100%; text-align: left; padding-left: 10px !important; }
+.mx-unit { width: 66px; }
+.mx-unit input { width: 100%; }
+.mx-min { width: 52px; }
+
+.mx-unit { position: relative; }
+.mx-unit input { padding-right: 16px !important; }
+.mx-unit span { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--muted); pointer-events: none; }
+.mx-play { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #D2B48A; background: radial-gradient(circle at 35% 28%, #FFFFFF 0%, #F6EBDD 55%, #E4CDAE 100%); box-shadow: 0 3px 0 #B9946A, 0 5px 7px rgba(110,80,40,.28); color: #7A4A1B; font-size: 12px; cursor: pointer; padding: 0 0 0 2px; }
+.mx-play:active { transform: translateY(2px); box-shadow: 0 1px 0 #B9946A; }
+.mixer-row.running .field-input { border-color: var(--tink); background: #fff; box-shadow: 0 0 0 2px color-mix(in srgb, var(--tink) 35%, transparent); }
+.mixer-row.next .mx-play { box-shadow: 0 3px 0 #B9946A, 0 0 0 3px color-mix(in srgb, var(--tink) 45%, transparent); animation: unlockBlink 1.2s ease-in-out infinite; }
+.mixer-tools { display: flex; align-items: center; gap: 14px; margin-top: 2px; }
+.mixer-now { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 16px; background: linear-gradient(180deg, var(--tb1), var(--tb2)); border: 1px solid var(--tink); box-shadow: 0 3px 0 var(--tedge); }
+.mixer-now-txt { flex: 1; display: flex; flex-direction: column; line-height: 1.15; color: #2B2340; }
+.mixer-now-txt small { font-size: 12px; opacity: .8; }
+.mixer-now-time { font-family: Georgia, serif; font-size: 28px; font-weight: 700; color: #2B2340; font-variant-numeric: lining-nums tabular-nums; }
+.mixer-now .close-word { color: #2B2340; }
+
+.mixer-hand-btn { width: 100%; justify-content: flex-start !important; white-space: nowrap; text-align: left; font-size: 15px !important; padding: 8px 14px 8px 8px !important; }
+.mixer-hand-btn .pill-ico { width: 28px; height: 28px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,.6); font-size: 16px; margin-right: 4px; }
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -1234,7 +1266,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
 
     <div style="height:1px; background:var(--line); margin:8px 4px 0;"></div>
 
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.49</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.51</p>
   </div>
 
   <!-- RECIPE TAB -->
@@ -1262,7 +1294,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
       <textarea id="recipeNotesInput" placeholder="Anything you want to remember about this recipe&hellip;" style="width:100%; box-sizing:border-box; height:120px; max-height:220px; overflow-y:auto; resize:vertical; border-radius:12px; border:1px solid var(--line-strong); padding:10px 12px; font-size:15px; font-family:inherit; color:var(--ink); line-height:1.4;"></textarea>
     </div>
     <button type="button" id="recipeBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.49</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.51</p>
   </div>
 
   <!-- TESTIMONIALS TAB -->
@@ -1284,7 +1316,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
       </label>
     </div>
     <button type="button" id="testimonialsBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.49</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.51</p>
   </div>
 
   <!-- CALCULATOR TAB -->
@@ -1394,7 +1426,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     <button type="button" class="pill solid" id="levainCalcApplyBtn" style="width:100%; box-sizing:border-box; justify-content:center;">Use these amounts for Levain</button>
 
     <button type="button" id="calculatorBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.49</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.51</p>
   </div>
 
   <!-- DDT CALCULATOR TAB -->
@@ -1441,7 +1473,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     </div>
 
     <button type="button" id="ddtBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.49</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.51</p>
   </div>
 
   <!-- LOAF WEIGHT CALCULATOR TAB -->
@@ -1482,7 +1514,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     </div>
 
     <button type="button" id="loafWeightBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.49</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.51</p>
   </div>
 
   <button type="button" id="editCornerBox" class="edit-corner" aria-label="Editing unlocked - tap to lock"><span class="unlock-edit"><span class="ue-pen">&#9999;&#65039;</span><span class="ue-word">EDIT</span></span><span class="unlock-hint">&#128275; Tap to lock</span></button>
@@ -1967,6 +1999,9 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
   let foldsStartTime = "";
   let foldsEndTime = "";
   let foldsTimerStartedAt = null;
+  let foldsAlarmOn = true;
+  let foldsAlarmMinutes = 30;
+  let foldsAlarmFiredFor = null;
   let bakePanelOpen = false;
   let loafWeightPanelOpen = false;
   let loafMultiplier = 1;
@@ -2210,7 +2245,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     ov.id = "globalBreadDoneOverlay";
     ov.className = "phase-done-overlay";
     var safeTitle = String(title || "Time's up").replace(/</g, "&lt;");
-    var hint = opts.keepOpen
+    var hint = opts.hint ? opts.hint : opts.keepOpen
       ? (opts.phaseKey === "autolyse" ? "Tap anywhere to dismiss<br>then Mark Done when you\u2019re ready" : "Tap the Bread to dismiss — close Folds when you are ready")
       : "Tap the Bread to close";
     var icoHtml = '<div class="done-bread">&#127838;</div>';
@@ -2258,10 +2293,30 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     try { if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 400]); } catch (e) {}
   }
 
+  // iPhone only lets a web app make sound from a sound engine that was started
+  // by a tap. Start one shared engine on the first tap (silent blip) and reuse
+  // it, so alarms that fire later on their own can still be heard. Also ask the
+  // phone to treat it like media so it plays with the silent switch on.
+  let sharedAudioCtx = null;
+  function getSharedAudioCtx() {
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+      if (!sharedAudioCtx || sharedAudioCtx.state === "closed") sharedAudioCtx = new AC();
+      if (sharedAudioCtx.state !== "running") sharedAudioCtx.resume().catch(() => {});
+      return sharedAudioCtx;
+    } catch (e) { return null; }
+  }
+  function primeAudioOnTap() {
+    const ctx = getSharedAudioCtx(); if (!ctx) return;
+    try { const buf = ctx.createBuffer(1, 1, 22050), src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination); src.start(0); } catch (e) {}
+  }
+  ["touchend", "click", "keydown"].forEach((evName) => document.addEventListener(evName, primeAudioOnTap, true));
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && sharedAudioCtx && sharedAudioCtx.state !== "running") sharedAudioCtx.resume().catch(() => {}); });
+
   function playChime() {
     try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      const ctx = new AudioCtx();
+      const ctx = getSharedAudioCtx(); if (!ctx) return;
       const notes = [660, 880, 990];
       const repeats = 3;
       for (let r = 0; r < repeats; r++) {
@@ -2280,7 +2335,6 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
           osc.stop(t0 + 0.4);
         });
       }
-      setTimeout(() => ctx.close(), 3200);
     } catch (e) {}
   }
 
@@ -2322,6 +2376,9 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
         foldsStartTime,
         foldsEndTime,
         foldsTimerStartedAt,
+        foldsAlarmOn,
+        foldsAlarmMinutes,
+        foldsAlarmFiredFor,
         loafMultiplier,
         foldLog: foldLog.map((f) => ({
           key: f.key,
@@ -2390,6 +2447,9 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     foldsStartTime = data.foldsStartTime || "";
     foldsEndTime = data.foldsEndTime || "";
     foldsTimerStartedAt = typeof data.foldsTimerStartedAt === "number" ? data.foldsTimerStartedAt : null;
+    if (typeof data.foldsAlarmOn === "boolean") foldsAlarmOn = data.foldsAlarmOn;
+    if (data.foldsAlarmMinutes !== undefined && data.foldsAlarmMinutes !== null && data.foldsAlarmMinutes !== "") foldsAlarmMinutes = data.foldsAlarmMinutes;
+    foldsAlarmFiredFor = data.foldsAlarmFiredFor || null;
     loafMultiplier = typeof data.loafMultiplier === "number" ? data.loafMultiplier : 1;
     foldLog = Array.isArray(data.foldLog) ? data.foldLog.map((f) => ({
       key: f.key,
@@ -2467,6 +2527,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
 
   // 3D copper-and-brass phase icons for the Home page rows.
   const PHASE_ICONS_3D = {"levain":"<svg viewBox=\"0 0 48 48\"><defs>\n <radialGradient id=\"ph_levain_c\" cx=\".38\" cy=\".3\" r=\".85\"><stop offset=\"0\" stop-color=\"#EFC07A\"/><stop offset=\".55\" stop-color=\"#B9772E\"/><stop offset=\"1\" stop-color=\"#6B3A12\"/></radialGradient>\n <radialGradient id=\"ph_levain_h\" cx=\".4\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#FFF6DF\"/><stop offset=\".6\" stop-color=\"#F2DDB0\"/><stop offset=\"1\" stop-color=\"#D9B77A\"/></radialGradient>\n <linearGradient id=\"ph_levain_b\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8D5B33\"/><stop offset=\"1\" stop-color=\"#4F2F17\"/></linearGradient>\n <linearGradient id=\"ph_levain_m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F7D6A0\"/><stop offset=\".5\" stop-color=\"#C8863E\"/><stop offset=\"1\" stop-color=\"#7C4A1B\"/></linearGradient>\n <linearGradient id=\"ph_levain_i\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8A8378\"/><stop offset=\".5\" stop-color=\"#4A443C\"/><stop offset=\"1\" stop-color=\"#25211C\"/></linearGradient>\n <linearGradient id=\"ph_levain_s\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FBEFC8\"/><stop offset=\"1\" stop-color=\"#DDB75E\"/></linearGradient>\n <linearGradient id=\"ph_levain_g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#E3F0EC\" stop-opacity=\".95\"/><stop offset=\".5\" stop-color=\"#fff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#E3F0EC\" stop-opacity=\".9\"/></linearGradient>\n <linearGradient id=\"ph_levain_w\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#CFEAF6\"/><stop offset=\"1\" stop-color=\"#7FBBDD\"/></linearGradient>\n <linearGradient id=\"ph_levain_f\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F4F8FA\"/><stop offset=\".6\" stop-color=\"#C5D3DB\"/><stop offset=\"1\" stop-color=\"#8FA2AE\"/></linearGradient>\n <linearGradient id=\"ph_levain_r\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9C98F\"/><stop offset=\"1\" stop-color=\"#A9783D\"/></linearGradient>\n <filter id=\"ph_levain_d\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"170%\"><feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"1.5\" flood-color=\"#3b2a14\" flood-opacity=\".4\"/></filter></defs><ellipse cx=\"24\" cy=\"43.500\" rx=\"16\" ry=\"2.500\" fill=\"#3b2a14\" opacity=\".22\"/>\n  <path d=\"M7 24h34c0 10-7 17-17 17S7 34 7 24Z\" fill=\"url(#ph_levain_m)\" stroke=\"#00000030\" filter=\"url(#ph_levain_d)\"/>\n  <path d=\"M9 31c10 3 20 3 30 0\" stroke=\"#fff\" stroke-width=\"1.600\" opacity=\".35\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M10 24c1-8 7-11 14-11s13 3 14 11Z\" fill=\"url(#ph_levain_s)\" stroke=\"#B8943E\" stroke-width=\".8\"/>\n  <circle cx=\"17\" cy=\"20\" r=\"2.200\" fill=\"#fff\" opacity=\".75\"/><circle cx=\"25\" cy=\"17\" r=\"1.700\" fill=\"#fff\" opacity=\".8\"/><circle cx=\"31\" cy=\"21\" r=\"2.500\" fill=\"#fff\" opacity=\".7\"/><circle cx=\"22\" cy=\"22\" r=\"1.200\" fill=\"#fff\" opacity=\".8\"/>\n  <ellipse cx=\"24\" cy=\"24\" rx=\"17\" ry=\"3.200\" fill=\"none\" stroke=\"#F7D6A0\" stroke-width=\"2.200\"/>\n  <g transform=\"translate(38 4)\"><path d=\"M0 22C0 14 1 8 3 2\" stroke=\"#8A7A32\" stroke-width=\"1.400\" fill=\"none\" stroke-linecap=\"round\"/><g fill=\"#E7BF55\" stroke=\"#B58A27\" stroke-width=\".6\"><ellipse cx=\"1.500\" cy=\"7\" rx=\"1.600\" ry=\"3\" transform=\"rotate(-25 1.500 7)\"/><ellipse cx=\"4.600\" cy=\"6\" rx=\"1.600\" ry=\"3\" transform=\"rotate(25 4.600 6)\"/><ellipse cx=\"1.200\" cy=\"12\" rx=\"1.600\" ry=\"3\" transform=\"rotate(-25 1.200 12)\"/><ellipse cx=\"4.400\" cy=\"11\" rx=\"1.600\" ry=\"3\" transform=\"rotate(25 4.400 11)\"/><ellipse cx=\"3\" cy=\"2.200\" rx=\"1.400\" ry=\"2.800\"/></g></g></svg>","autolyse":"<svg viewBox=\"0 0 48 48\"><defs>\n <radialGradient id=\"ph_autolyse_c\" cx=\".38\" cy=\".3\" r=\".85\"><stop offset=\"0\" stop-color=\"#EFC07A\"/><stop offset=\".55\" stop-color=\"#B9772E\"/><stop offset=\"1\" stop-color=\"#6B3A12\"/></radialGradient>\n <radialGradient id=\"ph_autolyse_h\" cx=\".4\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#FFF6DF\"/><stop offset=\".6\" stop-color=\"#F2DDB0\"/><stop offset=\"1\" stop-color=\"#D9B77A\"/></radialGradient>\n <linearGradient id=\"ph_autolyse_b\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8D5B33\"/><stop offset=\"1\" stop-color=\"#4F2F17\"/></linearGradient>\n <linearGradient id=\"ph_autolyse_m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F7D6A0\"/><stop offset=\".5\" stop-color=\"#C8863E\"/><stop offset=\"1\" stop-color=\"#7C4A1B\"/></linearGradient>\n <linearGradient id=\"ph_autolyse_i\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8A8378\"/><stop offset=\".5\" stop-color=\"#4A443C\"/><stop offset=\"1\" stop-color=\"#25211C\"/></linearGradient>\n <linearGradient id=\"ph_autolyse_s\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FBEFC8\"/><stop offset=\"1\" stop-color=\"#DDB75E\"/></linearGradient>\n <linearGradient id=\"ph_autolyse_g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#E3F0EC\" stop-opacity=\".95\"/><stop offset=\".5\" stop-color=\"#fff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#E3F0EC\" stop-opacity=\".9\"/></linearGradient>\n <linearGradient id=\"ph_autolyse_w\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#CFEAF6\"/><stop offset=\"1\" stop-color=\"#7FBBDD\"/></linearGradient>\n <linearGradient id=\"ph_autolyse_f\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F4F8FA\"/><stop offset=\".6\" stop-color=\"#C5D3DB\"/><stop offset=\"1\" stop-color=\"#8FA2AE\"/></linearGradient>\n <linearGradient id=\"ph_autolyse_r\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9C98F\"/><stop offset=\"1\" stop-color=\"#A9783D\"/></linearGradient>\n <filter id=\"ph_autolyse_d\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"170%\"><feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"1.5\" flood-color=\"#3b2a14\" flood-opacity=\".4\"/></filter></defs><ellipse cx=\"24\" cy=\"43.500\" rx=\"16\" ry=\"2.500\" fill=\"#3b2a14\" opacity=\".22\"/>\n  <path d=\"M5 16h15l-1.200 22c0 2-1.200 3.200-3.200 3.200H9.400c-2 0-3.200-1.200-3.200-3.200Z\" fill=\"url(#ph_autolyse_g)\" stroke=\"#00000030\" filter=\"url(#ph_autolyse_d)\"/>\n  <path d=\"M5.700 26c4-1.500 8 1.500 13.200 0l-.5 12c0 2-1 3-3 3H9.400c-2 0-3-1-3-3Z\" fill=\"url(#ph_autolyse_w)\" opacity=\".95\"/>\n  <path d=\"M20 19c4 0 4 9 0 9\" fill=\"none\" stroke=\"#C8863E\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <path d=\"M5 16l-2-1.500\" stroke=\"#7C4A1B\" stroke-width=\"1.600\" stroke-linecap=\"round\"/>\n  <path d=\"M7.500 19v18\" stroke=\"#fff\" stroke-width=\"1.800\" stroke-linecap=\"round\" opacity=\".7\"/>\n  <path d=\"M22 28h24c0 8-5 13-12 13s-12-5-12-13Z\" fill=\"url(#ph_autolyse_m)\" stroke=\"#00000030\" filter=\"url(#ph_autolyse_d)\"/>\n  <path d=\"M24 28c1-7 5-11 10-11s9 4 10 11Z\" fill=\"#FFFDF6\" stroke=\"#E4D8BE\" stroke-width=\".8\"/>\n  <path d=\"M28 24c2-3 4-4 7-4\" stroke=\"#EDE3CB\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M30 7c1.400 2.200 2 3.300 2 4.500a2 2 0 0 1-4 0c0-1.200.6-2.300 2-4.500Z\" fill=\"url(#ph_autolyse_w)\"/><path d=\"M38 3c1 1.600 1.500 2.400 1.500 3.300a1.500 1.500 0 0 1-3 0c0-.9.500-1.700 1.500-3.300Z\" fill=\"url(#ph_autolyse_w)\"/></svg>","bulk":"<svg viewBox=\"0 0 48 48\"><defs>\n <radialGradient id=\"ph_bulk_c\" cx=\".38\" cy=\".3\" r=\".85\"><stop offset=\"0\" stop-color=\"#EFC07A\"/><stop offset=\".55\" stop-color=\"#B9772E\"/><stop offset=\"1\" stop-color=\"#6B3A12\"/></radialGradient>\n <radialGradient id=\"ph_bulk_h\" cx=\".4\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#FFF6DF\"/><stop offset=\".6\" stop-color=\"#F2DDB0\"/><stop offset=\"1\" stop-color=\"#D9B77A\"/></radialGradient>\n <linearGradient id=\"ph_bulk_b\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8D5B33\"/><stop offset=\"1\" stop-color=\"#4F2F17\"/></linearGradient>\n <linearGradient id=\"ph_bulk_m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F7D6A0\"/><stop offset=\".5\" stop-color=\"#C8863E\"/><stop offset=\"1\" stop-color=\"#7C4A1B\"/></linearGradient>\n <linearGradient id=\"ph_bulk_i\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8A8378\"/><stop offset=\".5\" stop-color=\"#4A443C\"/><stop offset=\"1\" stop-color=\"#25211C\"/></linearGradient>\n <linearGradient id=\"ph_bulk_s\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FBEFC8\"/><stop offset=\"1\" stop-color=\"#DDB75E\"/></linearGradient>\n <linearGradient id=\"ph_bulk_g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#E3F0EC\" stop-opacity=\".95\"/><stop offset=\".5\" stop-color=\"#fff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#E3F0EC\" stop-opacity=\".9\"/></linearGradient>\n <linearGradient id=\"ph_bulk_w\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#CFEAF6\"/><stop offset=\"1\" stop-color=\"#7FBBDD\"/></linearGradient>\n <linearGradient id=\"ph_bulk_f\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F4F8FA\"/><stop offset=\".6\" stop-color=\"#C5D3DB\"/><stop offset=\"1\" stop-color=\"#8FA2AE\"/></linearGradient>\n <linearGradient id=\"ph_bulk_r\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9C98F\"/><stop offset=\"1\" stop-color=\"#A9783D\"/></linearGradient>\n <filter id=\"ph_bulk_d\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"170%\"><feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"1.5\" flood-color=\"#3b2a14\" flood-opacity=\".4\"/></filter></defs><ellipse cx=\"24\" cy=\"43.500\" rx=\"16\" ry=\"2.500\" fill=\"#3b2a14\" opacity=\".22\"/>\n  <path d=\"M8 25c0-11 6-17 16-17s16 6 16 17Z\" fill=\"url(#ph_bulk_h)\" stroke=\"#C9A765\" stroke-width=\".8\" filter=\"url(#ph_bulk_d)\"/>\n  <path d=\"M15 19c2-4 5-6 9-6\" stroke=\"#fff\" stroke-width=\"2.200\" stroke-linecap=\"round\" opacity=\".7\" fill=\"none\"/>\n  <path d=\"M5 25h38c0 10-7 17-19 17S5 35 5 25Z\" fill=\"url(#ph_bulk_g)\" stroke=\"#00000030\"/>\n  <path d=\"M6 27c10 3 26 3 36 0c-1 8-7 13-18 13S7 35 6 27Z\" fill=\"#F2DDB0\" opacity=\".85\"/>\n  <circle cx=\"16\" cy=\"32\" r=\"1.800\" fill=\"#fff\" opacity=\".7\"/><circle cx=\"27\" cy=\"35\" r=\"1.300\" fill=\"#fff\" opacity=\".7\"/><circle cx=\"33\" cy=\"30\" r=\"2.100\" fill=\"#fff\" opacity=\".6\"/>\n  <path d=\"M5 25h38\" stroke=\"#C8863E\" stroke-width=\"2.400\" stroke-linecap=\"round\"/>\n  <path d=\"M10 28v7\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".8\"/>\n  <g stroke=\"#C8863E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M40 12V4M37 7l3-3 3 3\"/></g></svg>","folds":"<svg viewBox=\"0 0 48 48\"><defs>\n <radialGradient id=\"ph_folds_c\" cx=\".38\" cy=\".3\" r=\".85\"><stop offset=\"0\" stop-color=\"#EFC07A\"/><stop offset=\".55\" stop-color=\"#B9772E\"/><stop offset=\"1\" stop-color=\"#6B3A12\"/></radialGradient>\n <radialGradient id=\"ph_folds_h\" cx=\".4\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#FFF6DF\"/><stop offset=\".6\" stop-color=\"#F2DDB0\"/><stop offset=\"1\" stop-color=\"#D9B77A\"/></radialGradient>\n <linearGradient id=\"ph_folds_b\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8D5B33\"/><stop offset=\"1\" stop-color=\"#4F2F17\"/></linearGradient>\n <linearGradient id=\"ph_folds_m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F7D6A0\"/><stop offset=\".5\" stop-color=\"#C8863E\"/><stop offset=\"1\" stop-color=\"#7C4A1B\"/></linearGradient>\n <linearGradient id=\"ph_folds_i\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8A8378\"/><stop offset=\".5\" stop-color=\"#4A443C\"/><stop offset=\"1\" stop-color=\"#25211C\"/></linearGradient>\n <linearGradient id=\"ph_folds_s\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FBEFC8\"/><stop offset=\"1\" stop-color=\"#DDB75E\"/></linearGradient>\n <linearGradient id=\"ph_folds_g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#E3F0EC\" stop-opacity=\".95\"/><stop offset=\".5\" stop-color=\"#fff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#E3F0EC\" stop-opacity=\".9\"/></linearGradient>\n <linearGradient id=\"ph_folds_w\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#CFEAF6\"/><stop offset=\"1\" stop-color=\"#7FBBDD\"/></linearGradient>\n <linearGradient id=\"ph_folds_f\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F4F8FA\"/><stop offset=\".6\" stop-color=\"#C5D3DB\"/><stop offset=\"1\" stop-color=\"#8FA2AE\"/></linearGradient>\n <linearGradient id=\"ph_folds_r\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9C98F\"/><stop offset=\"1\" stop-color=\"#A9783D\"/></linearGradient>\n <filter id=\"ph_folds_d\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"170%\"><feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"1.5\" flood-color=\"#3b2a14\" flood-opacity=\".4\"/></filter></defs><ellipse cx=\"24\" cy=\"43.500\" rx=\"16\" ry=\"2.500\" fill=\"#3b2a14\" opacity=\".22\"/><rect x=\"4\" y=\"36\" width=\"40\" height=\"6\" rx=\"3\" fill=\"url(#ph_folds_b)\" stroke=\"#00000030\" filter=\"url(#ph_folds_d)\"/><rect x=\"6\" y=\"37\" width=\"36\" height=\"1.400\" rx=\".7\" fill=\"#fff\" opacity=\".3\"/>\n  <path d=\"M8 34c-1-9 3-16 16-16s17 7 16 16Z\" fill=\"url(#ph_folds_h)\" stroke=\"#C9A765\" stroke-width=\".8\" filter=\"url(#ph_folds_d)\"/>\n  <path d=\"M10 33c5-4 11-5 16-3 5 2 9 2 12 1\" fill=\"none\" stroke=\"#E3C88F\" stroke-width=\"1.600\" stroke-linecap=\"round\"/>\n  <path d=\"M10 26c3-5 8-7 14-7l-1 7Z\" fill=\"#FFF3D3\" stroke=\"#D9BE86\" stroke-width=\".8\"/>\n  <path d=\"M12 22c2-2 5-3.500 9-3.600\" stroke=\"#fff\" stroke-width=\"1.800\" stroke-linecap=\"round\" opacity=\".8\" fill=\"none\"/>\n  <g stroke=\"#C8863E\" stroke-width=\"2.200\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M30 20c4-8 11-9 14-4\"/><path d=\"M40 12l4 4-5 1.400\"/></g></svg>","bulkRise":"<svg viewBox=\"0 0 48 48\"><defs>\n <radialGradient id=\"ph_proof_c\" cx=\".38\" cy=\".3\" r=\".85\"><stop offset=\"0\" stop-color=\"#EFC07A\"/><stop offset=\".55\" stop-color=\"#B9772E\"/><stop offset=\"1\" stop-color=\"#6B3A12\"/></radialGradient>\n <radialGradient id=\"ph_proof_h\" cx=\".4\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#FFF6DF\"/><stop offset=\".6\" stop-color=\"#F2DDB0\"/><stop offset=\"1\" stop-color=\"#D9B77A\"/></radialGradient>\n <linearGradient id=\"ph_proof_b\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8D5B33\"/><stop offset=\"1\" stop-color=\"#4F2F17\"/></linearGradient>\n <linearGradient id=\"ph_proof_m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F7D6A0\"/><stop offset=\".5\" stop-color=\"#C8863E\"/><stop offset=\"1\" stop-color=\"#7C4A1B\"/></linearGradient>\n <linearGradient id=\"ph_proof_i\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8A8378\"/><stop offset=\".5\" stop-color=\"#4A443C\"/><stop offset=\"1\" stop-color=\"#25211C\"/></linearGradient>\n <linearGradient id=\"ph_proof_s\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FBEFC8\"/><stop offset=\"1\" stop-color=\"#DDB75E\"/></linearGradient>\n <linearGradient id=\"ph_proof_g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#E3F0EC\" stop-opacity=\".95\"/><stop offset=\".5\" stop-color=\"#fff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#E3F0EC\" stop-opacity=\".9\"/></linearGradient>\n <linearGradient id=\"ph_proof_w\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#CFEAF6\"/><stop offset=\"1\" stop-color=\"#7FBBDD\"/></linearGradient>\n <linearGradient id=\"ph_proof_f\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F4F8FA\"/><stop offset=\".6\" stop-color=\"#C5D3DB\"/><stop offset=\"1\" stop-color=\"#8FA2AE\"/></linearGradient>\n <linearGradient id=\"ph_proof_r\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9C98F\"/><stop offset=\"1\" stop-color=\"#A9783D\"/></linearGradient>\n <filter id=\"ph_proof_d\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"170%\"><feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"1.5\" flood-color=\"#3b2a14\" flood-opacity=\".4\"/></filter></defs><ellipse cx=\"24\" cy=\"43.500\" rx=\"16\" ry=\"2.500\" fill=\"#3b2a14\" opacity=\".22\"/><rect x=\"4\" y=\"36\" width=\"40\" height=\"6\" rx=\"3\" fill=\"url(#ph_proof_b)\" stroke=\"#00000030\" filter=\"url(#ph_proof_d)\"/><rect x=\"6\" y=\"37\" width=\"36\" height=\"1.400\" rx=\".7\" fill=\"#fff\" opacity=\".3\"/>\n  <g stroke=\"#F5B53C\" stroke-width=\"2.200\" stroke-linecap=\"round\"><path d=\"M24 5v4M10 10l3 3M38 10l-3 3M5 21h4M39 21h4\"/></g>\n  <circle cx=\"24\" cy=\"21\" r=\"9\" fill=\"#FFD25E\" stroke=\"#E7A92A\" stroke-width=\"1\"/>\n  <path d=\"M6 35c-.5-9 6-14 18-14s18.500 5 18 14c0 1.500-4 2.200-18 2.200S6 36.500 6 35Z\" fill=\"url(#ph_proof_h)\" stroke=\"#C9A765\" stroke-width=\".8\" filter=\"url(#ph_proof_d)\"/>\n  <path d=\"M13 28c3-3 7-4.500 11-4.500\" stroke=\"#fff\" stroke-width=\"2.200\" stroke-linecap=\"round\" opacity=\".75\" fill=\"none\"/></svg>","preshape":"<svg viewBox=\"0 0 48 48\"><defs>\n <radialGradient id=\"ph_preshape_c\" cx=\".38\" cy=\".3\" r=\".85\"><stop offset=\"0\" stop-color=\"#EFC07A\"/><stop offset=\".55\" stop-color=\"#B9772E\"/><stop offset=\"1\" stop-color=\"#6B3A12\"/></radialGradient>\n <radialGradient id=\"ph_preshape_h\" cx=\".4\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#FFF6DF\"/><stop offset=\".6\" stop-color=\"#F2DDB0\"/><stop offset=\"1\" stop-color=\"#D9B77A\"/></radialGradient>\n <linearGradient id=\"ph_preshape_b\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8D5B33\"/><stop offset=\"1\" stop-color=\"#4F2F17\"/></linearGradient>\n <linearGradient id=\"ph_preshape_m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F7D6A0\"/><stop offset=\".5\" stop-color=\"#C8863E\"/><stop offset=\"1\" stop-color=\"#7C4A1B\"/></linearGradient>\n <linearGradient id=\"ph_preshape_i\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8A8378\"/><stop offset=\".5\" stop-color=\"#4A443C\"/><stop offset=\"1\" stop-color=\"#25211C\"/></linearGradient>\n <linearGradient id=\"ph_preshape_s\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FBEFC8\"/><stop offset=\"1\" stop-color=\"#DDB75E\"/></linearGradient>\n <linearGradient id=\"ph_preshape_g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#E3F0EC\" stop-opacity=\".95\"/><stop offset=\".5\" stop-color=\"#fff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#E3F0EC\" stop-opacity=\".9\"/></linearGradient>\n <linearGradient id=\"ph_preshape_w\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#CFEAF6\"/><stop offset=\"1\" stop-color=\"#7FBBDD\"/></linearGradient>\n <linearGradient id=\"ph_preshape_f\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F4F8FA\"/><stop offset=\".6\" stop-color=\"#C5D3DB\"/><stop offset=\"1\" stop-color=\"#8FA2AE\"/></linearGradient>\n <linearGradient id=\"ph_preshape_r\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9C98F\"/><stop offset=\"1\" stop-color=\"#A9783D\"/></linearGradient>\n <filter id=\"ph_preshape_d\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"170%\"><feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"1.5\" flood-color=\"#3b2a14\" flood-opacity=\".4\"/></filter></defs><ellipse cx=\"24\" cy=\"43.500\" rx=\"16\" ry=\"2.500\" fill=\"#3b2a14\" opacity=\".22\"/><rect x=\"4\" y=\"36\" width=\"40\" height=\"6\" rx=\"3\" fill=\"url(#ph_preshape_b)\" stroke=\"#00000030\" filter=\"url(#ph_preshape_d)\"/><rect x=\"6\" y=\"37\" width=\"36\" height=\"1.400\" rx=\".7\" fill=\"#fff\" opacity=\".3\"/>\n  <path d=\"M10 35c-1-8 4-13 13-13s14 5 13 13c0 1-4 1.800-13 1.800S10 36 10 35Z\" fill=\"url(#ph_preshape_h)\" stroke=\"#C9A765\" stroke-width=\".8\" filter=\"url(#ph_preshape_d)\"/>\n  <path d=\"M15 29c2-2.500 5-3.500 8-3.500\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".75\" fill=\"none\"/>\n  <g transform=\"rotate(-18 36 22)\"><rect x=\"30\" y=\"10\" width=\"14\" height=\"14\" rx=\"1.800\" fill=\"url(#ph_preshape_f)\" stroke=\"#00000030\" filter=\"url(#ph_preshape_d)\"/><rect x=\"31.500\" y=\"12\" width=\"11\" height=\"2.400\" rx=\"1.200\" fill=\"#fff\" opacity=\".6\"/><rect x=\"31\" y=\"22\" width=\"12\" height=\"4.500\" rx=\"2\" fill=\"url(#ph_preshape_b)\"/></g>\n  <g fill=\"#FFFDF6\" opacity=\".95\"><circle cx=\"9\" cy=\"31\" r=\".9\"/><circle cx=\"12\" cy=\"33.500\" r=\".7\"/><circle cx=\"38\" cy=\"33\" r=\".8\"/><circle cx=\"41\" cy=\"30\" r=\".7\"/></g></svg>","bench":"<svg viewBox=\"0 0 48 48\"><defs>\n <radialGradient id=\"ph_shaping_c\" cx=\".38\" cy=\".3\" r=\".85\"><stop offset=\"0\" stop-color=\"#EFC07A\"/><stop offset=\".55\" stop-color=\"#B9772E\"/><stop offset=\"1\" stop-color=\"#6B3A12\"/></radialGradient>\n <radialGradient id=\"ph_shaping_h\" cx=\".4\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#FFF6DF\"/><stop offset=\".6\" stop-color=\"#F2DDB0\"/><stop offset=\"1\" stop-color=\"#D9B77A\"/></radialGradient>\n <linearGradient id=\"ph_shaping_b\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8D5B33\"/><stop offset=\"1\" stop-color=\"#4F2F17\"/></linearGradient>\n <linearGradient id=\"ph_shaping_m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F7D6A0\"/><stop offset=\".5\" stop-color=\"#C8863E\"/><stop offset=\"1\" stop-color=\"#7C4A1B\"/></linearGradient>\n <linearGradient id=\"ph_shaping_i\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8A8378\"/><stop offset=\".5\" stop-color=\"#4A443C\"/><stop offset=\"1\" stop-color=\"#25211C\"/></linearGradient>\n <linearGradient id=\"ph_shaping_s\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FBEFC8\"/><stop offset=\"1\" stop-color=\"#DDB75E\"/></linearGradient>\n <linearGradient id=\"ph_shaping_g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#E3F0EC\" stop-opacity=\".95\"/><stop offset=\".5\" stop-color=\"#fff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#E3F0EC\" stop-opacity=\".9\"/></linearGradient>\n <linearGradient id=\"ph_shaping_w\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#CFEAF6\"/><stop offset=\"1\" stop-color=\"#7FBBDD\"/></linearGradient>\n <linearGradient id=\"ph_shaping_f\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F4F8FA\"/><stop offset=\".6\" stop-color=\"#C5D3DB\"/><stop offset=\"1\" stop-color=\"#8FA2AE\"/></linearGradient>\n <linearGradient id=\"ph_shaping_r\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9C98F\"/><stop offset=\"1\" stop-color=\"#A9783D\"/></linearGradient>\n <filter id=\"ph_shaping_d\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"170%\"><feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"1.5\" flood-color=\"#3b2a14\" flood-opacity=\".4\"/></filter></defs><ellipse cx=\"24\" cy=\"43.500\" rx=\"16\" ry=\"2.500\" fill=\"#3b2a14\" opacity=\".22\"/>\n  <path d=\"M7 20h34l-4 20c-.5 2-2 3-4 3H15c-2 0-3.500-1-4-3Z\" fill=\"url(#ph_shaping_r)\" stroke=\"#00000030\" filter=\"url(#ph_shaping_d)\"/>\n  <g stroke=\"#8E5F2A\" stroke-width=\"1\" opacity=\".55\" fill=\"none\"><path d=\"M9 26h30M10 31h28M11.500 36h25\"/><path d=\"M16 21l-1.500 20M24 21v21M32 21l1.500 20\"/></g>\n  <ellipse cx=\"24\" cy=\"20\" rx=\"17\" ry=\"4.500\" fill=\"#E9C98F\" stroke=\"#A9783D\" stroke-width=\"1.400\"/>\n  <ellipse cx=\"24\" cy=\"19.500\" rx=\"14\" ry=\"3.200\" fill=\"url(#ph_shaping_h)\"/>\n  <ellipse cx=\"24\" cy=\"15\" rx=\"11.500\" ry=\"6.500\" fill=\"url(#ph_shaping_h)\" stroke=\"#C9A765\" stroke-width=\".8\"/>\n  <g stroke=\"#E3C88F\" stroke-width=\"1.100\" fill=\"none\" opacity=\".9\"><ellipse cx=\"24\" cy=\"15\" rx=\"9\" ry=\"4.500\"/><ellipse cx=\"24\" cy=\"15\" rx=\"5.500\" ry=\"2.600\"/></g>\n  <path d=\"M17 12c2-1.800 4-2.500 7-2.500\" stroke=\"#fff\" stroke-width=\"1.800\" stroke-linecap=\"round\" opacity=\".8\" fill=\"none\"/></svg>","final":"<svg viewBox=\"0 0 48 48\"><defs>\n <radialGradient id=\"ph_cold_c\" cx=\".38\" cy=\".3\" r=\".85\"><stop offset=\"0\" stop-color=\"#EFC07A\"/><stop offset=\".55\" stop-color=\"#B9772E\"/><stop offset=\"1\" stop-color=\"#6B3A12\"/></radialGradient>\n <radialGradient id=\"ph_cold_h\" cx=\".4\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#FFF6DF\"/><stop offset=\".6\" stop-color=\"#F2DDB0\"/><stop offset=\"1\" stop-color=\"#D9B77A\"/></radialGradient>\n <linearGradient id=\"ph_cold_b\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8D5B33\"/><stop offset=\"1\" stop-color=\"#4F2F17\"/></linearGradient>\n <linearGradient id=\"ph_cold_m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F7D6A0\"/><stop offset=\".5\" stop-color=\"#C8863E\"/><stop offset=\"1\" stop-color=\"#7C4A1B\"/></linearGradient>\n <linearGradient id=\"ph_cold_i\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8A8378\"/><stop offset=\".5\" stop-color=\"#4A443C\"/><stop offset=\"1\" stop-color=\"#25211C\"/></linearGradient>\n <linearGradient id=\"ph_cold_s\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FBEFC8\"/><stop offset=\"1\" stop-color=\"#DDB75E\"/></linearGradient>\n <linearGradient id=\"ph_cold_g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#E3F0EC\" stop-opacity=\".95\"/><stop offset=\".5\" stop-color=\"#fff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#E3F0EC\" stop-opacity=\".9\"/></linearGradient>\n <linearGradient id=\"ph_cold_w\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#CFEAF6\"/><stop offset=\"1\" stop-color=\"#7FBBDD\"/></linearGradient>\n <linearGradient id=\"ph_cold_f\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F4F8FA\"/><stop offset=\".6\" stop-color=\"#C5D3DB\"/><stop offset=\"1\" stop-color=\"#8FA2AE\"/></linearGradient>\n <linearGradient id=\"ph_cold_r\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9C98F\"/><stop offset=\"1\" stop-color=\"#A9783D\"/></linearGradient>\n <filter id=\"ph_cold_d\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"170%\"><feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"1.5\" flood-color=\"#3b2a14\" flood-opacity=\".4\"/></filter></defs><ellipse cx=\"24\" cy=\"43.500\" rx=\"16\" ry=\"2.500\" fill=\"#3b2a14\" opacity=\".22\"/>\n  <rect x=\"10\" y=\"4\" width=\"28\" height=\"38\" rx=\"5\" fill=\"url(#ph_cold_f)\" stroke=\"#00000030\" filter=\"url(#ph_cold_d)\"/>\n  <rect x=\"12\" y=\"6\" width=\"24\" height=\"34\" rx=\"3.500\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.200\" opacity=\".7\"/>\n  <path d=\"M10 17h28\" stroke=\"#8FA2AE\" stroke-width=\"1.400\"/>\n  <rect x=\"31.500\" y=\"9\" width=\"2.600\" height=\"5.500\" rx=\"1.300\" fill=\"#6C7E8A\"/><rect x=\"31.500\" y=\"20\" width=\"2.600\" height=\"9\" rx=\"1.300\" fill=\"#6C7E8A\"/>\n  <g stroke=\"#4FA3D9\" stroke-width=\"1.700\" stroke-linecap=\"round\"><path d=\"M21 22v16M14 30h14M16 24l10 12M26 24L16 36\"/></g>\n  <g fill=\"#4FA3D9\"><circle cx=\"21\" cy=\"22\" r=\"1.200\"/><circle cx=\"21\" cy=\"38\" r=\"1.200\"/><circle cx=\"14\" cy=\"30\" r=\"1.200\"/><circle cx=\"28\" cy=\"30\" r=\"1.200\"/></g>\n  <path d=\"M13 8v6\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".8\"/></svg>","bake":"<svg viewBox=\"0 0 48 48\"><defs>\n <radialGradient id=\"ph_covered_c\" cx=\".38\" cy=\".3\" r=\".85\"><stop offset=\"0\" stop-color=\"#EFC07A\"/><stop offset=\".55\" stop-color=\"#B9772E\"/><stop offset=\"1\" stop-color=\"#6B3A12\"/></radialGradient>\n <radialGradient id=\"ph_covered_h\" cx=\".4\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#FFF6DF\"/><stop offset=\".6\" stop-color=\"#F2DDB0\"/><stop offset=\"1\" stop-color=\"#D9B77A\"/></radialGradient>\n <linearGradient id=\"ph_covered_b\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8D5B33\"/><stop offset=\"1\" stop-color=\"#4F2F17\"/></linearGradient>\n <linearGradient id=\"ph_covered_m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F7D6A0\"/><stop offset=\".5\" stop-color=\"#C8863E\"/><stop offset=\"1\" stop-color=\"#7C4A1B\"/></linearGradient>\n <linearGradient id=\"ph_covered_i\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8A8378\"/><stop offset=\".5\" stop-color=\"#4A443C\"/><stop offset=\"1\" stop-color=\"#25211C\"/></linearGradient>\n <linearGradient id=\"ph_covered_s\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FBEFC8\"/><stop offset=\"1\" stop-color=\"#DDB75E\"/></linearGradient>\n <linearGradient id=\"ph_covered_g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#E3F0EC\" stop-opacity=\".95\"/><stop offset=\".5\" stop-color=\"#fff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#E3F0EC\" stop-opacity=\".9\"/></linearGradient>\n <linearGradient id=\"ph_covered_w\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#CFEAF6\"/><stop offset=\"1\" stop-color=\"#7FBBDD\"/></linearGradient>\n <linearGradient id=\"ph_covered_f\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F4F8FA\"/><stop offset=\".6\" stop-color=\"#C5D3DB\"/><stop offset=\"1\" stop-color=\"#8FA2AE\"/></linearGradient>\n <linearGradient id=\"ph_covered_r\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9C98F\"/><stop offset=\"1\" stop-color=\"#A9783D\"/></linearGradient>\n <filter id=\"ph_covered_d\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"170%\"><feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"1.5\" flood-color=\"#3b2a14\" flood-opacity=\".4\"/></filter></defs><ellipse cx=\"24\" cy=\"43.500\" rx=\"16\" ry=\"2.500\" fill=\"#3b2a14\" opacity=\".22\"/>\n  <path d=\"M6 24h36v9c0 6-5 9.500-10 9.500H16c-5 0-10-3.500-10-9.500Z\" fill=\"url(#ph_covered_i)\" stroke=\"#00000030\" filter=\"url(#ph_covered_d)\"/>\n  <rect x=\"2\" y=\"26\" width=\"6\" height=\"5\" rx=\"2.500\" fill=\"#3B362F\"/><rect x=\"40\" y=\"26\" width=\"6\" height=\"5\" rx=\"2.500\" fill=\"#3B362F\"/>\n  <path d=\"M7 24c0-8 7-12 17-12s17 4 17 12Z\" fill=\"url(#ph_covered_i)\" stroke=\"#00000030\" filter=\"url(#ph_covered_d)\"/>\n  <rect x=\"5.500\" y=\"22.500\" width=\"37\" height=\"3.200\" rx=\"1.600\" fill=\"#6B645A\"/>\n  <circle cx=\"24\" cy=\"10\" r=\"3.200\" fill=\"url(#ph_covered_m)\" stroke=\"#00000030\"/><rect x=\"21.500\" y=\"11\" width=\"5\" height=\"3\" fill=\"#7C4A1B\"/>\n  <path d=\"M12 19c3-3 7-4.500 11-4.700\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".35\" fill=\"none\"/>\n  <path d=\"M10 33v6\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".22\"/>\n  <g stroke=\"#C9D3D9\" stroke-width=\"1.500\" stroke-linecap=\"round\" fill=\"none\" opacity=\".85\"><path d=\"M18 6c-2-2 2-3 0-5M30 6c-2-2 2-3 0-5\"/></g></svg>","loafweight":"<svg viewBox=\"0 0 48 48\"><defs>\n <radialGradient id=\"ph_scale_c\" cx=\".38\" cy=\".3\" r=\".85\"><stop offset=\"0\" stop-color=\"#EFC07A\"/><stop offset=\".55\" stop-color=\"#B9772E\"/><stop offset=\"1\" stop-color=\"#6B3A12\"/></radialGradient>\n <radialGradient id=\"ph_scale_h\" cx=\".4\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#FFF6DF\"/><stop offset=\".6\" stop-color=\"#F2DDB0\"/><stop offset=\"1\" stop-color=\"#D9B77A\"/></radialGradient>\n <linearGradient id=\"ph_scale_b\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8D5B33\"/><stop offset=\"1\" stop-color=\"#4F2F17\"/></linearGradient>\n <linearGradient id=\"ph_scale_m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F7D6A0\"/><stop offset=\".5\" stop-color=\"#C8863E\"/><stop offset=\"1\" stop-color=\"#7C4A1B\"/></linearGradient>\n <linearGradient id=\"ph_scale_i\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8A8378\"/><stop offset=\".5\" stop-color=\"#4A443C\"/><stop offset=\"1\" stop-color=\"#25211C\"/></linearGradient>\n <linearGradient id=\"ph_scale_s\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FBEFC8\"/><stop offset=\"1\" stop-color=\"#DDB75E\"/></linearGradient>\n <linearGradient id=\"ph_scale_g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#E3F0EC\" stop-opacity=\".95\"/><stop offset=\".5\" stop-color=\"#fff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#E3F0EC\" stop-opacity=\".9\"/></linearGradient>\n <linearGradient id=\"ph_scale_w\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#CFEAF6\"/><stop offset=\"1\" stop-color=\"#7FBBDD\"/></linearGradient>\n <linearGradient id=\"ph_scale_f\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F4F8FA\"/><stop offset=\".6\" stop-color=\"#C5D3DB\"/><stop offset=\"1\" stop-color=\"#8FA2AE\"/></linearGradient>\n <linearGradient id=\"ph_scale_r\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9C98F\"/><stop offset=\"1\" stop-color=\"#A9783D\"/></linearGradient>\n <filter id=\"ph_scale_d\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"170%\"><feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"1.5\" flood-color=\"#3b2a14\" flood-opacity=\".4\"/></filter></defs><ellipse cx=\"24\" cy=\"43.500\" rx=\"16\" ry=\"2.500\" fill=\"#3b2a14\" opacity=\".22\"/>\n  <path d=\"M6 41c0-9 3-16 7-19h22c4 3 7 10 7 19Z\" fill=\"url(#ph_scale_m)\" stroke=\"#00000030\" filter=\"url(#ph_scale_d)\"/>\n  <circle cx=\"24\" cy=\"31\" r=\"8.800\" fill=\"#F6EBD3\" stroke=\"#7C4A1B\" stroke-width=\"1.600\"/>\n  <path d=\"M24 31 28 26.500\" stroke=\"#C8863E\" stroke-width=\"1.800\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"31\" r=\"1.400\" fill=\"#7C4A1B\"/>\n  <g stroke=\"#7C4A1B\" stroke-width=\"1\" stroke-linecap=\"round\"><path d=\"M24 23.600v1.600M17.500 27l1.300.8M30.500 27l-1.300.8M16.600 31h1.600M31.800 31h1.600\"/></g>\n  <path d=\"M24 22v-5\" stroke=\"#7C4A1B\" stroke-width=\"2.200\" stroke-linecap=\"round\"/>\n  <path d=\"M8 15.500c0 3.600 7 5.500 16 5.500s16-1.900 16-5.500Z\" fill=\"url(#ph_scale_m)\" stroke=\"#00000030\" filter=\"url(#ph_scale_d)\"/>\n  <ellipse cx=\"24\" cy=\"15.500\" rx=\"16\" ry=\"3.600\" fill=\"#F7D6A0\" stroke=\"#00000030\"/>\n  <path d=\"M15 14c3-1 7-1.300 11-.8\" stroke=\"#fff\" stroke-width=\"1.400\" stroke-linecap=\"round\" opacity=\".75\" fill=\"none\"/></svg>","bakers":"<svg viewBox=\"0 0 48 48\"><defs>\n <radialGradient id=\"ph_sack_c\" cx=\".38\" cy=\".3\" r=\".85\"><stop offset=\"0\" stop-color=\"#EFC07A\"/><stop offset=\".55\" stop-color=\"#B9772E\"/><stop offset=\"1\" stop-color=\"#6B3A12\"/></radialGradient>\n <radialGradient id=\"ph_sack_h\" cx=\".4\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#FFF6DF\"/><stop offset=\".6\" stop-color=\"#F2DDB0\"/><stop offset=\"1\" stop-color=\"#D9B77A\"/></radialGradient>\n <linearGradient id=\"ph_sack_b\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8D5B33\"/><stop offset=\"1\" stop-color=\"#4F2F17\"/></linearGradient>\n <linearGradient id=\"ph_sack_m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F7D6A0\"/><stop offset=\".5\" stop-color=\"#C8863E\"/><stop offset=\"1\" stop-color=\"#7C4A1B\"/></linearGradient>\n <linearGradient id=\"ph_sack_i\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8A8378\"/><stop offset=\".5\" stop-color=\"#4A443C\"/><stop offset=\"1\" stop-color=\"#25211C\"/></linearGradient>\n <linearGradient id=\"ph_sack_s\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FBEFC8\"/><stop offset=\"1\" stop-color=\"#DDB75E\"/></linearGradient>\n <linearGradient id=\"ph_sack_g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#E3F0EC\" stop-opacity=\".95\"/><stop offset=\".5\" stop-color=\"#fff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#E3F0EC\" stop-opacity=\".9\"/></linearGradient>\n <linearGradient id=\"ph_sack_w\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#CFEAF6\"/><stop offset=\"1\" stop-color=\"#7FBBDD\"/></linearGradient>\n <linearGradient id=\"ph_sack_f\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F4F8FA\"/><stop offset=\".6\" stop-color=\"#C5D3DB\"/><stop offset=\"1\" stop-color=\"#8FA2AE\"/></linearGradient>\n <linearGradient id=\"ph_sack_r\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9C98F\"/><stop offset=\"1\" stop-color=\"#A9783D\"/></linearGradient>\n <filter id=\"ph_sack_d\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"170%\"><feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"1.5\" flood-color=\"#3b2a14\" flood-opacity=\".4\"/></filter></defs><ellipse cx=\"24\" cy=\"43.500\" rx=\"16\" ry=\"2.500\" fill=\"#3b2a14\" opacity=\".22\"/>\n  <defs><linearGradient id=\"ph_sack_z\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F0DDB4\"/><stop offset=\".6\" stop-color=\"#CDAF74\"/><stop offset=\"1\" stop-color=\"#9C7F46\"/></linearGradient></defs>\n  <path d=\"M15 12c-5 7-8 16-8 25 0 4.500 6 6.500 17 6.500S41 41.500 41 37c0-9-3-18-8-25Z\" fill=\"url(#ph_sack_z)\" stroke=\"#00000030\" filter=\"url(#ph_sack_d)\"/>\n  <path d=\"M15 12c2-4 5-6 9-6s7 2 9 6c-5 2.500-13 2.500-18 0Z\" fill=\"#E4CD9B\" stroke=\"#00000030\"/>\n  <path d=\"M15.500 12.500c5 2.600 12 2.600 17 0\" stroke=\"#7C4A1B\" stroke-width=\"2.600\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M10 26c8 3 20 3 28 0\" stroke=\"#fff\" stroke-width=\"1\" opacity=\".25\" fill=\"none\"/>\n  <ellipse cx=\"24\" cy=\"29\" rx=\"9.500\" ry=\"8\" fill=\"#FFFDF6\" stroke=\"#C7A96C\" stroke-width=\"1\"/>\n  <text x=\"24\" y=\"33.500\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-weight=\"700\" font-size=\"13\" fill=\"#7C4A1B\">%</text>\n  <path d=\"M11 20c-1.500 5-2 10-1.500 15\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".4\" fill=\"none\"/></svg>","uncovered":"<svg viewBox=\"0 0 48 48\"><defs>\n <radialGradient id=\"ph_uncovered_c\" cx=\".38\" cy=\".3\" r=\".85\"><stop offset=\"0\" stop-color=\"#EFC07A\"/><stop offset=\".55\" stop-color=\"#B9772E\"/><stop offset=\"1\" stop-color=\"#6B3A12\"/></radialGradient>\n <radialGradient id=\"ph_uncovered_h\" cx=\".4\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#FFF6DF\"/><stop offset=\".6\" stop-color=\"#F2DDB0\"/><stop offset=\"1\" stop-color=\"#D9B77A\"/></radialGradient>\n <linearGradient id=\"ph_uncovered_b\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8D5B33\"/><stop offset=\"1\" stop-color=\"#4F2F17\"/></linearGradient>\n <linearGradient id=\"ph_uncovered_m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F7D6A0\"/><stop offset=\".5\" stop-color=\"#C8863E\"/><stop offset=\"1\" stop-color=\"#7C4A1B\"/></linearGradient>\n <linearGradient id=\"ph_uncovered_i\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8A8378\"/><stop offset=\".5\" stop-color=\"#4A443C\"/><stop offset=\"1\" stop-color=\"#25211C\"/></linearGradient>\n <linearGradient id=\"ph_uncovered_s\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FBEFC8\"/><stop offset=\"1\" stop-color=\"#DDB75E\"/></linearGradient>\n <linearGradient id=\"ph_uncovered_g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#E3F0EC\" stop-opacity=\".95\"/><stop offset=\".5\" stop-color=\"#fff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#E3F0EC\" stop-opacity=\".9\"/></linearGradient>\n <linearGradient id=\"ph_uncovered_w\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#CFEAF6\"/><stop offset=\"1\" stop-color=\"#7FBBDD\"/></linearGradient>\n <linearGradient id=\"ph_uncovered_f\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F4F8FA\"/><stop offset=\".6\" stop-color=\"#C5D3DB\"/><stop offset=\"1\" stop-color=\"#8FA2AE\"/></linearGradient>\n <linearGradient id=\"ph_uncovered_r\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9C98F\"/><stop offset=\"1\" stop-color=\"#A9783D\"/></linearGradient>\n <filter id=\"ph_uncovered_d\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"170%\"><feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"1.5\" flood-color=\"#3b2a14\" flood-opacity=\".4\"/></filter></defs><ellipse cx=\"24\" cy=\"43.500\" rx=\"16\" ry=\"2.500\" fill=\"#3b2a14\" opacity=\".22\"/>\n  <g transform=\"rotate(-22 12 14)\"><path d=\"M0 12c0-6 5-9 12-9s12 3 12 9Z\" fill=\"url(#ph_uncovered_i)\" stroke=\"#00000030\"/><circle cx=\"12\" cy=\"2.500\" r=\"2.400\" fill=\"url(#ph_uncovered_m)\"/></g>\n  <path d=\"M6 24h36v9c0 6-5 9.500-10 9.500H16c-5 0-10-3.500-10-9.500Z\" fill=\"url(#ph_uncovered_i)\" stroke=\"#00000030\" filter=\"url(#ph_uncovered_d)\"/>\n  <rect x=\"2\" y=\"26\" width=\"6\" height=\"5\" rx=\"2.500\" fill=\"#3B362F\"/><rect x=\"40\" y=\"26\" width=\"6\" height=\"5\" rx=\"2.500\" fill=\"#3B362F\"/>\n  <ellipse cx=\"24\" cy=\"24.500\" rx=\"18\" ry=\"3.400\" fill=\"#1F1B17\"/>\n  <path d=\"M10 25c0-7 6-10 14-10s14 3 14 10c-4 2-24 2-28 0Z\" fill=\"url(#ph_uncovered_c)\" stroke=\"#00000030\"/>\n  <path d=\"M15 22c3-3 7-4 11-3.500M24 25c3-1.500 7-1.800 10-1\" fill=\"none\" stroke=\"#FFE9BE\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <path d=\"M14 20c2.500-2.500 5.500-3.500 9-3.500\" stroke=\"#fff\" stroke-width=\"1.600\" stroke-linecap=\"round\" opacity=\".5\" fill=\"none\"/></svg>","score":"<svg viewBox=\"0 0 48 48\"><defs>\n <radialGradient id=\"ph_score_c\" cx=\".38\" cy=\".3\" r=\".85\"><stop offset=\"0\" stop-color=\"#EFC07A\"/><stop offset=\".55\" stop-color=\"#B9772E\"/><stop offset=\"1\" stop-color=\"#6B3A12\"/></radialGradient>\n <radialGradient id=\"ph_score_h\" cx=\".4\" cy=\".3\" r=\".9\"><stop offset=\"0\" stop-color=\"#FFF6DF\"/><stop offset=\".6\" stop-color=\"#F2DDB0\"/><stop offset=\"1\" stop-color=\"#D9B77A\"/></radialGradient>\n <linearGradient id=\"ph_score_b\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8D5B33\"/><stop offset=\"1\" stop-color=\"#4F2F17\"/></linearGradient>\n <linearGradient id=\"ph_score_m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F7D6A0\"/><stop offset=\".5\" stop-color=\"#C8863E\"/><stop offset=\"1\" stop-color=\"#7C4A1B\"/></linearGradient>\n <linearGradient id=\"ph_score_i\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8A8378\"/><stop offset=\".5\" stop-color=\"#4A443C\"/><stop offset=\"1\" stop-color=\"#25211C\"/></linearGradient>\n <linearGradient id=\"ph_score_s\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FBEFC8\"/><stop offset=\"1\" stop-color=\"#DDB75E\"/></linearGradient>\n <linearGradient id=\"ph_score_g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#E3F0EC\" stop-opacity=\".95\"/><stop offset=\".5\" stop-color=\"#fff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#E3F0EC\" stop-opacity=\".9\"/></linearGradient>\n <linearGradient id=\"ph_score_w\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#CFEAF6\"/><stop offset=\"1\" stop-color=\"#7FBBDD\"/></linearGradient>\n <linearGradient id=\"ph_score_f\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F4F8FA\"/><stop offset=\".6\" stop-color=\"#C5D3DB\"/><stop offset=\"1\" stop-color=\"#8FA2AE\"/></linearGradient>\n <linearGradient id=\"ph_score_r\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9C98F\"/><stop offset=\"1\" stop-color=\"#A9783D\"/></linearGradient>\n <filter id=\"ph_score_d\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"170%\"><feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"1.5\" flood-color=\"#3b2a14\" flood-opacity=\".4\"/></filter></defs><ellipse cx=\"24\" cy=\"43.500\" rx=\"16\" ry=\"2.500\" fill=\"#3b2a14\" opacity=\".22\"/><rect x=\"4\" y=\"36\" width=\"40\" height=\"6\" rx=\"3\" fill=\"url(#ph_score_b)\" stroke=\"#00000030\" filter=\"url(#ph_score_d)\"/><rect x=\"6\" y=\"37\" width=\"36\" height=\"1.400\" rx=\".7\" fill=\"#fff\" opacity=\".3\"/>\n  <path d=\"M5 35c-1-8 6-15 19-15s20 7 19 15c0 1.600-5 2.400-19 2.400S5 36.600 5 35Z\" fill=\"url(#ph_score_c)\" stroke=\"#00000030\" filter=\"url(#ph_score_d)\"/>\n  <path d=\"M13 31c4-6 11-9 20-8\" fill=\"none\" stroke=\"#FFE9BE\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  <path d=\"M15 27c3-3 7-4.500 11-5\" stroke=\"#fff\" stroke-width=\"1.800\" stroke-linecap=\"round\" opacity=\".5\" fill=\"none\"/>\n  <g transform=\"rotate(32 34 14)\"><rect x=\"32.500\" y=\"2\" width=\"3.400\" height=\"14\" rx=\"1.500\" fill=\"url(#ph_score_b)\" stroke=\"#00000030\"/><path d=\"M31 16h6.600l.6 2.600c-2.500 1.200-5.500 1.200-7.800 0Z\" fill=\"url(#ph_score_f)\" stroke=\"#7F8F99\" stroke-width=\".7\"/></g>\n  <g fill=\"#FFD25E\" opacity=\".95\"><circle cx=\"40\" cy=\"10\" r=\"1.200\"/><circle cx=\"43\" cy=\"14\" r=\".8\"/></g></svg>"};
+  PHASE_ICONS_3D.mixer = "<svg viewBox=\"0 0 48 48\"><defs><linearGradient id=\"mx_body\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#7A7F88\"/><stop offset=\".55\" stop-color=\"#4A4E56\"/><stop offset=\"1\" stop-color=\"#2A2C31\"/></linearGradient><linearGradient id=\"mx_bowl\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#8A8F99\"/><stop offset=\".45\" stop-color=\"#F1F3F6\"/><stop offset=\"1\" stop-color=\"#7A808A\"/></linearGradient><linearGradient id=\"mx_base\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#43464D\"/><stop offset=\"1\" stop-color=\"#1F2125\"/></linearGradient><radialGradient id=\"mx_dough\" cx=\".4\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFF8E2\"/><stop offset=\"1\" stop-color=\"#EBCB8E\"/></radialGradient><filter id=\"mx_d\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"170%\"><feDropShadow dx=\"0\" dy=\"2.2\" stdDeviation=\"1.6\" flood-color=\"#3b2a14\" flood-opacity=\"0.4\"/></filter></defs><ellipse cx=\"24\" cy=\"44.5\" rx=\"17\" ry=\"2.4\" fill=\"#3b2a14\" opacity=\".18\"/><g filter=\"url(#mx_d)\"> <rect x=\"7\" y=\"37\" width=\"34\" height=\"7\" rx=\"3\" fill=\"url(#mx_base)\" stroke=\"#00000030\"/> <rect x=\"31\" y=\"9\" width=\"9\" height=\"30\" rx=\"3.5\" fill=\"url(#mx_body)\" stroke=\"#00000030\"/> <rect x=\"12\" y=\"7\" width=\"28\" height=\"9\" rx=\"4.5\" fill=\"url(#mx_body)\" stroke=\"#00000030\"/> <path d=\"M9 24h24l-2.2 12.5c-.3 1.6-1.6 2.5-3.2 2.5H14.4c-1.6 0-2.9-.9-3.2-2.5Z\" fill=\"url(#mx_bowl)\" stroke=\"#00000035\"/></g><ellipse cx=\"21\" cy=\"24.2\" rx=\"12\" ry=\"2.6\" fill=\"#5E646E\"/><ellipse cx=\"21\" cy=\"24.6\" rx=\"9.5\" ry=\"2\" fill=\"url(#mx_dough)\"/><path d=\"M21 16v4.5c0 1.4 2.4 1.6 2.4 3s-2.4 1.6-2.4 3\" fill=\"none\" stroke=\"#C9CDD4\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M14 10.5h20\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\".35\"/><path d=\"M33.5 13v22\" stroke=\"#fff\" stroke-width=\"1.2\" stroke-linecap=\"round\" opacity=\".25\"/><path d=\"M12.5 27.5l1.4 8\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\".55\"/></svg>";
   // Every inserted icon gets its own gradient ids, so the same icon can appear
   // in several places (even inside hidden tabs) without breaking.
   let svgInstanceCounter = 0;
@@ -2539,6 +2600,20 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
   // Phase alarm (Autolyse): ring once when its running timer reaches the set minutes.
   function checkPhaseAlarms() {
     try {
+      if (foldsAlarmOn && foldsTimerStartedAt && !foldsCompleted && foldsAlarmFiredFor !== foldsTimerStartedAt) {
+        const fm = parseFloat(foldsAlarmMinutes);
+        if (isFinite(fm) && fm > 0 && Date.now() - foldsTimerStartedAt >= fm * 60000) {
+          foldsAlarmFiredFor = foldsTimerStartedAt;
+          snapshotSession();
+          const flabel = "Folds \u00b7 " + (Math.round(fm * 10) / 10) + " min";
+          const fring = () => { playChime(); try { if (navigator.vibrate) navigator.vibrate([400, 150, 400, 150, 400]); } catch (e) {} };
+          fring();
+          sendTimerNotification(flabel, "Time for the next stretch & fold.");
+          showBreadDoneOverlay(flabel, { keepOpen: true, phaseKey: "folds", hint: "Tap anywhere to dismiss<br>then log your Stretch &amp; Folds" });
+          clearInterval(window.__phaseAlarmLoop);
+          window.__phaseAlarmLoop = setInterval(fring, 3500);
+        }
+      }
       phases.forEach((p) => {
         if (!p.alarmOn || !p.timerStartedAt || p.completed) return;
         const mins = parseFloat(p.alarmMinutes);
@@ -2559,7 +2634,8 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
   }
   setInterval(checkPhaseAlarms, 1000);
 
-  function render() {
+  function render() { renderCore(); try { mixerAfterRender(); } catch (e) {} }
+  function renderCore() {
     el("sessionStatus").style.display = sessionStarted ? "block" : "none";
     el("loafQtyDisplay").textContent = loafMultiplier;
 
@@ -2575,6 +2651,8 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     }).map((p) => {
       let rowCls = "phase-row";
       let nameCls = "p-name" + (p.completed ? " done" : "");
+      let mixerColor = null;
+      if (p.key === "bulk" && !mixerHidden()) { mixerColor = RAINBOW_PALETTE[colorIdx % RAINBOW_PALETTE.length]; colorIdx++; }
       const color = RAINBOW_PALETTE[colorIdx % RAINBOW_PALETTE.length];
       colorIdx++;
       let tag = p.completed
@@ -2588,7 +2666,16 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
       }
       const colorStyle = `style="background:${color.bg}; border-color:${color.border};"`;
       const rowLabel = p.label;
-      let rowHtml = `<button class="${rowCls}" data-key="${p.key}" ${colorStyle}>
+      let mixerRowHtml = "";
+      if (p.key === "bulk" && mixerColor) {
+        const mc = mixerColor;
+        mixerRowHtml = `<button class="phase-row" id="mixerToggleRow" type="button" style="background:${mc.bg}; border-color:${mc.border};">
+          ${phaseIco("mixer")}<span class="serif p-name">OONI Mixer Pro</span>
+          <span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:16px;">&#127838;</span>
+        </button>
+        <div class="card tinted" id="mixerPanel" style="display:none; --tint-bg:${mc.bg}; --tint-border:${mc.border}; --tb1:${mc.b1}; --tb2:${mc.b2}; --tink:${mc.tink}; --tedge:${mc.tedge};"></div>`;
+      }
+      let rowHtml = mixerRowHtml + `<button class="${rowCls}" data-key="${p.key}" ${colorStyle}>
         ${phaseIco(p.key)}<span class="serif ${nameCls}">${rowLabel}</span>
         ${durationBadge}
         ${tag}
@@ -3861,6 +3948,16 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
               <input class="field-input" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="HH:MM" data-role="foldEndTimeInput" data-time24="1" value="${foldsEndTime ? formatTimeInputDisplay(foldsEndTime) : ""}" style="width:100%; box-sizing:border-box; padding:10px 12px;" />
             </div>
           </div>
+          <div class="warm-row" style="display:flex; gap:10px; width:100%;">
+            <div style="display:flex; flex-direction:column; gap:6px; flex:1;">
+              <label style="font-size:14px; font-weight:600; color:var(--ink);">Alarm</label>
+              <button type="button" class="warm-toggle alarm-toggle${foldsAlarmOn ? " on" : ""}" id="foldsAlarmToggle"><span class="warm-ico">&#9200;</span><span class="warm-txt">${foldsAlarmOn ? "On" : "Off"}</span></button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px; flex:1;">
+              <label style="font-size:14px; font-weight:600; color:var(--ink);">Ring after (min)</label>
+              <input class="field-input" type="text" inputmode="numeric" id="foldsAlarmMinutes" value="${foldsAlarmMinutes}" style="width:100%; box-sizing:border-box;" />
+            </div>
+          </div>
           <p id="foldDurationNote" style="margin:2px 0 0; font-size:13px; color:var(--muted); display:${foldDurationSeconds !== null ? "block" : "none"};">${foldDurationSeconds !== null ? "Duration: " + formatDurationWords(foldDurationSeconds) : ""}</p>
         </div>
 
@@ -3911,6 +4008,19 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
 
     el("foldsTempInput").addEventListener("input", (e) => { foldsTemp = e.target.value; sessionStarted = true; if (!sessionStartedAt) sessionStartedAt = Date.now(); snapshotSession(); });
     el("foldsPHInput").addEventListener("input", (e) => { foldsPH = e.target.value; sessionStarted = true; if (!sessionStartedAt) sessionStartedAt = Date.now(); snapshotSession(); });
+    el("foldsAlarmToggle").addEventListener("click", (e) => {
+      e.preventDefault();
+      foldsAlarmOn = !foldsAlarmOn;
+      e.currentTarget.classList.toggle("on", foldsAlarmOn);
+      e.currentTarget.querySelector(".warm-txt").textContent = foldsAlarmOn ? "On" : "Off";
+      snapshotSession();
+    });
+    el("foldsAlarmMinutes").addEventListener("input", (e) => {
+      const v = parseFloat(String(e.target.value).replace(",", "."));
+      foldsAlarmMinutes = isFinite(v) && v > 0 ? v : e.target.value;
+      foldsAlarmFiredFor = null;
+      snapshotSession();
+    });
     el("foldsWarmSetInput").addEventListener("input", (e) => { foldsWarmSet = e.target.value; sessionStarted = true; if (!sessionStartedAt) sessionStartedAt = Date.now(); snapshotSession(); });
     el("foldsWarmBtn").addEventListener("click", (e) => {
       e.preventDefault();
@@ -3969,6 +4079,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
           }
         } else {
           foldsTimerStartedAt = Date.now();
+          try { if (foldsAlarmOn && iosAlarmGet().on) { const fm = parseFloat(foldsAlarmMinutes); if (isFinite(fm) && fm > 0) setTimeout(() => startIphoneTimer(fm), 250); } } catch (e) {}
           {
             const sIn = container.querySelector('[data-role="foldStartTimeInput"]');
             if (sIn) {
@@ -6147,6 +6258,109 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     if (ev.target && ev.target.id === "iosAlarmName") { const o = iosAlarmGet(); o.name = ev.target.value; iosAlarmSet(o); }
   });
 
+
+  // ===== OONI Mixer Pro: editable mixing steps (speed % + minutes), each with a countdown that rings =====
+  const MIXER_KEY = "sdMixerProgram", MIXER_RUN_KEY = "sdMixerRun";
+  const MIXER_DEFAULT = [
+    { name: "Add levain & salt", speed: 15, mins: 1 },
+    { name: "Mix", speed: 40, mins: 6 },
+    { name: "No windowpane? Mix again", speed: 45, mins: 2 },
+  ];
+  let mixerOpen = false, mixerAlarmLoop = null;
+  function mixerHidden() { try { return localStorage.getItem("sdMixerHidden") === "1"; } catch (e) { return false; } }
+  function mixerSetHidden(h) { try { if (h) localStorage.setItem("sdMixerHidden", "1"); else localStorage.removeItem("sdMixerHidden"); } catch (e) {} }
+  function mixerSteps() {
+    try { const v = JSON.parse(localStorage.getItem(MIXER_KEY) || "null"); if (Array.isArray(v) && v.length) return v; } catch (e) {}
+    return MIXER_DEFAULT.map((x) => ({ ...x }));
+  }
+  function mixerSave(steps) { try { localStorage.setItem(MIXER_KEY, JSON.stringify(steps)); } catch (e) {} }
+  function mixerRun() { try { return JSON.parse(localStorage.getItem(MIXER_RUN_KEY) || "null"); } catch (e) { return null; } }
+  function mixerSetRun(r) { try { if (r) localStorage.setItem(MIXER_RUN_KEY, JSON.stringify(r)); else localStorage.removeItem(MIXER_RUN_KEY); } catch (e) {} }
+  function fmtMS(ms) { const t = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); }
+  function esc(v) { return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+  function renderMixerPanel() {
+    const panel = document.getElementById("mixerPanel"); if (!panel) return;
+    panel.style.display = mixerOpen ? "flex" : "none";
+    if (!mixerOpen) return;
+    const steps = mixerSteps(), run = mixerRun();
+    let nextIdx = null; try { const nv = localStorage.getItem("sdMixerNext"); nextIdx = nv === null || nv === "" ? null : +nv; } catch (e) {}
+    const runStep = run ? steps[run.idx] : null;
+    panel.innerHTML = `
+      <button type="button" class="pill mixer-hand-btn" id="mixerHandBtn"><span class="pill-ico">&#9995;</span>Mixing by hand? Remove this step</button>
+      <div class="ingredients-box mixer-box">
+        ${steps.map((st, i) => `
+        <div class="mixer-row" data-mix-idx="${i}">
+          <div class="mx-line1"><span class="mx-num">${i + 1}</span><input class="field-input mx-name" type="text" data-mx="name" value="${esc(st.name)}" placeholder="What to do" /></div>
+          <div class="mx-line2">
+            <label>Speed</label><div class="mx-unit"><input class="field-input" type="text" inputmode="numeric" data-mx="speed" value="${esc(st.speed)}" /><span>%</span></div>
+            <label>Min</label><input class="field-input mx-min" type="text" inputmode="decimal" data-mx="mins" value="${esc(st.mins)}" />
+          </div>
+        </div>`).join("")}
+        <div class="mixer-tools">
+          <button class="stepper-btn" type="button" id="mixerAddBtn" title="Add a step">&#43;</button>
+          ${steps.length > 1 ? `<button type="button" class="close-word" id="mixerRemoveBtn">REMOVE LAST STEP</button>` : ""}
+          <button type="button" class="close-word" id="mixerResetBtn">RESET TO BASIC</button>
+        </div>
+      </div>
+      <p class="phase-sub" style="margin:0;">Your mixing steps with speed and minutes. Change any of them; they&rsquo;re saved for next time.</p>`;
+    panel.querySelectorAll("[data-mx]").forEach((inp) => inp.addEventListener("input", () => {
+      const row = inp.closest("[data-mix-idx]"); const i = +row.getAttribute("data-mix-idx");
+      const s2 = mixerSteps(); const k = inp.getAttribute("data-mx");
+      s2[i][k] = k === "name" ? inp.value : inp.value.replace(",", ".");
+      mixerSave(s2);
+    }));
+    const add = panel.querySelector("#mixerAddBtn");
+    if (add) add.addEventListener("click", (e) => { e.preventDefault(); const s2 = mixerSteps(); s2.push({ name: "", speed: 40, mins: 1 }); mixerSave(s2); renderMixerPanel(); });
+    const rem = panel.querySelector("#mixerRemoveBtn");
+    if (rem) rem.addEventListener("click", (e) => { e.preventDefault(); const s2 = mixerSteps(); if (s2.length > 1) s2.pop(); mixerSave(s2); renderMixerPanel(); });
+    const hand = panel.querySelector("#mixerHandBtn");
+    if (hand) hand.addEventListener("click", (e) => { e.preventDefault(); mixerSetHidden(true); mixerOpen = false; render(); mixerPaintSetting(); });
+    const rst = panel.querySelector("#mixerResetBtn");
+    if (rst) rst.addEventListener("click", (e) => { e.preventDefault(); mixerSave(MIXER_DEFAULT.map((x) => ({ ...x }))); renderMixerPanel(); });
+  }
+  function mixerStart(i) {
+    const st = mixerSteps()[i]; if (!st) return;
+    const mins = parseFloat(st.mins); if (!isFinite(mins) || mins <= 0) return;
+    mixerSetRun({ idx: i, endsAt: Date.now() + mins * 60000 });
+    try { localStorage.removeItem("sdMixerNext"); } catch (e) {}
+    sessionStarted = true; if (!sessionStartedAt) sessionStartedAt = Date.now();
+    renderMixerPanel();
+  }
+  function mixerTick() {
+    const run = mixerRun(); if (!run || run.fired) return;
+    const cd = document.getElementById("mixerCountdown");
+    if (cd) cd.textContent = fmtMS(run.endsAt - Date.now());
+    if (Date.now() < run.endsAt) return;
+    const steps = mixerSteps(), st = steps[run.idx] || {};
+    mixerSetRun(null);
+    const label = "Mixer · " + (st.speed || "") + "% · " + (st.mins || "") + " min";
+    const ring = () => { playChime(); try { if (navigator.vibrate) navigator.vibrate([400, 150, 400, 150, 400]); } catch (e) {} };
+    ring();
+    showBreadDoneOverlay(label, { keepOpen: true, phaseKey: "mixer", hint: "Tap anywhere to stop the alarm" + (steps[run.idx + 1] ? "<br>next: " + esc(steps[run.idx + 1].name || ("step " + (run.idx + 2))) : "") });
+    clearInterval(window.__phaseAlarmLoop);
+    window.__phaseAlarmLoop = setInterval(ring, 3500);
+    sendTimerNotification(label, "Mixing step done.");
+    const nextIdx = steps[run.idx + 1] ? run.idx + 1 : null;
+    try { localStorage.setItem("sdMixerNext", nextIdx === null ? "" : String(nextIdx)); } catch (e) {}
+    renderMixerPanel();
+  }
+  function mixerPaintSetting() {
+    const t = document.getElementById("settingsMixerToggle"), sub = document.getElementById("settingsMixerSub");
+    const on = !mixerHidden();
+    if (t) { t.classList.toggle("on", on); t.querySelector(".warm-txt").textContent = on ? "On" : "Off"; }
+    if (sub) sub.textContent = on ? "Shown on the Bake page" : "Hidden \u00b7 mixing by hand";
+  }
+  document.addEventListener("click", (ev) => {
+    const t = ev.target; if (!t || !t.closest || !t.closest("#settingsMixerBtn")) return;
+    ev.preventDefault(); mixerSetHidden(!mixerHidden()); mixerPaintSetting(); render();
+  });
+  function mixerAfterRender() {
+    mixerPaintSetting();
+    const row = document.getElementById("mixerToggleRow"); if (!row) return;
+    const ch = row.querySelector(".collapse-btn"); if (ch) ch.classList.toggle("collapsed", !mixerOpen);
+    if (!row.__wired) { row.__wired = true; row.addEventListener("click", () => { mixerOpen = !mixerOpen; renderMixerPanel(); const c = row.querySelector(".collapse-btn"); if (c) c.classList.toggle("collapsed", !mixerOpen); }); }
+    renderMixerPanel();
+  }
   function updateBakeLogLockUI() {
     const btn = el("bakeLogLockBtn");
     const hint = el("bakeLogLockHint");
@@ -7781,8 +7995,9 @@ async function actionCreatePdfBakeLog() {
       <button type="button" class="phase-row" id="settingsHelpBtn" style="background:#F7E2CB; border-color:#E8C8A4;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="sh_b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6B5B"/><stop offset="1" stop-color="#143A31"/></linearGradient><linearGradient id="sh_p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#EAD9B6"/></linearGradient><filter id="sh_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44" rx="14" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#sh_d)"><rect x="11" y="7" width="28" height="34" rx="3" fill="url(#sh_p)" stroke="#00000030"/><rect x="9" y="5" width="27" height="34" rx="3" fill="url(#sh_b)" stroke="#00000030"/></g><rect x="14" y="11" width="17" height="7" rx="1.5" fill="#FBEFC8"/><text x="22.5" y="34" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="13" fill="#FBEFC8">?</text><path d="M12 9v26" stroke="#fff" stroke-width="1.6" opacity=".35" stroke-linecap="round"/></svg></span><span class="serif p-name">How to use this app<span class="s-sub">Step-by-step guide &amp; what&rsquo;s new</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
       <button type="button" class="phase-row" id="settingsSaveBtn" style="background:#F5E8BE; border-color:#E4D393;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="sd_b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E7BC4"/><stop offset="1" stop-color="#4A3A7E"/></linearGradient><linearGradient id="sd_l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#EADFC8"/></linearGradient><filter id="sd_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44" rx="14" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#sd_d)"><path d="M8 9a3 3 0 0 1 3-3h22l7 7v24a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3Z" fill="url(#sd_b)" stroke="#00000030"/></g><rect x="14" y="6" width="17" height="11" rx="1.5" fill="#D9D3E8"/><rect x="25" y="8" width="4" height="7" rx="1" fill="#4A3A7E"/><rect x="13" y="24" width="22" height="14" rx="2" fill="url(#sd_l)"/><path d="M16 29h16M16 33h12" stroke="#B9A88A" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="serif p-name">Save &amp; Backup<span class="s-sub">Save a copy, restore, PDF, sync, share</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
       <button type="button" class="phase-row" id="settingsIosAlarmBtn" style="background:#E3EBCB; border-color:#C6D3A0;"><span class="phase-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="27" y="3" width="10" height="7" rx="2" fill="#C98A47"/><rect x="45" y="11" width="7" height="6" rx="2" fill="#C98A47" transform="rotate(40 48 14)"/><circle cx="32" cy="36" r="24" fill="#B3712F"/><circle cx="32" cy="36" r="20" fill="#FFF3DC"/><g stroke="#B3712F" stroke-width="2" stroke-linecap="round"><path d="M32 18v4M32 50v4M14 36h4M46 36h4"/></g><path d="M32 36V23" stroke="#5B4B7A" stroke-width="3" stroke-linecap="round"/><path d="M32 36l8 5" stroke="#E091C7" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="36" r="3" fill="#5B4B7A"/></svg></span><span class="serif p-name">iPhone Alarm<span class="s-sub">Rings even when the phone is asleep</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
+      <button type="button" class="phase-row" id="settingsMixerBtn" style="background:#D8E4EA; border-color:#B2C8D4;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="smx_body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A7F88"/><stop offset=".55" stop-color="#4A4E56"/><stop offset="1" stop-color="#2A2C31"/></linearGradient><linearGradient id="smx_bowl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".45" stop-color="#F1F3F6"/><stop offset="1" stop-color="#7A808A"/></linearGradient><linearGradient id="smx_base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43464D"/><stop offset="1" stop-color="#1F2125"/></linearGradient><radialGradient id="smx_dough" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#EBCB8E"/></radialGradient><filter id="smx_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44.5" rx="17" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#smx_d)"> <rect x="7" y="37" width="34" height="7" rx="3" fill="url(#smx_base)" stroke="#00000030"/> <rect x="31" y="9" width="9" height="30" rx="3.5" fill="url(#smx_body)" stroke="#00000030"/> <rect x="12" y="7" width="28" height="9" rx="4.5" fill="url(#smx_body)" stroke="#00000030"/> <path d="M9 24h24l-2.2 12.5c-.3 1.6-1.6 2.5-3.2 2.5H14.4c-1.6 0-2.9-.9-3.2-2.5Z" fill="url(#smx_bowl)" stroke="#00000035"/></g><ellipse cx="21" cy="24.2" rx="12" ry="2.6" fill="#5E646E"/><ellipse cx="21" cy="24.6" rx="9.5" ry="2" fill="url(#smx_dough)"/><path d="M21 16v4.5c0 1.4 2.4 1.6 2.4 3s-2.4 1.6-2.4 3" fill="none" stroke="#C9CDD4" stroke-width="2" stroke-linecap="round"/><path d="M14 10.5h20" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".35"/><path d="M33.5 13v22" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".25"/><path d="M12.5 27.5l1.4 8" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></svg></span><span class="serif p-name">OONI Mixer Pro<span class="s-sub" id="settingsMixerSub">Shown on the Bake page</span></span><span class="warm-toggle on" id="settingsMixerToggle" style="width:84px; flex:none; pointer-events:none;"><span class="warm-ico">&#127838;</span><span class="warm-txt">On</span></span></button>
     </div>
-    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.49</p>
+    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.51</p>
   </div>
 </div>
 
@@ -7792,7 +8007,7 @@ async function actionCreatePdfBakeLog() {
       <h1 class="serif" style="margin:0; font-size:30px;">iPhone Alarm</h1>
       <button type="button" class="close-word" id="closeIosAlarmBtn" title="Close">CLOSE</button>
     </div>
-    <p style="margin:0; font-size:14px; color:var(--muted); line-height:1.45;">When this is On, starting the <strong>Autolyse</strong> timer also starts your iPhone&rsquo;s own Clock timer for the same minutes, so it rings even if the phone is locked or asleep.</p>
+    <p style="margin:0; font-size:14px; color:var(--muted); line-height:1.45;">When this is On, starting the <strong>Autolyse</strong> or <strong>Folds</strong> timer also starts your iPhone&rsquo;s own Clock timer for the same minutes, so it rings even if the phone is locked or asleep.</p>
     <div class="warm-row" style="display:flex; gap:10px; width:100%;">
       <div style="display:flex; flex-direction:column; gap:6px; flex:1;">
         <label style="font-size:14px; font-weight:600; color:var(--ink);">Use iPhone timer</label>
@@ -7827,7 +8042,11 @@ async function actionCreatePdfBakeLog() {
     <div style="font-size:15px; color:var(--ink); line-height:1.5;">
       <p style="margin:0 0 10px; color:var(--muted);">A simple guide for this bake timer.</p>
       <div style="margin:0 0 10px; padding:10px 12px; border-radius:12px; background:var(--accent-bg, #F8E6F1); border:1px solid var(--line);">
-        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.49</p>
+        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.51</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;"><strong>Folds alarm:</strong> start the Folds timer for each rest and it rings at 30 minutes (change it or turn it Off in Folds). Alarm sounds now work on iPhone: the app switches its sound on with your first tap, so keep the app open on the screen.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.50</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">New <strong>OONI Mixer Pro</strong> button before Bulk Fermentation: your mixing steps with speed % and minutes (basic: 15% 1 min with levain &amp; salt, 40% 6 min, 45% 2 min if no windowpane). Edit, add or remove steps any time. Mixing by hand? Tap the button at the top of the window to remove the OONI Mixer Pro; turn it back on in Settings.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.49</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">One-time correction for today&rsquo;s bake: Levain 09:43&ndash;16:30 and Autolyse 16:00&ndash;16:30 marked done, Bulk Fermentation running since 16:30.</p>
         <p style="margin:0 0 4px; font-weight:700;">v2.48</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">If you tap <strong>Mark Done</strong> by mistake, tapping it again (Mark Not Done) or Undo now brings the timer back exactly where it was, never to 0. Today&rsquo;s Levain is restored to running since 09:43.</p>
