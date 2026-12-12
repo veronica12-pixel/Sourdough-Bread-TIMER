@@ -701,6 +701,11 @@
   .tabbtn.tab-recipe.active { color: #482F74; background: #E4D8F8; }
   .tabbtn.tab-ddt.active { color: #562F74; background: #EAD8F8; }
   .tabbtn.tab-loafweight.active { color: #642F74; background: #F0D8F8; }
+  .tabbtn.tab-settings.active { color: #742F68; background: #F8D8F2; }
+  #bottomSettingsBtn_7 { margin-left: -2px; }
+  nav.tabbar .tabbtn { padding-left: 1px; padding-right: 1px; }
+  nav.tabbar .tabbtn-3line { font-size: 9.5px; letter-spacing: -0.35px; word-break: keep-all; overflow-wrap: normal; }
+  nav.tabbar .tabbtn-icon, nav.tabbar .tabbtn-icon svg { width: 42px; height: 42px; }
   .tabbtn.tab-bakelog.active { color: #722F74; background: #F7D8F8; }
   .tabbtn-2line { line-height: 1.2; text-align: center; display: block; }
   .tabbtn-3line { line-height: 1.15; text-align: center; font-size: 10.5px; display: block; letter-spacing: -0.1px; }
@@ -968,6 +973,68 @@
     cursor: pointer;
   }
 
+/* === v2.37 Compact layout: tighter spacing on every window === */
+.wrap { padding-top: 14px !important; padding-left: 14px !important; padding-right: 14px !important; gap: 12px !important; }
+.tab-panel { gap: 12px !important; }
+.wrap h1 { font-size: 34px !important; line-height: 1 !important; }
+.subtitle, #recipeTabSubtitle, .tab-panel > div:first-child > p { font-size: 13px !important; line-height: 1.3 !important; margin-top: 4px !important; }
+.recipe-phase-card { padding: 10px 12px !important; gap: 6px !important; }
+.ingredients-title { margin-bottom: 2px !important; }
+.phase-list { gap: 5px !important; }
+.phase-row, .phase-row:has(.phase-ico) { padding: 3px 10px 3px 8px !important; min-height: 0 !important; }
+.phase-ico, .phase-ico svg { width: 28px !important; height: 28px !important; }
+.phase-row .p-name { font-size: 16px !important; }
+.phase-row button, .phase-row .phase-timer-btn { transform: scale(.85); }
+.dropbox > summary { padding-top: 7px !important; padding-bottom: 7px !important; }
+.dropbox-body { padding-bottom: 8px !important; }
+.placeholder { padding: 18px 16px !important; gap: 4px !important; }
+.placeholder .p-emoji { font-size: 28px !important; }
+.placeholder .p-title { font-size: 18px !important; }
+.placeholder .p-sub { font-size: 14px !important; }
+#notes, #recipeNotesInput { min-height: 60px !important; height: 60px !important; padding: 8px 10px !important; }
+.tab-panel label { gap: 2px !important; }
+.tab-panel input:not([type=range]):not([type=checkbox]), .tab-panel select { padding-top: 5px !important; padding-bottom: 5px !important; }
+.ingredient-row { gap: 6px !important; }
+.ingredient-row input { padding-top: 4px !important; padding-bottom: 4px !important; }
+.lw-tile { padding-top: 7px !important; padding-bottom: 7px !important; }
+.pill { padding-top: 7px !important; padding-bottom: 7px !important; }
+.end-btn { margin-top: 0 !important; }
+
+
+/* === v2.38 Settings button + window === */
+.app-copyright { margin: 2px 0 0; text-align: center; font-size: 12px; color: var(--muted-light); }
+#settingsOverlay .phase-row { margin: 0; }
+#settingsOverlay .settings-list { display: flex; flex-direction: column; gap: 8px; }
+#settingsOverlay .settings-lock { padding: 12px 14px !important; gap: 14px !important; }
+#settingsOverlay .lock-ico { width: 64px; height: 64px; flex-shrink: 0; display:flex; }
+#settingsOverlay .lock-ico svg { width: 64px; height: 64px; overflow: visible; }
+#settingsOverlay .settings-lock .p-name { font-size: 20px !important; }
+#settingsOverlay .settings-lock.unlocked { background:#D6E8DB !important; border-color:#B0CDB8 !important; }
+#settingsOverlay .s-sub { display:block; font-family: inherit; font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+
+/* === v2.39 Back buttons removed from every window (taskbar does it) === */
+#recipeBackBtn, #recipeBackBtnBottom, #calculatorBackBtn, #calculatorBackBtnBottom, #loafWeightBackBtn, #loafWeightBackBtnBottom, #ddtBackBtn, #ddtBackBtnBottom, #testimonialsBackBtn, #testimonialsBackBtnBottom { display: none !important; }
+/* === v2.39 Save & Backup window (Garden-style sections, app-style buttons) === */
+.save-sheet.card { background: var(--card, #FFF9EE); max-height: min(88vh, 720px); display: flex; flex-direction: column; gap: 10px; padding: 18px 16px 16px; }
+.save-sheet .save-lead { margin: 0; font-size: 14px; color: var(--muted); }
+.save-sheet .save-sec > summary { color: var(--ink); }
+.save-sheet .save-sec[open] > summary { padding-bottom: 4px; }
+.save-sheet .sv-p { margin: 0 0 8px; font-size: 14px; line-height: 1.4; color: color-mix(in srgb, var(--tink) 65%, #3B2F22); }
+.save-sheet .sv-small { font-size: 12.5px; }
+.save-sheet .sv-status { margin: 6px 0 0; font-size: 12px; color: color-mix(in srgb, var(--tink) 65%, #3B2F22); }
+.save-sheet .sv-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.save-sheet .sv-actions .pill { flex: 1 1 120px; justify-content: flex-start; white-space: nowrap; font-size: 15px; padding: 8px 14px 8px 8px; gap: 8px; }
+.save-sheet .pill-ico { width: 28px; height: 28px; border-radius: 9px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; background: rgba(255,255,255,0.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(60,40,20,.18); }
+.save-sheet button.pill.save-close { margin-top: 4px; width: 100%; justify-content: center; font-size: 16px; padding: 10px; font-weight: 600; background: linear-gradient(180deg, #FFFFFF 0%, #F1E8F7 100%); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 999px; }
+
+
+/* === v2.40 Bake Clock: minimal elegant (D) + session status under it === */
+#bakeClock.bake-clock-d { position: absolute; top: 0; right: 0; width: 172px; pointer-events: none; text-align: center; flex-direction: column; align-items: center; padding-top: 6px; }
+#bakeClock.bake-clock-d .bcd-label { font-size: 9.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #A8794A; }
+#bakeClock.bake-clock-d .bcd-time { font-family: Georgia, "Times New Roman", serif; font-size: 40px; font-weight: 700; color: #4b3b6b; line-height: 1.05; font-variant-numeric: lining-nums tabular-nums; }
+#bakeClock.bake-clock-d .bcd-rule { width: 120px; height: 2px; border-radius: 2px; margin: 4px auto 2px; background: linear-gradient(90deg, transparent, #D29A3A, transparent); }
+#bakeClock.bake-clock-d #sessionStatus { margin: 2px 0 0 !important; font-size: 13px !important; font-weight: 600; color: #9a84b0; }
+#recipeNameInput { display: none !important; }
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -1043,17 +1110,7 @@
     <div style="position:relative;">
       <h1 class="serif" id="pageTitle">Bake</h1>
       <div id="recipeQtyRow" style="position:relative; display:flex; flex-direction:column; flex-wrap:nowrap; align-items:flex-start; gap:8px; margin:4px 0; width:100%; max-width:100%; box-sizing:border-box;">
-        <div id="bakeClock" style="display:none; position:absolute; top:50%; right:0; transform:translateY(-50%); width:172px; height:117px; pointer-events:none;">
-          <svg viewBox="0 0 200 136" width="172" height="117" style="position:absolute; inset:0;" aria-hidden="true">
-            <defs><linearGradient id="loafFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8EC"/><stop offset="1" stop-color="#FDEBCF"/></linearGradient></defs>
-            <path d="M44 124 C36 124 34 116 34 108 V66 C14 62 10 38 28 24 C48 6 78 8 100 12 C122 8 152 6 172 24 C190 38 186 62 166 66 V108 C166 116 164 124 156 124Z" fill="url(#loafFill)" stroke="#D49A58" stroke-width="4.5" stroke-linejoin="round"/>
-            <g fill="#F0D3A6"><circle cx="58" cy="44" r="3"/><circle cx="148" cy="48" r="3.5"/><circle cx="52" cy="98" r="3"/><circle cx="150" cy="100" r="3"/><circle cx="100" cy="30" r="2.5"/></g>
-          </svg>
-          <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding-top:8px;">
-            <div id="bakeClockTime" style="font-size:25px; font-weight:800; color:#5B4B7A; font-variant-numeric:tabular-nums; line-height:1.05; letter-spacing:0.01em;">0:00:00</div>
-            <div id="bakeClockLabel" style="margin-top:3px; font-size:9.5px; font-weight:700; letter-spacing:0.07em; text-transform:uppercase; color:#A8794A;">Bake clock</div>
-          </div>
-        </div>
+        <div id="bakeClock" class="bake-clock-d" style="display:none;"><div id="bakeClockLabel" class="bcd-label">Bake clock</div><div id="bakeClockTime" class="bcd-time">0:00:00</div><div class="bcd-rule"></div><p class="phase-sub" id="sessionStatus" style="display:none;">Session in progress</p></div>
         <div style="position:relative; flex:0 0 auto; min-width:0; max-width:100%; display:flex; align-items:center; gap:8px;">
           <button type="button" id="recipeSelectBtn" style="display:inline-flex; align-items:center; gap:6px; font-size:16px; font-weight:700; color:var(--ink); background:var(--accent-tint); border:1px solid var(--accent); border-radius:999px; padding:10px 14px; font-family:inherit; cursor:pointer; max-width:100%; width:auto; box-sizing:border-box;">
             <span id="recipeHeart" style="display:none; font-size:16px; color:var(--accent); flex-shrink:0;">&#9829;</span>
@@ -1070,7 +1127,6 @@
       </div>
       <input class="subtitle" id="recipeNameInput" type="text" value="" placeholder="Select a recipe above" readonly style="border:none; background:transparent; padding:0; width:100%; font-family:inherit; outline:none; color:var(--muted); font-size:15px; cursor:default;" />
       <p id="recipeYieldNote" style="display:none; margin:2px 0 0; font-size:13px; font-weight:600; color:var(--accent-dark);"></p>
-      <p class="phase-sub" id="sessionStatus" style="margin:2px 0 0; display:none;">Session in progress</p>
     </div>
 
     <div>
@@ -1096,7 +1152,7 @@
 
     <div style="height:1px; background:var(--line); margin:8px 4px 0;"></div>
 
-    <button type="button" id="openSaveBtn" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:2px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.36</button>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.40</p>
   </div>
 
   <!-- RECIPE TAB -->
@@ -1124,7 +1180,7 @@
       <textarea id="recipeNotesInput" placeholder="Anything you want to remember about this recipe&hellip;" style="width:100%; box-sizing:border-box; height:120px; max-height:220px; overflow-y:auto; resize:vertical; border-radius:12px; border:1px solid var(--line-strong); padding:10px 12px; font-size:15px; font-family:inherit; color:var(--ink); line-height:1.4;"></textarea>
     </div>
     <button type="button" id="recipeBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <button type="button" id="openSaveBtnRecipe" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.36</button>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.40</p>
   </div>
 
   <!-- TESTIMONIALS TAB -->
@@ -1146,7 +1202,7 @@
       </label>
     </div>
     <button type="button" id="testimonialsBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <button type="button" id="openSaveBtnTestimonials" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.36</button>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.40</p>
   </div>
 
   <!-- CALCULATOR TAB -->
@@ -1256,7 +1312,7 @@
     <button type="button" class="pill solid" id="levainCalcApplyBtn" style="width:100%; box-sizing:border-box; justify-content:center;">Use these amounts for Levain</button>
 
     <button type="button" id="calculatorBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <button type="button" id="openSaveBtnCalculator" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.36</button>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.40</p>
   </div>
 
   <!-- DDT CALCULATOR TAB -->
@@ -1303,7 +1359,7 @@
     </div>
 
     <button type="button" id="ddtBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <button type="button" id="openSaveBtnDDT" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.36</button>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.40</p>
   </div>
 
   <!-- LOAF WEIGHT CALCULATOR TAB -->
@@ -1344,7 +1400,7 @@
     </div>
 
     <button type="button" id="loafWeightBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <button type="button" id="openSaveBtnLoafWeight" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.36</button>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.40</p>
   </div>
 
   <nav class="tabbar">
@@ -1456,6 +1512,10 @@
   <path d="M10.200 9v28" stroke="#fff" stroke-width="1.300" stroke-linecap="round" opacity="0.24499999999999997"/></svg></span>
       <span class="tabbtn-2line">Bake<br>Log</span>
     </button>
+    <button type="button" class="tabbtn tab-settings" id="bottomSettingsBtn_7" data-action="open-settings">
+      <span class="tabbtn-icon"><svg viewBox="0 0 48 48"><defs><radialGradient id="tbi_set_g" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#EFC07A"/><stop offset=".55" stop-color="#B9772E"/><stop offset="1" stop-color="#6B3A12"/></radialGradient><filter id="tbi_set_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44" rx="14" ry="2.6" fill="#3b2a14" opacity=".18"/><g filter="url(#tbi_set_d)"><path fill="url(#tbi_set_g)" stroke="#00000030" d="M21 5h6l1.1 4.9a14 14 0 0 1 3.9 1.6l4.2-2.7 4 4-2.700 4.200a14 14 0 0 1 1.600 3.900L44 22v6l-4.900 1.100a14 14 0 0 1-1.600 3.900l2.700 4.200-4 4-4.200-2.700a14 14 0 0 1-3.900 1.600L27 45h-6l-1.100-4.900a14 14 0 0 1-3.900-1.600l-4.200 2.700-4-4 2.700-4.200a14 14 0 0 1-1.600-3.900L4 28v-6l4.900-1.100a14 14 0 0 1 1.600-3.900L7.800 12.800l4-4 4.200 2.700a14 14 0 0 1 3.900-1.600Z"/><circle cx="24" cy="25" r="6.5" fill="#F6EBD3" stroke="#00000030"/></g><path d="M13 16c2.500-3 6-4.600 9.500-5" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" opacity=".45"/></svg></span>
+      <span class="tabbtn-2line">Settings</span>
+    </button>
   </nav>
 
   <div id="testimonialLightbox" style="display:none; position:fixed; inset:0; background:rgba(59,47,34,0.6); backdrop-filter:blur(2px); z-index:250; align-items:center; justify-content:center; padding:20px; box-sizing:border-box;">
@@ -1510,7 +1570,7 @@
   // state happens to be baked into this HTML file's static markup (this can
   // happen if the page was saved/duplicated with a panel like Save open —
   // the browser's "Save As" captures the live DOM at that moment).
-  ["recapOverlay", "bakeLogOverlay", "saveOverlay", "helpOverlay", "discardConfirmOverlay", "testimonialLightbox", "bakeLogPhotoLightbox", "recipePreviewOverlay"].forEach(function (id) {
+  ["recapOverlay", "bakeLogOverlay", "saveOverlay", "helpOverlay", "settingsOverlay", "discardConfirmOverlay", "testimonialLightbox", "bakeLogPhotoLightbox", "recipePreviewOverlay"].forEach(function (id) {
     var ov = document.getElementById(id);
     if (!ov) return;
     ov.classList.remove("open");
@@ -5784,6 +5844,20 @@
     if (btn) btn.innerHTML = bakeLogUnlocked ? "&#128275; Lock editing" : "&#128274; Unlock editing";
     const btn2 = el("bakeLogLockBtn2");
     if (btn2) btn2.innerHTML = bakeLogUnlocked ? "&#128275; Editing unlocked \u2013 tap to lock" : "&#128274; Unlock editing";
+    const big = el("bakeLogLockBtn3");
+    if (big) {
+      big.classList.toggle("unlocked", bakeLogUnlocked);
+      el("settingsLockIco").innerHTML = bakeLogUnlocked ? '<svg viewBox="0 0 48 48" overflow="visible"><defs><linearGradient id="lkc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFAE5A"/><stop offset="1" stop-color="#A45A1A"/></linearGradient><radialGradient id="lkm" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#F2D69A"/></radialGradient><linearGradient id="lkb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE68A"/><stop offset=".55" stop-color="#E0A91E"/><stop offset="1" stop-color="#8A5C06"/></linearGradient><linearGradient id="lks" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".5" stop-color="#EEF1F5"/><stop offset="1" stop-color="#6F747E"/></linearGradient><filter id="lkd" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#3b2a14" flood-opacity="0.38"/></filter></defs><path d="M16 12V6a8 8 0 0 1 16 0v6" fill="none" stroke="url(#lks)" stroke-width="4" stroke-linecap="round" transform="translate(10 -2.5)"/><g transform="translate(2.4 5) scale(.9)"><ellipse cx="24" cy="46.5" rx="15" ry="1.8" fill="#3b2a14" opacity=".16"/><path d="M9 45V22C3 20.5 3 7.5 13.5 6.5C18 2.5 30 2.5 34.5 6.5C45 7.5 45 20.5 39 22V45Z" fill="url(#lkc)" stroke="#00000030" filter="url(#lkd)"/><path d="M12.5 42V19.8C8 18.8 8 10 15 9.6C18.8 6.4 29.2 6.4 33 9.6C40 10 40 18.8 35.5 19.8V42Z" fill="url(#lkm)"/><ellipse cx="17" cy="15" rx="1.2" ry="0.96" fill="#E2BC72" opacity=".55"/><ellipse cx="30" cy="13" rx="1" ry="0.8" fill="#E2BC72" opacity=".55"/><ellipse cx="20" cy="27" rx="0.9" ry="0.7200000000000001" fill="#E2BC72" opacity=".55"/><ellipse cx="31" cy="31" rx="1.3" ry="1.04" fill="#E2BC72" opacity=".55"/><ellipse cx="17" cy="36" rx="1" ry="0.8" fill="#E2BC72" opacity=".55"/><ellipse cx="26" cy="20" rx="0.8" ry="0.6400000000000001" fill="#E2BC72" opacity=".55"/><path d="M15 12.5c3-2.4 7-3.2 10-2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".7"/></g><circle cx="24" cy="25" r="3.4" fill="#5A3A10"/><path d="M22.2 26.5h3.6l1 8h-5.6Z" fill="#5A3A10"/></svg>' : '<svg viewBox="0 0 48 48" overflow="visible"><defs><linearGradient id="lkc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFAE5A"/><stop offset="1" stop-color="#A45A1A"/></linearGradient><radialGradient id="lkm" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#F2D69A"/></radialGradient><linearGradient id="lkb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE68A"/><stop offset=".55" stop-color="#E0A91E"/><stop offset="1" stop-color="#8A5C06"/></linearGradient><linearGradient id="lks" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".5" stop-color="#EEF1F5"/><stop offset="1" stop-color="#6F747E"/></linearGradient><filter id="lkd" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#3b2a14" flood-opacity="0.38"/></filter></defs><path d="M16 12V6a8 8 0 0 1 16 0v6" fill="none" stroke="url(#lks)" stroke-width="4" stroke-linecap="round"/><g transform="translate(2.4 5) scale(.9)"><ellipse cx="24" cy="46.5" rx="15" ry="1.8" fill="#3b2a14" opacity=".16"/><path d="M9 45V22C3 20.5 3 7.5 13.5 6.5C18 2.5 30 2.5 34.5 6.5C45 7.5 45 20.5 39 22V45Z" fill="url(#lkc)" stroke="#00000030" filter="url(#lkd)"/><path d="M12.5 42V19.8C8 18.8 8 10 15 9.6C18.8 6.4 29.2 6.4 33 9.6C40 10 40 18.8 35.5 19.8V42Z" fill="url(#lkm)"/><ellipse cx="17" cy="15" rx="1.2" ry="0.96" fill="#E2BC72" opacity=".55"/><ellipse cx="30" cy="13" rx="1" ry="0.8" fill="#E2BC72" opacity=".55"/><ellipse cx="20" cy="27" rx="0.9" ry="0.7200000000000001" fill="#E2BC72" opacity=".55"/><ellipse cx="31" cy="31" rx="1.3" ry="1.04" fill="#E2BC72" opacity=".55"/><ellipse cx="17" cy="36" rx="1" ry="0.8" fill="#E2BC72" opacity=".55"/><ellipse cx="26" cy="20" rx="0.8" ry="0.6400000000000001" fill="#E2BC72" opacity=".55"/><path d="M15 12.5c3-2.4 7-3.2 10-2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".7"/></g><circle cx="24" cy="25" r="3.4" fill="#5A3A10"/><path d="M22.2 26.5h3.6l1 8h-5.6Z" fill="#5A3A10"/></svg>';
+      el("settingsLockTitle").textContent = bakeLogUnlocked ? "Editing Unlocked" : "Editing Locked";
+      el("settingsLockSub").textContent = bakeLogUnlocked ? "You can edit or delete Bake Log entries. Tap to lock." : "Bake Log entries are protected. Tap to unlock.";
+    }
+    const bl = el("bakeLogLockBtn4");
+    if (bl) {
+      bl.classList.toggle("unlocked", bakeLogUnlocked);
+      if (el("settingsLockIco")) el("bakeLockIco").innerHTML = el("settingsLockIco").innerHTML;
+      el("bakeLockLabel").textContent = bakeLogUnlocked ? "Unlocked" : "Locked";
+      bl.title = bakeLogUnlocked ? "Editing unlocked - tap to lock" : "Editing locked - tap to unlock";
+    }
     if (hint) hint.textContent = bakeLogUnlocked
       ? "Unlocked — entries in the Bake Log can be edited or deleted. Lock it again when you're done."
       : "Locked — entries in the Bake Log can be viewed and printed, but not edited or deleted.";
@@ -6912,6 +6986,16 @@
   }
 
 
+  function openSettingsPanel() {
+    const o = document.getElementById("settingsOverlay");
+    if (!o) return;
+    o.style.display = "flex";
+  }
+  function closeSettingsPanel() {
+    const o = document.getElementById("settingsOverlay");
+    if (!o) return;
+    o.style.display = "none";
+  }
   function openHelpPanel() {
     const o = document.getElementById("helpOverlay");
     if (!o) return;
@@ -7196,6 +7280,28 @@ async function actionCreatePdfBakeLog() {
     }
     if (t.id === "openSaveBtn" || t.closest("#openSaveBtn") || t.id === "openSaveBtnRecipe" || t.closest("#openSaveBtnRecipe") || t.id === "openSaveBtnTestimonials" || t.closest("#openSaveBtnTestimonials") || t.id === "openSaveBtnCalculator" || t.closest("#openSaveBtnCalculator") || t.id === "openSaveBtnDDT" || t.closest("#openSaveBtnDDT") || t.id === "openSaveBtnLoafWeight" || t.closest("#openSaveBtnLoafWeight")) {
       ev.preventDefault();
+      openSettingsPanel();
+      return;
+    }
+    if (t.closest("#bottomSettingsBtn_7")) {
+      ev.preventDefault();
+      openSettingsPanel();
+      return;
+    }
+    if (t.id === "closeSettingsBtn" || t.closest("#closeSettingsBtn") || t.id === "settingsOverlay") {
+      ev.preventDefault();
+      closeSettingsPanel();
+      return;
+    }
+    if (t.id === "settingsHelpBtn" || t.closest("#settingsHelpBtn")) {
+      ev.preventDefault();
+      closeSettingsPanel();
+      openHelpPanel();
+      return;
+    }
+    if (t.id === "settingsSaveBtn" || t.closest("#settingsSaveBtn")) {
+      ev.preventDefault();
+      closeSettingsPanel();
       openSavePanel();
       return;
     }
@@ -7250,7 +7356,7 @@ async function actionCreatePdfBakeLog() {
       syncNowManual();
       return;
     }
-    if (t.id === "bakeLogLockBtn" || t.closest("#bakeLogLockBtn") || t.id === "bakeLogLockBtn2" || t.closest("#bakeLogLockBtn2")) {
+    if (t.id === "bakeLogLockBtn" || t.closest("#bakeLogLockBtn") || t.closest("#bakeLogLockBtn3") || t.closest("#bakeLogLockBtn4") || t.id === "bakeLogLockBtn2" || t.closest("#bakeLogLockBtn2")) {
       ev.preventDefault();
       bakeLogUnlocked = !bakeLogUnlocked;
       if (!bakeLogUnlocked) bakeLogEditingId = null; // re-locking exits any in-progress edit
@@ -7291,6 +7397,21 @@ async function actionCreatePdfBakeLog() {
 </script>
 
 
+<div id="settingsOverlay" style="display:none; position:fixed; inset:0; background:rgba(59,47,34,0.5); backdrop-filter:blur(2px); z-index:270; align-items:center; justify-content:center; padding:20px; box-sizing:border-box;">
+  <div class="card" style="width:100%; max-width:480px; max-height:85vh; overflow-y:auto; box-shadow: var(--shadow-lg); gap:12px;">
+    <div style="display:flex; align-items:center; justify-content:space-between;">
+      <h1 class="serif" style="margin:0; font-size:32px;">Settings</h1>
+      <button type="button" class="collapse-btn" id="closeSettingsBtn" style="width:36px; height:36px; font-size:18px;">&#10005;</button>
+    </div>
+    <div class="settings-list">
+      <button type="button" class="phase-row settings-lock" id="bakeLogLockBtn3" style="background:#F6DDD3; border-color:#E6BFB0;"><span class="lock-ico" id="settingsLockIco"><svg viewBox="0 0 48 48" overflow="visible"><defs><linearGradient id="lkc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFAE5A"/><stop offset="1" stop-color="#A45A1A"/></linearGradient><radialGradient id="lkm" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#F2D69A"/></radialGradient><linearGradient id="lkb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE68A"/><stop offset=".55" stop-color="#E0A91E"/><stop offset="1" stop-color="#8A5C06"/></linearGradient><linearGradient id="lks" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".5" stop-color="#EEF1F5"/><stop offset="1" stop-color="#6F747E"/></linearGradient><filter id="lkd" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#3b2a14" flood-opacity="0.38"/></filter></defs><path d="M16 12V6a8 8 0 0 1 16 0v6" fill="none" stroke="url(#lks)" stroke-width="4" stroke-linecap="round"/><g transform="translate(2.4 5) scale(.9)"><ellipse cx="24" cy="46.5" rx="15" ry="1.8" fill="#3b2a14" opacity=".16"/><path d="M9 45V22C3 20.5 3 7.5 13.5 6.5C18 2.5 30 2.5 34.5 6.5C45 7.5 45 20.5 39 22V45Z" fill="url(#lkc)" stroke="#00000030" filter="url(#lkd)"/><path d="M12.5 42V19.8C8 18.8 8 10 15 9.6C18.8 6.4 29.2 6.4 33 9.6C40 10 40 18.8 35.5 19.8V42Z" fill="url(#lkm)"/><ellipse cx="17" cy="15" rx="1.2" ry="0.96" fill="#E2BC72" opacity=".55"/><ellipse cx="30" cy="13" rx="1" ry="0.8" fill="#E2BC72" opacity=".55"/><ellipse cx="20" cy="27" rx="0.9" ry="0.7200000000000001" fill="#E2BC72" opacity=".55"/><ellipse cx="31" cy="31" rx="1.3" ry="1.04" fill="#E2BC72" opacity=".55"/><ellipse cx="17" cy="36" rx="1" ry="0.8" fill="#E2BC72" opacity=".55"/><ellipse cx="26" cy="20" rx="0.8" ry="0.6400000000000001" fill="#E2BC72" opacity=".55"/><path d="M15 12.5c3-2.4 7-3.2 10-2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".7"/></g><circle cx="24" cy="25" r="3.4" fill="#5A3A10"/><path d="M22.2 26.5h3.6l1 8h-5.6Z" fill="#5A3A10"/></svg></span><span class="serif p-name"><span id="settingsLockTitle">Editing Locked</span><span class="s-sub" id="settingsLockSub">Bake Log entries are protected. Tap to unlock.</span></span></button>
+      <button type="button" class="phase-row" id="settingsHelpBtn" style="background:#F7E2CB; border-color:#E8C8A4;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="sh_b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6B5B"/><stop offset="1" stop-color="#143A31"/></linearGradient><linearGradient id="sh_p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#EAD9B6"/></linearGradient><filter id="sh_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44" rx="14" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#sh_d)"><rect x="11" y="7" width="28" height="34" rx="3" fill="url(#sh_p)" stroke="#00000030"/><rect x="9" y="5" width="27" height="34" rx="3" fill="url(#sh_b)" stroke="#00000030"/></g><rect x="14" y="11" width="17" height="7" rx="1.5" fill="#FBEFC8"/><text x="22.5" y="34" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="13" fill="#FBEFC8">?</text><path d="M12 9v26" stroke="#fff" stroke-width="1.6" opacity=".35" stroke-linecap="round"/></svg></span><span class="serif p-name">How to use this app<span class="s-sub">Step-by-step guide &amp; what&rsquo;s new</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
+      <button type="button" class="phase-row" id="settingsSaveBtn" style="background:#F5E8BE; border-color:#E4D393;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="sd_b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E7BC4"/><stop offset="1" stop-color="#4A3A7E"/></linearGradient><linearGradient id="sd_l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#EADFC8"/></linearGradient><filter id="sd_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44" rx="14" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#sd_d)"><path d="M8 9a3 3 0 0 1 3-3h22l7 7v24a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3Z" fill="url(#sd_b)" stroke="#00000030"/></g><rect x="14" y="6" width="17" height="11" rx="1.5" fill="#D9D3E8"/><rect x="25" y="8" width="4" height="7" rx="1" fill="#4A3A7E"/><rect x="13" y="24" width="22" height="14" rx="2" fill="url(#sd_l)"/><path d="M16 29h16M16 33h12" stroke="#B9A88A" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="serif p-name">Save &amp; Backup<span class="s-sub">Save a copy, restore, PDF, sync, share</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
+    </div>
+    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.40</p>
+  </div>
+</div>
+
 <div id="helpOverlay" style="display:none; position:fixed; inset:0; background:rgba(59,47,34,0.5); backdrop-filter:blur(2px); z-index:270; align-items:center; justify-content:center; padding:20px; box-sizing:border-box;">
   <div class="card" style="width:100%; max-width:480px; max-height:85vh; overflow-y:auto; box-shadow: var(--shadow-lg); gap:12px;">
     <div style="display:flex; align-items:center; justify-content:space-between;">
@@ -7299,6 +7420,16 @@ async function actionCreatePdfBakeLog() {
     </div>
     <div style="font-size:15px; color:var(--ink); line-height:1.5;">
       <p style="margin:0 0 10px; color:var(--muted);">A simple guide for this bake timer.</p>
+      <div style="margin:0 0 10px; padding:10px 12px; border-radius:12px; background:var(--accent-bg, #F8E6F1); border:1px solid var(--line);">
+        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.40</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">A new, cleaner <strong>Bake Clock</strong>: large serif time with a thin gold line. &ldquo;Session in progress&rdquo; now shows right under the clock. The recipe name line under Qty is gone, since the recipe button already shows it.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.39</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;"><strong>Save &amp; Backup</strong> now works like the Garden app: tap a section to open it (Save a copy as HTML or JSON, Restore from JSON, PDF Bake Log, Editing lock, Sync, Storage, Share). The buttons match the rest of the app. The back buttons are gone from every window; use the taskbar instead.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.38</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">New <strong>Settings</strong> button on the bottom taskbar. It has a big editing lock for the Bake Log, this How to use guide, and Save &amp; Backup. The &copy; 2026 Thor footer is now just text.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.37</p>
+        <p style="margin:0; color:var(--muted); font-size:14px;">Compact layout: less empty space on every window. Smaller page titles, slimmer phase buttons, tighter cards, inputs and buttons, so more fits on screen with less scrolling. Pinch-to-zoom still works.</p>
+      </div>
 
       <p style="margin:14px 0 4px; font-weight:700;">1. Choose a recipe</p>
       <p style="margin:0 0 8px; color:var(--muted);">Tap <strong>Select Recipe</strong> and pick Sourdough Bread, Pizza, Focaccia, Cioccolatella, or a custom recipe. Built-in recipes load ingredients and bake settings for you. Use <strong>Qty</strong> to scale the batch.</p>
@@ -7325,8 +7456,8 @@ async function actionCreatePdfBakeLog() {
       <p style="margin:14px 0 4px; font-weight:700;">8. End the session</p>
       <p style="margin:0 0 8px; color:var(--muted);">Tap <strong>End Session</strong>. Review the recap, then <strong>Save to Bake Log</strong> or <strong>Discard this bake</strong>.</p>
 
-      <p style="margin:14px 0 4px; font-weight:700;">9. Bake Log &amp; Save</p>
-      <p style="margin:0 0 8px; color:var(--muted);"><strong>BAKE LOG</strong> shows past bakes. <strong>SAVE</strong> backs up the app, exports data, shares a read-only copy, or enables notifications.</p>
+      <p style="margin:14px 0 4px; font-weight:700;">9. Bake Log &amp; Settings</p>
+      <p style="margin:0 0 8px; color:var(--muted);"><strong>Bake Log</strong> shows past bakes. Tap the <strong>Settings</strong> gear on the taskbar for three things: the big <strong>editing lock</strong> (tap to unlock Bake Log entries so you can edit or delete them, tap again to lock), <strong>How to use this app</strong>, and <strong>Save &amp; Backup</strong>. In Save &amp; Backup, tap a section to open it: Save a copy (HTML or JSON), Restore from JSON, PDF Bake Log, Editing lock, Sync, Storage on this device, and Share read-only view. Use the taskbar at the bottom to move between windows.</p>
 
       <p style="margin:14px 0 4px; font-weight:700;">10. Extra tools</p>
       <p style="margin:0 0 8px; color:var(--muted);"><strong>Loaf / Pizza / Focaccia weight</strong> and <strong>Baker’s %</strong> help scale and check hydration. Export/Import recipes backs up custom recipes. Closing mid-bake may offer <strong>Resume</strong> next time.</p>
@@ -7336,76 +7467,67 @@ async function actionCreatePdfBakeLog() {
   </div>
 </div>
 
-<div id="saveOverlay" class="save-overlay" aria-hidden="true" onclick="if (event.target === this && window.closeSavePanel) window.closeSavePanel();">
-  <div class="save-sheet" role="dialog" aria-labelledby="saveTitle">
+<div id="saveOverlay" class="save-overlay" aria-hidden="true" onclick="if (event.target === this &amp;&amp; window.closeSavePanel) window.closeSavePanel();">
+  <div class="save-sheet card" role="dialog" aria-labelledby="saveTitle">
     <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-      <h2 id="saveTitle" style="margin:0;">Save</h2>
-      <button type="button" class="collapse-btn" id="saveCloseTriangleBtn" title="Close" style="width:36px; height:36px; font-size:16px; flex-shrink:0;" onclick="window.closeSavePanel && window.closeSavePanel();">&#9650;</button>
+      <h1 id="saveTitle" class="serif" style="margin:0; font-size:30px;">Save &amp; Backup</h1>
+      <button type="button" class="collapse-btn" id="saveCloseTriangleBtn" title="Close" style="width:36px; height:36px; font-size:18px; flex-shrink:0;" onclick="window.closeSavePanel &amp;&amp; window.closeSavePanel();">&#10005;</button>
     </div>
-    <p class="save-lead">Back up and share your bake timer. On a phone, Save uses the Share sheet (Save to Files).</p>
-
-    <div class="save-card">
-      <h3>Save app to a file</h3>
-      <p>Downloads a full copy of this app with your recipes, bake log, and settings built in. Open that file later — no import needed.</p>
-      <div class="save-actions">
-        <button type="button" class="save-btn primary" id="saveAppToFileBtn">Save app to file</button>
+    <p class="save-lead">Tap a section to open it.</p>
+    <details class="dropbox tinted save-sec" style="--tint-bg:#F6DDD3; --tint-border:#E6BFB0; --tint-edge:#C98A74; --tb1:#F8C9BA; --tb2:#EBA290; --tink:#B96B55; --tedge:#9B4F3B;">
+      <summary><span class="dropbox-label">Save a copy</span><span class="dropbox-chevron">&#9656;</span></summary>
+      <div class="dropbox-body">
+        <p class="sv-p">Save everything you&rsquo;ve entered: recipes, Bake Log, notes, photos, all of it. <strong>HTML</strong> is a full offline copy of the app with today&rsquo;s data built in. <strong>JSON</strong> is the raw data, for restoring later.</p>
+        <div class="sv-actions"><button type="button" class="pill solid" id="saveAppToFileBtn"><span class="pill-ico">&#128190;</span>Save as HTML</button><button type="button" class="pill" id="saveExportDataBtn"><span class="pill-ico">&#128196;</span>Save as JSON</button></div>
       </div>
-    </div>
-
-    <div class="save-card">
-      <h3>PDF bake log</h3>
-      <p>Printable recap of your saved bakes from the Bake Log.</p>
-      <div class="save-actions">
-        <button type="button" class="save-btn soft" id="savePdfLogBtn">Create PDF of Bake Log</button>
+    </details>
+    <details class="dropbox tinted save-sec" style="--tint-bg:#F7E2CB; --tint-border:#E8C8A4; --tint-edge:#C99A62; --tb1:#F9D3A5; --tb2:#EDB36F; --tink:#B67A2E; --tedge:#94601F;">
+      <summary><span class="dropbox-label">Restore</span><span class="dropbox-chevron">&#9656;</span></summary>
+      <div class="dropbox-body">
+        <p class="sv-p">Have a JSON backup? Restore it here.</p>
+        <div class="sv-actions"><button type="button" class="pill solid" id="saveImportDataBtn"><span class="pill-ico">&#128229;</span>Restore from JSON</button></div>
+        <input type="file" id="saveImportFileInput" accept="application/json,.json" style="display:none;" />
       </div>
-    </div>
-
-    <div class="save-card">
-      <h3>Bake Log editing</h3>
-      <p id="bakeLogLockHint">Locked — entries in the Bake Log can be viewed and printed, but not edited or deleted.</p>
-      <div class="save-actions">
-        <button type="button" class="save-btn outline" id="bakeLogLockBtn">&#128274; Unlock editing</button>
+    </details>
+    <details class="dropbox tinted save-sec" style="--tint-bg:#F5E8BE; --tint-border:#E4D393; --tint-edge:#B8A04A; --tb1:#F6E08A; --tb2:#E7C54F; --tink:#A88A18; --tedge:#85700F;">
+      <summary><span class="dropbox-label">PDF Bake Log</span><span class="dropbox-chevron">&#9656;</span></summary>
+      <div class="dropbox-body">
+        <p class="sv-p">A printable recap of your saved bakes from the Bake Log.</p>
+        <div class="sv-actions"><button type="button" class="pill solid" id="savePdfLogBtn"><span class="pill-ico">&#128424;&#65039;</span>Create PDF of Bake Log</button></div>
       </div>
-    </div>
-
-    <div class="save-card">
-      <h3>Sync across devices</h3>
-      <p>This device and your other devices sync automatically over the internet — no setup needed. Tap Sync Now to force an immediate check.</p>
-      <div class="save-actions">
-        <button type="button" class="save-btn primary" id="syncNowBtn">Sync Now</button>
+    </details>
+    <details class="dropbox tinted save-sec" style="--tint-bg:#E3EBCB; --tint-border:#C6D3A0; --tint-edge:#8FA25A; --tb1:#CFE09B; --tb2:#AFC768; --tink:#6F8A30; --tedge:#587021;">
+      <summary><span class="dropbox-label">Editing lock</span><span class="dropbox-chevron">&#9656;</span></summary>
+      <div class="dropbox-body">
+        <p class="sv-p" id="bakeLogLockHint">Locked — entries in the Bake Log can be viewed and printed, but not edited or deleted.</p>
+        <div class="sv-actions"><button type="button" class="pill solid" id="bakeLogLockBtn">&#128274; Unlock editing</button></div>
       </div>
-      <p id="syncStatus" style="font-size:12px; color:var(--muted); margin:8px 0 0;">Connecting…</p>
-      <p id="syncPhotoStatus" style="font-size:12px; color:var(--muted); margin:2px 0 0;"></p>
-    </div>
-
-    <div class="save-card">
-      <h3>Backup your data</h3>
-      <p>Save everything you’ve entered to a small file, or restore from one.</p>
-      <div class="save-actions">
-        <button type="button" class="save-btn outline" id="saveExportDataBtn">Export data</button>
-        <button type="button" class="save-btn outline" id="saveImportDataBtn">Import data</button>
+    </details>
+    <details class="dropbox tinted save-sec" style="--tint-bg:#D6E8DB; --tint-border:#B0CDB8; --tint-edge:#6FA282; --tb1:#B3DCC1; --tb2:#86C29C; --tink:#3F8A5E; --tedge:#2F6D49;">
+      <summary><span class="dropbox-label">Sync across devices</span><span class="dropbox-chevron">&#9656;</span></summary>
+      <div class="dropbox-body">
+        <p class="sv-p">This device and your other devices sync automatically over the internet. Tap Sync Now to check right away.</p>
+        <div class="sv-actions"><button type="button" class="pill solid" id="syncNowBtn"><span class="pill-ico">&#128260;</span>Sync Now</button></div>
+        <p id="syncStatus" class="sv-status">Connecting…</p>
+        <p id="syncPhotoStatus" class="sv-status"></p>
       </div>
-      <input type="file" id="saveImportFileInput" accept="application/json,.json" style="display:none;" />
-    </div>
-
-    <div class="save-card">
-      <h3>Storage on this device</h3>
-      <p id="storageUsageText" style="font-size:13px; color:var(--muted); margin:0 0 8px;">Checking…</p>
-      <p style="font-size:12px; color:var(--muted-light); margin:0 0 8px;">If photos are missing here but look fine on another device, or you're getting "not enough room" errors, this clears what's saved on this device only and re-downloads the latest synced copy.</p>
-      <div class="save-actions">
-        <button type="button" class="save-btn outline" id="refreshFromCloudBtn">Refresh from cloud</button>
+    </details>
+    <details class="dropbox tinted save-sec" style="--tint-bg:#D8E4EA; --tint-border:#B2C8D4; --tint-edge:#6D97AB; --tb1:#B4D2E3; --tb2:#86B3CC; --tink:#3F7391; --tedge:#2F5972;">
+      <summary><span class="dropbox-label">Storage on this device</span><span class="dropbox-chevron">&#9656;</span></summary>
+      <div class="dropbox-body">
+        <p id="storageUsageText" class="sv-p">Checking…</p>
+        <p class="sv-p sv-small">If photos are missing here but look fine on another device, or you get &ldquo;not enough room&rdquo; errors, this clears what&rsquo;s saved on this device only and downloads the latest synced copy.</p>
+        <div class="sv-actions"><button type="button" class="pill solid" id="refreshFromCloudBtn"><span class="pill-ico">&#9729;&#65039;</span>Refresh from cloud</button></div>
       </div>
-    </div>
-
-    <div class="save-card">
-      <h3>Share read-only view</h3>
-      <p>Downloads a locked copy — open to view recipes and log without changing this phone’s data.</p>
-      <div class="save-actions">
-        <button type="button" class="save-btn soft" id="saveReadOnlyBtn">Share read-only view</button>
+    </details>
+    <details class="dropbox tinted save-sec" style="--tint-bg:#E4DEEC; --tint-border:#C6BBD6; --tint-edge:#9484B0; --tb1:#D3C6EA; --tb2:#B3A0D6; --tink:#6B58A0; --tedge:#51417F;">
+      <summary><span class="dropbox-label">Share read-only view</span><span class="dropbox-chevron">&#9656;</span></summary>
+      <div class="dropbox-body">
+        <p class="sv-p">Downloads a locked copy, so others can view your recipes and log without changing anything.</p>
+        <div class="sv-actions"><button type="button" class="pill solid" id="saveReadOnlyBtn"><span class="pill-ico">&#128279;</span>Share read-only view</button></div>
       </div>
-    </div>
-
-    <button type="button" class="save-close" id="saveCloseBtn" onclick="window.closeSavePanel && window.closeSavePanel();">Close</button>
+    </details>
+    <button type="button" class="pill save-close" id="saveCloseBtn" onclick="window.closeSavePanel &amp;&amp; window.closeSavePanel();">Close</button>
   </div>
 </div>
 
