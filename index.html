@@ -1103,6 +1103,15 @@ body.edit-unlocked #pageTitle { min-height: 72px; display: flex; align-items: ce
 /* Bake Log: no photo status / refresh / unlock button (lock lives in Settings) */
 #bakeLogPhotoStatus, #bakeLogPhotoRefreshBtn, #bakeLogLockBtn2 { display: none !important; }
 #bakeLogPhotoStatus:only-child, #bakeLogOverlay #bakeLogPhotoStatus { }
+
+/* === v2.45 No ▲ close button at the bottom of phase windows (Mark Done or the phase button closes them) === */
+div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #closeLoafWeightBtn), div:has(> #closeBakersPercentBtn) { display: none !important; }
+
+/* v2.46 alarm pop-up shows the phase's own 3D icon */
+.phase-done-overlay .done-ico3d { width: min(56vw, 230px); height: min(56vw, 230px); filter: drop-shadow(0 10px 30px rgba(224,145,199,.45)); animation: doneIcoPop .5s ease-out; }
+.phase-done-overlay .done-ico3d svg { width: 100%; height: 100%; overflow: visible; }
+.phase-done-overlay .done-hint { text-align: center; line-height: 1.45; }
+@keyframes doneIcoPop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -1221,7 +1230,7 @@ body.edit-unlocked #pageTitle { min-height: 72px; display: flex; align-items: ce
 
     <div style="height:1px; background:var(--line); margin:8px 4px 0;"></div>
 
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.44</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.46</p>
   </div>
 
   <!-- RECIPE TAB -->
@@ -1249,7 +1258,7 @@ body.edit-unlocked #pageTitle { min-height: 72px; display: flex; align-items: ce
       <textarea id="recipeNotesInput" placeholder="Anything you want to remember about this recipe&hellip;" style="width:100%; box-sizing:border-box; height:120px; max-height:220px; overflow-y:auto; resize:vertical; border-radius:12px; border:1px solid var(--line-strong); padding:10px 12px; font-size:15px; font-family:inherit; color:var(--ink); line-height:1.4;"></textarea>
     </div>
     <button type="button" id="recipeBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.44</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.46</p>
   </div>
 
   <!-- TESTIMONIALS TAB -->
@@ -1271,7 +1280,7 @@ body.edit-unlocked #pageTitle { min-height: 72px; display: flex; align-items: ce
       </label>
     </div>
     <button type="button" id="testimonialsBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.44</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.46</p>
   </div>
 
   <!-- CALCULATOR TAB -->
@@ -1381,7 +1390,7 @@ body.edit-unlocked #pageTitle { min-height: 72px; display: flex; align-items: ce
     <button type="button" class="pill solid" id="levainCalcApplyBtn" style="width:100%; box-sizing:border-box; justify-content:center;">Use these amounts for Levain</button>
 
     <button type="button" id="calculatorBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.44</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.46</p>
   </div>
 
   <!-- DDT CALCULATOR TAB -->
@@ -1428,7 +1437,7 @@ body.edit-unlocked #pageTitle { min-height: 72px; display: flex; align-items: ce
     </div>
 
     <button type="button" id="ddtBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.44</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.46</p>
   </div>
 
   <!-- LOAF WEIGHT CALCULATOR TAB -->
@@ -1469,7 +1478,7 @@ body.edit-unlocked #pageTitle { min-height: 72px; display: flex; align-items: ce
     </div>
 
     <button type="button" id="loafWeightBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.44</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.46</p>
   </div>
 
   <button type="button" id="editCornerBox" class="edit-corner" aria-label="Editing unlocked - tap to lock"><span class="unlock-edit"><span class="ue-pen">&#9999;&#65039;</span><span class="ue-word">EDIT</span></span><span class="unlock-hint">&#128275; Tap to lock</span></button>
@@ -1756,7 +1765,7 @@ body.edit-unlocked #pageTitle { min-height: 72px; display: flex; align-items: ce
         { key: "levainWarm", label: "Warming device", type: "toggle", value: "", pairKey: "levainWarmSet", logLabel: "Warmer" },
         { key: "levainWarmSet", label: "Set to", value: "", placeholder: "\u00b0F", logLabel: "Warmer set to" },
       ] },
-    { key: "autolyse", label: "Autolyse", icon: "&#128167;", defaultMinutes: 30, hasDone: true, hasSkip: true, ingredients: [
+    { key: "autolyse", label: "Autolyse", icon: "&#128167;", defaultMinutes: 30, hasDone: true, hasSkip: true, alarmMinutes: 30, alarmOn: true, ingredients: [
         { name: "Flour", qty: "500g" },
         { name: "Water", qty: "350g" },
         { name: "", qty: "" },
@@ -2185,6 +2194,7 @@ body.edit-unlocked #pageTitle { min-height: 72px; display: flex; align-items: ce
   }
 
   function dismissBreadOverlay() {
+    try { clearInterval(window.__phaseAlarmLoop); window.__phaseAlarmLoop = null; if (navigator.vibrate) navigator.vibrate(0); } catch (e) {}
     var existing = document.getElementById("globalBreadDoneOverlay");
     if (existing) existing.remove();
   }
@@ -2197,9 +2207,15 @@ body.edit-unlocked #pageTitle { min-height: 72px; display: flex; align-items: ce
     ov.className = "phase-done-overlay";
     var safeTitle = String(title || "Time's up").replace(/</g, "&lt;");
     var hint = opts.keepOpen
-      ? "Tap the Bread to dismiss — close Folds when you are ready"
+      ? (opts.phaseKey === "autolyse" ? "Tap anywhere to dismiss<br>then Mark Done when you\u2019re ready" : "Tap the Bread to dismiss — close Folds when you are ready")
       : "Tap the Bread to close";
-    ov.innerHTML = '<div class="done-bread">&#127838;</div>' +
+    var icoHtml = '<div class="done-bread">&#127838;</div>';
+    try {
+      if (opts.phaseKey && typeof PHASE_ICONS_3D !== "undefined" && PHASE_ICONS_3D[opts.phaseKey]) {
+        icoHtml = '<div class="done-ico3d">' + (typeof svgInstance === "function" ? svgInstance(PHASE_ICONS_3D[opts.phaseKey]) : PHASE_ICONS_3D[opts.phaseKey]) + '</div>';
+      }
+    } catch (e) {}
+    ov.innerHTML = icoHtml +
       '<p class="done-label">' + safeTitle + '</p>' +
       '<p class="done-hint">' + hint + '</p>';
     ov.addEventListener("click", function () {
@@ -2318,6 +2334,9 @@ body.edit-unlocked #pageTitle { min-height: 72px; display: flex; align-items: ce
           startTime: p.startTime || "",
           endTime: p.endTime || "",
           timerStartedAt: p.timerStartedAt || null,
+          alarmOn: p.alarmOn,
+          alarmMinutes: p.alarmMinutes,
+          alarmFiredFor: p.alarmFiredFor || null,
           open: false,
           showDoneBanner: false,
           ingredients: p.ingredients ? p.ingredients.map((i) => ({ ...i })) : undefined,
@@ -2388,6 +2407,9 @@ body.edit-unlocked #pageTitle { min-height: 72px; display: flex; align-items: ce
       p.startTime = sp.startTime || "";
       p.endTime = sp.endTime || "";
       p.timerStartedAt = typeof sp.timerStartedAt === "number" ? sp.timerStartedAt : null;
+      if (typeof sp.alarmOn === "boolean") p.alarmOn = sp.alarmOn;
+      if (sp.alarmMinutes !== undefined && sp.alarmMinutes !== null && sp.alarmMinutes !== "") p.alarmMinutes = sp.alarmMinutes;
+      p.alarmFiredFor = sp.alarmFiredFor || null;
       p.open = false;
       p.showDoneBanner = false;
       if (sp.ingredients) p.ingredients = sp.ingredients.map((i) => ({ ...i }));
@@ -2509,6 +2531,29 @@ body.edit-unlocked #pageTitle { min-height: 72px; display: flex; align-items: ce
     });
   }
   setInterval(tickTimerButtons, 1000);
+
+  // Phase alarm (Autolyse): ring once when its running timer reaches the set minutes.
+  function checkPhaseAlarms() {
+    try {
+      phases.forEach((p) => {
+        if (!p.alarmOn || !p.timerStartedAt || p.completed) return;
+        const mins = parseFloat(p.alarmMinutes);
+        if (!isFinite(mins) || mins <= 0) return;
+        if (p.alarmFiredFor === p.timerStartedAt) return;
+        if (Date.now() - p.timerStartedAt < mins * 60000) return;
+        p.alarmFiredFor = p.timerStartedAt;
+        snapshotSession();
+        const label = p.label + " \u00b7 " + (Math.round(mins * 10) / 10) + " min";
+        const ring = () => { playChime(); try { if (navigator.vibrate) navigator.vibrate([400, 150, 400, 150, 400]); } catch (e) {} };
+        ring();
+        sendTimerNotification(label, "Time to move on to the next step.");
+        showBreadDoneOverlay(label, { keepOpen: true, phaseKey: p.key });
+        clearInterval(window.__phaseAlarmLoop);
+        window.__phaseAlarmLoop = setInterval(ring, 3500);  // keeps ringing until the pop-up is tapped
+      });
+    } catch (e) {}
+  }
+  setInterval(checkPhaseAlarms, 1000);
 
   function render() {
     el("sessionStatus").style.display = sessionStarted ? "block" : "none";
@@ -3089,6 +3134,17 @@ body.edit-unlocked #pageTitle { min-height: 72px; display: flex; align-items: ce
           </div>
         </div>
         ${durationSeconds !== null ? `<p style="margin:2px 0 0; font-size:13px; color:var(--muted);">Duration: ${formatDurationWords(durationSeconds)}</p>` : ""}
+        ${p.alarmMinutes !== undefined ? `
+        <div class="warm-row" style="display:flex; gap:10px; width:100%;">
+          <div style="display:flex; flex-direction:column; gap:6px; flex:1;">
+            <label style="font-size:14px; font-weight:600; color:var(--ink);">Alarm</label>
+            <button type="button" class="warm-toggle alarm-toggle${p.alarmOn ? " on" : ""}" data-role="alarmToggle"><span class="warm-ico">&#9200;</span><span class="warm-txt">${p.alarmOn ? "On" : "Off"}</span></button>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px; flex:1;">
+            <label style="font-size:14px; font-weight:600; color:var(--ink);">Ring after (min)</label>
+            <input class="field-input" type="text" inputmode="numeric" data-role="alarmMinutes" value="${p.alarmMinutes}" style="width:100%; box-sizing:border-box;" />
+          </div>
+        </div>` : ""}
       </div>
       ${p.hasSkip ? `
       <div class="btn-row">
@@ -3220,6 +3276,21 @@ body.edit-unlocked #pageTitle { min-height: 72px; display: flex; align-items: ce
       render();
     });
 
+    const alarmTgl = panel.querySelector('[data-role="alarmToggle"]');
+    if (alarmTgl) alarmTgl.addEventListener("click", (e) => {
+      e.preventDefault();
+      p.alarmOn = !p.alarmOn;
+      alarmTgl.classList.toggle("on", p.alarmOn);
+      alarmTgl.querySelector(".warm-txt").textContent = p.alarmOn ? "On" : "Off";
+      snapshotSession();
+    });
+    const alarmMin = panel.querySelector('[data-role="alarmMinutes"]');
+    if (alarmMin) alarmMin.addEventListener("input", (e) => {
+      const v = parseFloat(String(e.target.value).replace(",", "."));
+      p.alarmMinutes = isFinite(v) && v > 0 ? v : e.target.value;
+      p.alarmFiredFor = null;
+      snapshotSession();
+    });
     const timerBtn = panel.querySelector('[data-role="phaseTimerBtn"]');
     if (timerBtn) {
       timerBtn.addEventListener("click", () => {
@@ -7592,7 +7663,7 @@ async function actionCreatePdfBakeLog() {
       <button type="button" class="phase-row" id="settingsHelpBtn" style="background:#F7E2CB; border-color:#E8C8A4;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="sh_b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6B5B"/><stop offset="1" stop-color="#143A31"/></linearGradient><linearGradient id="sh_p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#EAD9B6"/></linearGradient><filter id="sh_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44" rx="14" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#sh_d)"><rect x="11" y="7" width="28" height="34" rx="3" fill="url(#sh_p)" stroke="#00000030"/><rect x="9" y="5" width="27" height="34" rx="3" fill="url(#sh_b)" stroke="#00000030"/></g><rect x="14" y="11" width="17" height="7" rx="1.5" fill="#FBEFC8"/><text x="22.5" y="34" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="13" fill="#FBEFC8">?</text><path d="M12 9v26" stroke="#fff" stroke-width="1.6" opacity=".35" stroke-linecap="round"/></svg></span><span class="serif p-name">How to use this app<span class="s-sub">Step-by-step guide &amp; what&rsquo;s new</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
       <button type="button" class="phase-row" id="settingsSaveBtn" style="background:#F5E8BE; border-color:#E4D393;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="sd_b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E7BC4"/><stop offset="1" stop-color="#4A3A7E"/></linearGradient><linearGradient id="sd_l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#EADFC8"/></linearGradient><filter id="sd_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44" rx="14" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#sd_d)"><path d="M8 9a3 3 0 0 1 3-3h22l7 7v24a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3Z" fill="url(#sd_b)" stroke="#00000030"/></g><rect x="14" y="6" width="17" height="11" rx="1.5" fill="#D9D3E8"/><rect x="25" y="8" width="4" height="7" rx="1" fill="#4A3A7E"/><rect x="13" y="24" width="22" height="14" rx="2" fill="url(#sd_l)"/><path d="M16 29h16M16 33h12" stroke="#B9A88A" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="serif p-name">Save &amp; Backup<span class="s-sub">Save a copy, restore, PDF, sync, share</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
     </div>
-    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.44</p>
+    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.46</p>
   </div>
 </div>
 
@@ -7605,7 +7676,11 @@ async function actionCreatePdfBakeLog() {
     <div style="font-size:15px; color:var(--ink); line-height:1.5;">
       <p style="margin:0 0 10px; color:var(--muted);">A simple guide for this bake timer.</p>
       <div style="margin:0 0 10px; padding:10px 12px; border-radius:12px; background:var(--accent-bg, #F8E6F1); border:1px solid var(--line);">
-        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.44</p>
+        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.46</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">New <strong>&#9200; Alarm</strong> on Autolyse: start its timer and at 30 minutes it rings over and over, with the Autolyse icon on screen, until you tap it (change the minutes or turn it Off in the Autolyse window). Keep the app open for it to ring.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.45</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">The &#9650; button at the bottom of each phase is gone to save space. <strong>Mark Done</strong> closes the phase, or tap the phase button at the top again.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.44</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Every window now closes with a small <strong>CLOSE</strong> word in the top right corner. The Bake Log is cleaner: no photo status line, no Refresh photos button and no Unlock button (unlock in Settings).</p>
         <p style="margin:0 0 4px; font-weight:700;">v2.43</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">New <strong>&#128293; Warming device</strong> switch on Levain, Autolyse, Bulk Fermentation, Folds and Final Proof. Tap it On when you use a heat mat or proofing box, and type what it&rsquo;s set to. It&rsquo;s saved in the Bake Log so you can compare warmed and unwarmed bakes.</p>
