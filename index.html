@@ -1112,6 +1112,10 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
 .phase-done-overlay .done-ico3d svg { width: 100%; height: 100%; overflow: visible; }
 .phase-done-overlay .done-hint { text-align: center; line-height: 1.45; }
 @keyframes doneIcoPop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+
+/* === v2.47 iPhone Alarm (starts the iPhone Clock timer through a Shortcut) === */
+.ios-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--ink); line-height: 1.4; }
+#iosAlarmOverlay .pill-ico { width: 26px; height: 26px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,.6); font-size: 15px; margin-right: 6px; }
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -1230,7 +1234,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
 
     <div style="height:1px; background:var(--line); margin:8px 4px 0;"></div>
 
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.46</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.47</p>
   </div>
 
   <!-- RECIPE TAB -->
@@ -1258,7 +1262,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
       <textarea id="recipeNotesInput" placeholder="Anything you want to remember about this recipe&hellip;" style="width:100%; box-sizing:border-box; height:120px; max-height:220px; overflow-y:auto; resize:vertical; border-radius:12px; border:1px solid var(--line-strong); padding:10px 12px; font-size:15px; font-family:inherit; color:var(--ink); line-height:1.4;"></textarea>
     </div>
     <button type="button" id="recipeBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.46</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.47</p>
   </div>
 
   <!-- TESTIMONIALS TAB -->
@@ -1280,7 +1284,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
       </label>
     </div>
     <button type="button" id="testimonialsBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.46</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.47</p>
   </div>
 
   <!-- CALCULATOR TAB -->
@@ -1390,7 +1394,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     <button type="button" class="pill solid" id="levainCalcApplyBtn" style="width:100%; box-sizing:border-box; justify-content:center;">Use these amounts for Levain</button>
 
     <button type="button" id="calculatorBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.46</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.47</p>
   </div>
 
   <!-- DDT CALCULATOR TAB -->
@@ -1437,7 +1441,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     </div>
 
     <button type="button" id="ddtBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.46</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.47</p>
   </div>
 
   <!-- LOAF WEIGHT CALCULATOR TAB -->
@@ -1478,7 +1482,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     </div>
 
     <button type="button" id="loafWeightBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.46</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.47</p>
   </div>
 
   <button type="button" id="editCornerBox" class="edit-corner" aria-label="Editing unlocked - tap to lock"><span class="unlock-edit"><span class="ue-pen">&#9999;&#65039;</span><span class="ue-word">EDIT</span></span><span class="unlock-hint">&#128275; Tap to lock</span></button>
@@ -1649,7 +1653,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
   // state happens to be baked into this HTML file's static markup (this can
   // happen if the page was saved/duplicated with a panel like Save open —
   // the browser's "Save As" captures the live DOM at that moment).
-  ["recapOverlay", "bakeLogOverlay", "saveOverlay", "helpOverlay", "settingsOverlay", "discardConfirmOverlay", "testimonialLightbox", "bakeLogPhotoLightbox", "recipePreviewOverlay"].forEach(function (id) {
+  ["recapOverlay", "bakeLogOverlay", "saveOverlay", "helpOverlay", "settingsOverlay", "iosAlarmOverlay", "discardConfirmOverlay", "testimonialLightbox", "bakeLogPhotoLightbox", "recipePreviewOverlay"].forEach(function (id) {
     var ov = document.getElementById(id);
     if (!ov) return;
     ov.classList.remove("open");
@@ -3317,6 +3321,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
           }
         } else {
           p.timerStartedAt = Date.now();
+          maybeStartIphoneTimer(p);
           {
             // Show the start time right away in the Start time box.
             const sIn = panel.querySelector('[data-role="startTimeInput"]');
@@ -6086,6 +6091,40 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     }
   }
 
+  // iPhone Alarm: start the phone's own Clock timer through a Shortcut, so it rings even when asleep.
+  function iosAlarmGet() { try { return JSON.parse(localStorage.getItem("sdIosAlarm") || "{}") || {}; } catch (e) { return {}; } }
+  function iosAlarmSet(o) { try { localStorage.setItem("sdIosAlarm", JSON.stringify(o)); } catch (e) {} }
+  function iosAlarmPaint() {
+    const o = iosAlarmGet(), t = document.getElementById("iosAlarmToggle"), n = document.getElementById("iosAlarmName");
+    if (t) { t.classList.toggle("on", !!o.on); t.querySelector(".warm-txt").textContent = o.on ? "On" : "Off"; }
+    if (n && document.activeElement !== n) n.value = o.name || "Bread Timer";
+  }
+  function startIphoneTimer(minutes) {
+    const o = iosAlarmGet();
+    const name = (o.name || "Bread Timer").trim() || "Bread Timer";
+    const m = Math.max(1, Math.round(parseFloat(minutes) || 0));
+    if (!m) return;
+    window.location.href = "shortcuts://run-shortcut?name=" + encodeURIComponent(name) + "&input=text&text=" + encodeURIComponent(String(m));
+  }
+  function maybeStartIphoneTimer(p) {
+    try {
+      if (!p || !p.alarmOn) return;
+      if (!iosAlarmGet().on) return;
+      const mins = parseFloat(p.alarmMinutes);
+      if (isFinite(mins) && mins > 0) setTimeout(() => startIphoneTimer(mins), 250);
+    } catch (e) {}
+  }
+  document.addEventListener("click", function (ev) {
+    const t = ev.target; if (!t || !t.closest) return;
+    if (t.closest("#settingsIosAlarmBtn")) { ev.preventDefault(); const so = document.getElementById("settingsOverlay"); if (so) so.style.display = "none"; iosAlarmPaint(); document.getElementById("iosAlarmOverlay").style.display = "flex"; return; }
+    if (t.closest("#closeIosAlarmBtn") || t.id === "iosAlarmOverlay") { ev.preventDefault(); document.getElementById("iosAlarmOverlay").style.display = "none"; return; }
+    if (t.closest("#iosAlarmToggle")) { ev.preventDefault(); const o = iosAlarmGet(); o.on = !o.on; iosAlarmSet(o); iosAlarmPaint(); return; }
+    if (t.closest("#iosAlarmTestBtn")) { ev.preventDefault(); startIphoneTimer(1); return; }
+  });
+  document.addEventListener("input", function (ev) {
+    if (ev.target && ev.target.id === "iosAlarmName") { const o = iosAlarmGet(); o.name = ev.target.value; iosAlarmSet(o); }
+  });
+
   function updateBakeLogLockUI() {
     const btn = el("bakeLogLockBtn");
     const hint = el("bakeLogLockHint");
@@ -7662,8 +7701,41 @@ async function actionCreatePdfBakeLog() {
       <button type="button" class="phase-row settings-lock" id="bakeLogLockBtn3" style="background:#F6DDD3; border-color:#E6BFB0;"><span class="lock-ico" id="settingsLockIco"><svg viewBox="0 0 48 48" overflow="visible"><defs><linearGradient id="lkc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFAE5A"/><stop offset="1" stop-color="#A45A1A"/></linearGradient><radialGradient id="lkm" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#F2D69A"/></radialGradient><linearGradient id="lkb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE68A"/><stop offset=".55" stop-color="#E0A91E"/><stop offset="1" stop-color="#8A5C06"/></linearGradient><linearGradient id="lks" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".5" stop-color="#EEF1F5"/><stop offset="1" stop-color="#6F747E"/></linearGradient><filter id="lkd" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#3b2a14" flood-opacity="0.38"/></filter></defs><path d="M14 13.5V6.5a10 10 0 0 1 20 0V13.5" fill="none" stroke="url(#lks)" stroke-width="4.8" stroke-linecap="round"/><g transform="translate(4.80 10.00) scale(0.8)"><ellipse cx="24" cy="46.5" rx="15" ry="1.8" fill="#3b2a14" opacity=".16"/><path d="M9 45V22C3 20.5 3 7.5 13.5 6.5C18 2.5 30 2.5 34.5 6.5C45 7.5 45 20.5 39 22V45Z" fill="url(#lkc)" stroke="#00000030" filter="url(#lkd)"/><path d="M12.5 42V19.8C8 18.8 8 10 15 9.6C18.8 6.4 29.2 6.4 33 9.6C40 10 40 18.8 35.5 19.8V42Z" fill="url(#lkm)"/><ellipse cx="17" cy="15" rx="1.2" ry="0.96" fill="#E2BC72" opacity=".55"/><ellipse cx="30" cy="13" rx="1" ry="0.8" fill="#E2BC72" opacity=".55"/><ellipse cx="20" cy="27" rx="0.9" ry="0.7200000000000001" fill="#E2BC72" opacity=".55"/><ellipse cx="31" cy="31" rx="1.3" ry="1.04" fill="#E2BC72" opacity=".55"/><ellipse cx="17" cy="36" rx="1" ry="0.8" fill="#E2BC72" opacity=".55"/><ellipse cx="26" cy="20" rx="0.8" ry="0.6400000000000001" fill="#E2BC72" opacity=".55"/><path d="M15 12.5c3-2.4 7-3.2 10-2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".7"/></g><circle cx="24" cy="28.5" r="4.2" fill="#5A3A10"/><path d="M21.9 30.0h4.2l1.5 8.8h-7.1Z" fill="#5A3A10"/></svg></span><span class="serif p-name"><span id="settingsLockTitle">Editing Locked</span><span class="s-sub" id="settingsLockSub">Tap to unlock and edit entries.</span></span></button>
       <button type="button" class="phase-row" id="settingsHelpBtn" style="background:#F7E2CB; border-color:#E8C8A4;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="sh_b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6B5B"/><stop offset="1" stop-color="#143A31"/></linearGradient><linearGradient id="sh_p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#EAD9B6"/></linearGradient><filter id="sh_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44" rx="14" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#sh_d)"><rect x="11" y="7" width="28" height="34" rx="3" fill="url(#sh_p)" stroke="#00000030"/><rect x="9" y="5" width="27" height="34" rx="3" fill="url(#sh_b)" stroke="#00000030"/></g><rect x="14" y="11" width="17" height="7" rx="1.5" fill="#FBEFC8"/><text x="22.5" y="34" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="13" fill="#FBEFC8">?</text><path d="M12 9v26" stroke="#fff" stroke-width="1.6" opacity=".35" stroke-linecap="round"/></svg></span><span class="serif p-name">How to use this app<span class="s-sub">Step-by-step guide &amp; what&rsquo;s new</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
       <button type="button" class="phase-row" id="settingsSaveBtn" style="background:#F5E8BE; border-color:#E4D393;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="sd_b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E7BC4"/><stop offset="1" stop-color="#4A3A7E"/></linearGradient><linearGradient id="sd_l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#EADFC8"/></linearGradient><filter id="sd_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44" rx="14" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#sd_d)"><path d="M8 9a3 3 0 0 1 3-3h22l7 7v24a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3Z" fill="url(#sd_b)" stroke="#00000030"/></g><rect x="14" y="6" width="17" height="11" rx="1.5" fill="#D9D3E8"/><rect x="25" y="8" width="4" height="7" rx="1" fill="#4A3A7E"/><rect x="13" y="24" width="22" height="14" rx="2" fill="url(#sd_l)"/><path d="M16 29h16M16 33h12" stroke="#B9A88A" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="serif p-name">Save &amp; Backup<span class="s-sub">Save a copy, restore, PDF, sync, share</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
+      <button type="button" class="phase-row" id="settingsIosAlarmBtn" style="background:#E3EBCB; border-color:#C6D3A0;"><span class="phase-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="27" y="3" width="10" height="7" rx="2" fill="#C98A47"/><rect x="45" y="11" width="7" height="6" rx="2" fill="#C98A47" transform="rotate(40 48 14)"/><circle cx="32" cy="36" r="24" fill="#B3712F"/><circle cx="32" cy="36" r="20" fill="#FFF3DC"/><g stroke="#B3712F" stroke-width="2" stroke-linecap="round"><path d="M32 18v4M32 50v4M14 36h4M46 36h4"/></g><path d="M32 36V23" stroke="#5B4B7A" stroke-width="3" stroke-linecap="round"/><path d="M32 36l8 5" stroke="#E091C7" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="36" r="3" fill="#5B4B7A"/></svg></span><span class="serif p-name">iPhone Alarm<span class="s-sub">Rings even when the phone is asleep</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
     </div>
-    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.46</p>
+    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.47</p>
+  </div>
+</div>
+
+<div id="iosAlarmOverlay" style="display:none; position:fixed; inset:0; background:rgba(59,47,34,0.5); backdrop-filter:blur(2px); z-index:270; align-items:center; justify-content:center; padding:20px; box-sizing:border-box;">
+  <div class="card" style="width:100%; max-width:480px; max-height:85vh; overflow-y:auto; box-shadow: var(--shadow-lg); gap:12px;">
+    <div style="display:flex; align-items:center; justify-content:space-between;">
+      <h1 class="serif" style="margin:0; font-size:30px;">iPhone Alarm</h1>
+      <button type="button" class="close-word" id="closeIosAlarmBtn" title="Close">CLOSE</button>
+    </div>
+    <p style="margin:0; font-size:14px; color:var(--muted); line-height:1.45;">When this is On, starting the <strong>Autolyse</strong> timer also starts your iPhone&rsquo;s own Clock timer for the same minutes, so it rings even if the phone is locked or asleep.</p>
+    <div class="warm-row" style="display:flex; gap:10px; width:100%;">
+      <div style="display:flex; flex-direction:column; gap:6px; flex:1;">
+        <label style="font-size:14px; font-weight:600; color:var(--ink);">Use iPhone timer</label>
+        <button type="button" class="warm-toggle" id="iosAlarmToggle"><span class="warm-ico">&#9200;</span><span class="warm-txt">Off</span></button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px; flex:1;">
+        <label style="font-size:14px; font-weight:600; color:var(--ink);">Shortcut name</label>
+        <input class="field-input" type="text" id="iosAlarmName" value="Bread Timer" style="width:100%; box-sizing:border-box;" />
+      </div>
+    </div>
+    <div class="ingredients-box" style="gap:6px;">
+      <p class="ingredients-title" style="margin:0;">One-time setup (about 1 minute)</p>
+      <ol class="ios-steps">
+        <li>Open the <strong>Shortcuts</strong> app and tap <strong>+</strong>.</li>
+        <li>Tap the name at the top and call it <strong>Bread Timer</strong>.</li>
+        <li>Tap <strong>Add Action</strong>, search <strong>timer</strong> and pick <strong>Start Timer</strong> (Clock).</li>
+        <li>Tap the blue number, choose <strong>Shortcut Input</strong>, and make sure the unit says <strong>minutes</strong>.</li>
+        <li>Tap <strong>Done</strong>. Come back here, turn <strong>Use iPhone timer</strong> On and tap <strong>Test</strong>.</li>
+      </ol>
+    </div>
+    <button type="button" class="pill solid" id="iosAlarmTestBtn" style="width:100%; justify-content:center;"><span class="pill-ico">&#9200;</span>Test with a 1-minute timer</button>
+    <p style="margin:0; font-size:12px; color:var(--muted); line-height:1.4;">iPhone may briefly switch to Shortcuts to start the timer. Swipe or tap &ldquo;&#9664; Back&rdquo; at the top left to return to the app.</p>
   </div>
 </div>
 
@@ -7676,7 +7748,9 @@ async function actionCreatePdfBakeLog() {
     <div style="font-size:15px; color:var(--ink); line-height:1.5;">
       <p style="margin:0 0 10px; color:var(--muted);">A simple guide for this bake timer.</p>
       <div style="margin:0 0 10px; padding:10px 12px; border-radius:12px; background:var(--accent-bg, #F8E6F1); border:1px solid var(--line);">
-        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.46</p>
+        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.47</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">New <strong>iPhone Alarm</strong> in Settings: after a one-minute Shortcut setup, starting the Autolyse timer also starts the iPhone&rsquo;s own Clock timer, so it rings even when the phone is asleep.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.46</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">New <strong>&#9200; Alarm</strong> on Autolyse: start its timer and at 30 minutes it rings over and over, with the Autolyse icon on screen, until you tap it (change the minutes or turn it Off in the Autolyse window). Keep the app open for it to ring.</p>
         <p style="margin:0 0 4px; font-weight:700;">v2.45</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">The &#9650; button at the bottom of each phase is gone to save space. <strong>Mark Done</strong> closes the phase, or tap the phase button at the top again.</p>
