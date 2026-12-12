@@ -528,6 +528,11 @@
   .ddt-card input, .lw-card input:not(#loafCalcNewTotal) { background: #FFFDF6; }
   #tab-ddt h1 .h1-ico { display: inline-flex; vertical-align: middle; margin-right: 8px; width: 44px; height: 44px; }
   #tab-ddt h1 .h1-ico svg { width: 44px; height: 44px; overflow: visible; }
+  .pair-aligned { align-items: flex-start; }
+  .pair-aligned .pair-second { flex: 0 0 88px !important; width: 88px; }
+  .pair-aligned .pair-second input { text-align: center !important; padding: 10px 6px !important; }
+  @media (max-width: 420px) { .pair-aligned .pair-second { flex-basis: 72px !important; width: 72px; } }
+  .timerbig { margin-bottom: 20px; }
   .timerbig {
     display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 18px;
     border: 1px solid var(--tink, #C0629F); color: #3B2F22;
@@ -1091,7 +1096,7 @@
 
     <div style="height:1px; background:var(--line); margin:8px 4px 0;"></div>
 
-    <button type="button" id="openSaveBtn" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:2px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.35</button>
+    <button type="button" id="openSaveBtn" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:2px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.36</button>
   </div>
 
   <!-- RECIPE TAB -->
@@ -1119,7 +1124,7 @@
       <textarea id="recipeNotesInput" placeholder="Anything you want to remember about this recipe&hellip;" style="width:100%; box-sizing:border-box; height:120px; max-height:220px; overflow-y:auto; resize:vertical; border-radius:12px; border:1px solid var(--line-strong); padding:10px 12px; font-size:15px; font-family:inherit; color:var(--ink); line-height:1.4;"></textarea>
     </div>
     <button type="button" id="recipeBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <button type="button" id="openSaveBtnRecipe" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.35</button>
+    <button type="button" id="openSaveBtnRecipe" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.36</button>
   </div>
 
   <!-- TESTIMONIALS TAB -->
@@ -1141,7 +1146,7 @@
       </label>
     </div>
     <button type="button" id="testimonialsBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <button type="button" id="openSaveBtnTestimonials" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.35</button>
+    <button type="button" id="openSaveBtnTestimonials" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.36</button>
   </div>
 
   <!-- CALCULATOR TAB -->
@@ -1251,7 +1256,7 @@
     <button type="button" class="pill solid" id="levainCalcApplyBtn" style="width:100%; box-sizing:border-box; justify-content:center;">Use these amounts for Levain</button>
 
     <button type="button" id="calculatorBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <button type="button" id="openSaveBtnCalculator" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.35</button>
+    <button type="button" id="openSaveBtnCalculator" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.36</button>
   </div>
 
   <!-- DDT CALCULATOR TAB -->
@@ -1298,7 +1303,7 @@
     </div>
 
     <button type="button" id="ddtBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <button type="button" id="openSaveBtnDDT" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.35</button>
+    <button type="button" id="openSaveBtnDDT" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.36</button>
   </div>
 
   <!-- LOAF WEIGHT CALCULATOR TAB -->
@@ -1339,7 +1344,7 @@
     </div>
 
     <button type="button" id="loafWeightBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <button type="button" id="openSaveBtnLoafWeight" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.35</button>
+    <button type="button" id="openSaveBtnLoafWeight" style="display:block; width:100%; text-align:center; font-size:12px; color:var(--muted-light); margin:8px 0 0; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px; font-family:inherit;">&copy; Thor 2026 · Timer v2.36</button>
   </div>
 
   <nav class="tabbar">
@@ -2969,13 +2974,22 @@
             <input class="field-input" type="text" data-field-key="${f.key}" placeholder="${f.placeholder || "&mdash;"}" value="${f.value}" style="width:100%; box-sizing:border-box; text-align:left; padding:10px 12px;" />
           </div>`;
           const pairedRow = (primary, secondary) => `
-          <div style="display:flex; gap:10px; width:100%;">
-            <div style="display:flex; flex-direction:column; gap:6px; flex:1;">
+          <div class="${secondary && (primary.key === "flourUsed" || primary.key === "starterUsed") ? "pair-aligned" : ""}" style="display:flex; gap:10px; width:100%;">
+            <div style="display:flex; flex-direction:column; gap:6px; flex:1; min-width:0;">
               <label style="font-size:14px; font-weight:600; color:var(--ink);">${primary.label}</label>
-              <input class="field-input" type="text" data-field-key="${primary.key}" placeholder="${primary.placeholder || "&mdash;"}" value="${primary.value}" style="width:100%; box-sizing:border-box; text-align:left; padding:10px 12px;" />
+              ${primary.key === "flourUsed" && secondary ? (() => {
+                const parts = String(primary.value || "").split(" + ");
+                const n = Math.max(parts.length, p.flourBoxes || 1);
+                let boxes = "";
+                for (let i = 0; i < n; i++) {
+                  const val = (parts[i] || "").replace(/"/g, "&quot;");
+                  boxes += `<input class="field-input" type="text" data-flour-idx="${i}" placeholder="${i === 0 ? (primary.placeholder || "") : "Another flour"}" value="${val}" style="width:100%; box-sizing:border-box; text-align:left; padding:10px 12px;" />`;
+                }
+                return `<div style="display:flex; flex-direction:column; gap:6px;">${boxes}<button type="button" class="stepper-btn" data-role="addFlour" title="Add another flour" style="align-self:flex-start;">&#43;</button></div>`;
+              })() : `<input class="field-input" type="text" data-field-key="${primary.key}" placeholder="${primary.placeholder || "&mdash;"}" value="${primary.value}" style="width:100%; box-sizing:border-box; text-align:left; padding:10px 12px;" />`}
             </div>
             ${secondary ? `
-            <div style="display:flex; flex-direction:column; gap:6px; flex:1;">
+            <div class="pair-second" style="display:flex; flex-direction:column; gap:6px; flex:1;">
               <label style="font-size:14px; font-weight:600; color:var(--ink);">${secondary.label}</label>
               <input class="field-input" type="text" data-field-key="${secondary.key}" placeholder="${secondary.placeholder || "&mdash;"}" value="${secondary.value}" style="width:100%; box-sizing:border-box; text-align:left; padding:10px 12px;" />
             </div>` : ""}
@@ -3197,6 +3211,25 @@
     });
 
     if (p.fields) {
+      {
+        const flourInputs = () => Array.from(panel.querySelectorAll("[data-flour-idx]"));
+        flourInputs().forEach((inp) => {
+          inp.addEventListener("input", () => {
+            const fld = p.fields.find((f) => f.key === "flourUsed");
+            if (!fld) return;
+            fld.value = flourInputs().map((i) => i.value.trim()).filter(Boolean).join(" + ");
+            sessionStarted = true; if (!sessionStartedAt) sessionStartedAt = Date.now();
+            snapshotSession();
+          });
+        });
+        const addFlourBtn = panel.querySelector('[data-role="addFlour"]');
+        if (addFlourBtn) addFlourBtn.addEventListener("click", () => {
+          p.flourBoxes = flourInputs().length + 1;
+          render();
+          const all = Array.from(document.querySelectorAll("[data-flour-idx]"));
+          if (all.length) all[all.length - 1].focus();
+        });
+      }
       panel.querySelectorAll("[data-field-key]").forEach((input) => {
         input.addEventListener("input", (e) => {
           const key = e.target.getAttribute("data-field-key");
@@ -6354,19 +6387,25 @@
   }
 
   // ONE-TIME SEED (Dec 12, 2026): Levain was started at 9:43 AM, before this
-  // version was installed. On first open only, start the Levain timer from
-  // that moment. A flag makes sure it never runs again, and it never touches
-  // a Levain that is already done.
+  // version was installed. On the first open of this version only, Levain is
+  // set to "running since 9:43 AM" (replacing anything entered for Levain
+  // while testing). A flag makes sure it never runs again on this device.
   (function oneTimeLevainSeed() {
-    const FLAG = "sourdoughSeedLevain20261212";
+    const FLAG = "sourdoughSeedLevain20261212b";
     try { if (localStorage.getItem(FLAG)) return; localStorage.setItem(FLAG, "1"); } catch (e) { return; }
     const levain = phases.find((ph) => ph.key === "levain");
-    if (!levain || levain.completed || levain.timerStartedAt) return;
+    if (!levain) return;
     const at = new Date(2026, 11, 12, 9, 43, 0).getTime();
-    levain.timerStartedAt = at;
+    levain.completed = false;
+    levain.completedAt = null;
+    levain.doneNote = "";
+    levain.showDoneBanner = false;
+    levain.endTime = "";
     levain.startTime = "09:43";
+    levain.timerStartedAt = at;
     sessionStarted = true;
-    if (!sessionStartedAt) sessionStartedAt = at;
+    if (!sessionStartedAt || sessionStartedAt > at) sessionStartedAt = at;
+    try { localStorage.removeItem("sourdoughBakeClockAnchor"); } catch (e) {}
     snapshotSession();
     try { render(); } catch (e) {}
   })();
