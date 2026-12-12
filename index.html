@@ -1234,7 +1234,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
 
     <div style="height:1px; background:var(--line); margin:8px 4px 0;"></div>
 
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.47</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.48</p>
   </div>
 
   <!-- RECIPE TAB -->
@@ -1262,7 +1262,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
       <textarea id="recipeNotesInput" placeholder="Anything you want to remember about this recipe&hellip;" style="width:100%; box-sizing:border-box; height:120px; max-height:220px; overflow-y:auto; resize:vertical; border-radius:12px; border:1px solid var(--line-strong); padding:10px 12px; font-size:15px; font-family:inherit; color:var(--ink); line-height:1.4;"></textarea>
     </div>
     <button type="button" id="recipeBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.47</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.48</p>
   </div>
 
   <!-- TESTIMONIALS TAB -->
@@ -1284,7 +1284,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
       </label>
     </div>
     <button type="button" id="testimonialsBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.47</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.48</p>
   </div>
 
   <!-- CALCULATOR TAB -->
@@ -1394,7 +1394,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     <button type="button" class="pill solid" id="levainCalcApplyBtn" style="width:100%; box-sizing:border-box; justify-content:center;">Use these amounts for Levain</button>
 
     <button type="button" id="calculatorBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.47</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.48</p>
   </div>
 
   <!-- DDT CALCULATOR TAB -->
@@ -1441,7 +1441,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     </div>
 
     <button type="button" id="ddtBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.47</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.48</p>
   </div>
 
   <!-- LOAF WEIGHT CALCULATOR TAB -->
@@ -1482,7 +1482,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     </div>
 
     <button type="button" id="loafWeightBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.47</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.48</p>
   </div>
 
   <button type="button" id="editCornerBox" class="edit-corner" aria-label="Editing unlocked - tap to lock"><span class="unlock-edit"><span class="ue-pen">&#9999;&#65039;</span><span class="ue-word">EDIT</span></span><span class="unlock-hint">&#128275; Tap to lock</span></button>
@@ -3116,6 +3116,23 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     return toTimeInputValue(latest.endTime);
   }
 
+  // After "Mark Not Done": keep the timer going from when it really started —
+  // never back to 0. Uses the timer from before Done, or else the Start time.
+  function restoreTimerAfterUndone(p) {
+    try {
+      if (p.endTimeAutoFilled) { p.endTime = ""; p.endTimeAutoFilled = false; }
+      if (!p.timerStartedAt) {
+        if (p.timerBeforeDone) p.timerStartedAt = p.timerBeforeDone;
+        else if (p.startTime && !p.endTime && p.countUp) {
+          const d = timeStringToDate(p.startTime, new Date());
+          if (d && d.getTime() <= Date.now()) p.timerStartedAt = d.getTime();
+        }
+      }
+      p.timerBeforeDone = null;
+      if (typeof snapshotSession === "function") snapshotSession();
+    } catch (e) {}
+  }
+
   function renderPhasePanel(p) {
     const panel = el("phasePanel-" + p.key);
     panel.style.display = "flex";
@@ -3538,6 +3555,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
         p.completedAt = null;
         p.doneNote = "";
         p.showDoneBanner = false;
+        restoreTimerAfterUndone(p);
         render();
         if (sessionStarted) snapshotSession();
         return;
@@ -3553,6 +3571,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
         startTime: p.startTime,
         endTime: p.endTime,
         open: p.open,
+        timerStartedAt: p.timerStartedAt || null,
         bulk: bulkPhaseP ? {
           completed: bulkPhaseP.completed,
           completedAt: bulkPhaseP.completedAt,
@@ -3565,6 +3584,8 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
 
       sessionStarted = true; if (!sessionStartedAt) sessionStartedAt = Date.now();
       const now = Date.now();
+      p.timerBeforeDone = p.timerStartedAt || null;
+      p.endTimeAutoFilled = !p.endTime;
       p.completed = true;
       p.completedAt = now;
       p.showDoneBanner = false;
@@ -3646,6 +3667,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
         p.startTime = prev.startTime;
         p.endTime = prev.endTime;
         p.open = prev.open;
+        if (prev.timerStartedAt) p.timerStartedAt = prev.timerStartedAt;
         bakePanelOpen = prevBakePanelOpen;
         if (bulkPhaseP && prev.bulk) {
           bulkPhaseP.completed = prev.bulk.completed;
@@ -6777,6 +6799,34 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     try { render(); } catch (e) {}
   })();
 
+  // ONE-TIME FIX (Dec 12, 2026, afternoon): Levain was marked done by mistake on
+  // the phone and the undo lost its timer. Put Levain back to "running since
+  // 9:43 AM" like the computer. Runs once per device, only today, and skips any
+  // device that already shows 9:43 or where Levain was properly finished later.
+  (function oneTimeLevainFix0943() {
+    const FLAG = "sourdoughFixLevain20261212c";
+    try { if (localStorage.getItem(FLAG)) return; } catch (e) { return; }
+    const at = new Date(2026, 11, 12, 9, 43, 0).getTime();
+    const until = new Date(2026, 11, 13, 6, 0, 0).getTime();
+    const levain = phases.find((ph) => ph.key === "levain");
+    try { localStorage.setItem(FLAG, "1"); } catch (e) {}
+    if (!levain || Date.now() > until) return;
+    if (levain.timerStartedAt === at && !levain.completed) return;
+    if (levain.completed && levain.completedAt && levain.completedAt >= new Date(2026, 11, 12, 16, 15, 0).getTime()) return;
+    levain.completed = false;
+    levain.completedAt = null;
+    levain.doneNote = "";
+    levain.showDoneBanner = false;
+    levain.endTime = "";
+    levain.startTime = "09:43";
+    levain.timerStartedAt = at;
+    sessionStarted = true;
+    if (!sessionStartedAt || sessionStartedAt > at) sessionStartedAt = at;
+    try { localStorage.removeItem("sourdoughBakeClockAnchor"); } catch (e) {}
+    snapshotSession();
+    try { render(); } catch (e) {}
+  })();
+
   // Export / import recipes
   const exportBtn = el("exportRecipesBtn");
   const importBtn = el("importRecipesBtn");
@@ -7703,7 +7753,7 @@ async function actionCreatePdfBakeLog() {
       <button type="button" class="phase-row" id="settingsSaveBtn" style="background:#F5E8BE; border-color:#E4D393;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="sd_b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E7BC4"/><stop offset="1" stop-color="#4A3A7E"/></linearGradient><linearGradient id="sd_l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#EADFC8"/></linearGradient><filter id="sd_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44" rx="14" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#sd_d)"><path d="M8 9a3 3 0 0 1 3-3h22l7 7v24a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3Z" fill="url(#sd_b)" stroke="#00000030"/></g><rect x="14" y="6" width="17" height="11" rx="1.5" fill="#D9D3E8"/><rect x="25" y="8" width="4" height="7" rx="1" fill="#4A3A7E"/><rect x="13" y="24" width="22" height="14" rx="2" fill="url(#sd_l)"/><path d="M16 29h16M16 33h12" stroke="#B9A88A" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="serif p-name">Save &amp; Backup<span class="s-sub">Save a copy, restore, PDF, sync, share</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
       <button type="button" class="phase-row" id="settingsIosAlarmBtn" style="background:#E3EBCB; border-color:#C6D3A0;"><span class="phase-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="27" y="3" width="10" height="7" rx="2" fill="#C98A47"/><rect x="45" y="11" width="7" height="6" rx="2" fill="#C98A47" transform="rotate(40 48 14)"/><circle cx="32" cy="36" r="24" fill="#B3712F"/><circle cx="32" cy="36" r="20" fill="#FFF3DC"/><g stroke="#B3712F" stroke-width="2" stroke-linecap="round"><path d="M32 18v4M32 50v4M14 36h4M46 36h4"/></g><path d="M32 36V23" stroke="#5B4B7A" stroke-width="3" stroke-linecap="round"/><path d="M32 36l8 5" stroke="#E091C7" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="36" r="3" fill="#5B4B7A"/></svg></span><span class="serif p-name">iPhone Alarm<span class="s-sub">Rings even when the phone is asleep</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
     </div>
-    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.47</p>
+    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.48</p>
   </div>
 </div>
 
@@ -7748,7 +7798,9 @@ async function actionCreatePdfBakeLog() {
     <div style="font-size:15px; color:var(--ink); line-height:1.5;">
       <p style="margin:0 0 10px; color:var(--muted);">A simple guide for this bake timer.</p>
       <div style="margin:0 0 10px; padding:10px 12px; border-radius:12px; background:var(--accent-bg, #F8E6F1); border:1px solid var(--line);">
-        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.47</p>
+        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.48</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">If you tap <strong>Mark Done</strong> by mistake, tapping it again (Mark Not Done) or Undo now brings the timer back exactly where it was, never to 0. Today&rsquo;s Levain is restored to running since 09:43.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.47</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">New <strong>iPhone Alarm</strong> in Settings: after a one-minute Shortcut setup, starting the Autolyse timer also starts the iPhone&rsquo;s own Clock timer, so it rings even when the phone is asleep.</p>
         <p style="margin:0 0 4px; font-weight:700;">v2.46</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">New <strong>&#9200; Alarm</strong> on Autolyse: start its timer and at 30 minutes it rings over and over, with the Autolyse icon on screen, until you tap it (change the minutes or turn it Off in the Autolyse window). Keep the app open for it to ring.</p>
