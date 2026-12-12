@@ -1035,6 +1035,74 @@
 #bakeClock.bake-clock-d .bcd-rule { width: 120px; height: 2px; border-radius: 2px; margin: 4px auto 2px; background: linear-gradient(90deg, transparent, #D29A3A, transparent); }
 #bakeClock.bake-clock-d #sessionStatus { margin: 2px 0 0 !important; font-size: 13px !important; font-weight: 600; color: #9a84b0; }
 #recipeNameInput { display: none !important; }
+
+/* === v2.41 Bake header: recipe + Qty in one row, clock strip below (C) === */
+#recipeQtyRow { flex-direction: row !important; align-items: stretch !important; gap: 8px !important; padding-right: 0 !important; }
+#recipeQtyRow > div:not(#loafQtyBox) { flex: 1 1 auto !important; }
+#recipeSelectBtn { width: 100% !important; height: 46px !important; box-sizing: border-box; padding: 0 12px !important; }
+#recipeSelectLabel { white-space: nowrap !important; font-size: 15px !important; overflow: hidden; text-overflow: ellipsis; }
+#loafQtyBox { height: 46px !important; box-sizing: border-box; padding: 0 8px 0 12px !important; }
+#bakeClock.bake-clock-strip { position: static !important; width: 100% !important; box-sizing: border-box; margin-top: 10px; padding: 8px 16px !important; pointer-events: none; flex-direction: row; align-items: center; justify-content: space-between; text-align: left; border-radius: 16px; background: rgba(255,253,246,.7); border: 1px solid #E6CFA0; box-shadow: inset 0 1px 0 #fff; }
+#bakeClock.bake-clock-strip[style*="block"] { display: flex !important; }
+#bakeClock.bake-clock-strip .ck-left { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+#bakeClock.bake-clock-strip .bcd-time { font-size: 34px; }
+#bakeClock.bake-clock-strip #sessionStatus { margin: 0 !important; }
+
+/* === v2.41 header buttons + clock strip: same 40px thickness as the phase buttons === */
+#recipeSelectBtn, #loafQtyBox { height: 40px !important; min-height: 0 !important; }
+#loafQtyBox .stepper-btn { width: 26px !important; height: 26px !important; }
+#bakeClock.bake-clock-strip { height: 40px; padding: 0 14px !important; border-radius: 16px; }
+#bakeClock.bake-clock-strip .ck-left { gap: 0; line-height: 1.15; }
+#bakeClock.bake-clock-strip .bcd-label { font-size: 9px; }
+#bakeClock.bake-clock-strip #sessionStatus { font-size: 12px !important; line-height: 1.2; }
+#bakeClock.bake-clock-strip .bcd-time { font-size: 26px; line-height: 1; }
+
+
+/* === v2.42 Editing unlocked: Garden-app style rainbow-glowing button + blinking reminder === */
+.unlock-hint { display: none; font-size: 9px; font-weight: 800; color: #6C4AB0; white-space: nowrap; text-shadow: none; }
+.unlock-edit { display: none; }
+.unlock-edit .ue-pen { font-size: 22px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.25)); animation: penWiggle 1.6s ease-in-out infinite; }
+.unlock-edit .ue-word { font-family: Georgia, serif; font-weight: 800; font-size: 16px; letter-spacing: .06em; background: linear-gradient(90deg,#FF4D4D,#FF9F1C,#E0B800,#2EC27E,#3A86FF,#8B5CF6,#FF4D4D); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; animation: rainbowText 2.4s linear infinite; }
+@keyframes rainbowGlow {
+  0%   { border-color:#FF4D4D; box-shadow:0 0 0 3px #FF4D4D, 0 0 18px 6px rgba(255,77,77,.65); }
+  16%  { border-color:#FF9F1C; box-shadow:0 0 0 3px #FF9F1C, 0 0 18px 6px rgba(255,159,28,.65); }
+  33%  { border-color:#FFD60A; box-shadow:0 0 0 3px #FFD60A, 0 0 18px 6px rgba(255,214,10,.65); }
+  50%  { border-color:#2EC27E; box-shadow:0 0 0 3px #2EC27E, 0 0 18px 6px rgba(46,194,126,.65); }
+  66%  { border-color:#3A86FF; box-shadow:0 0 0 3px #3A86FF, 0 0 18px 6px rgba(58,134,255,.65); }
+  83%  { border-color:#8B5CF6; box-shadow:0 0 0 3px #8B5CF6, 0 0 18px 6px rgba(139,92,246,.65); }
+  100% { border-color:#FF4D4D; box-shadow:0 0 0 3px #FF4D4D, 0 0 18px 6px rgba(255,77,77,.65); } }
+@keyframes penWiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(10deg); } }
+@keyframes rainbowText { 0% { background-position: 0% 0; } 100% { background-position: 200% 0; } }
+@keyframes unlockBlink { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* === v2.42 unlock pop + "still unlocked" reminder (Garden-app style) === */
+
+/* Garden-style EDIT box in the upper right corner while editing is unlocked */
+.edit-corner { position: fixed; top: calc(10px + env(safe-area-inset-top)); right: max(12px, calc((100vw - 420px) / 2 + 12px)); z-index: 300; width: 72px; height: 72px; border-radius: 16px; padding: 6px; box-sizing: border-box; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; font-family: inherit; background: linear-gradient(160deg, #FFFFFF 0%, #F7F3EA 55%, #EDE6D8 100%); border: 2px solid #FF4D4D; -webkit-tap-highlight-color: transparent; }
+body.edit-unlocked .edit-corner { display: flex; animation: rainbowGlow 2.4s linear infinite; }
+.edit-corner .unlock-edit { display: flex; flex-direction: column; align-items: center; line-height: 1; gap: 2px; }
+.edit-corner .ue-word { font-size: 18px; }
+.edit-corner .ue-pen { font-size: 20px; }
+.edit-corner .unlock-hint { display: block; font-size: 9px; margin-top: 3px; animation: unlockBlink 1.2s ease-in-out infinite; }
+body.edit-unlocked .wrap h1 { padding-right: 80px; box-sizing: border-box; }
+body.edit-unlocked #pageTitle { min-height: 72px; display: flex; align-items: center; }
+
+/* === v2.43 Warming device switch (Levain, Autolyse, Bulk, Folds, Final Proof) === */
+.warm-toggle { display: flex; align-items: center; gap: 8px; width: 100%; height: 32px; box-sizing: border-box; padding: 0 12px 0 4px; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; border: 1px solid #D8CBE6; background: #FFFDF6; color: var(--muted); box-shadow: 0 2px 0 #CDB8E0; -webkit-tap-highlight-color: transparent; }
+.warm-toggle.on { border-color: #B67A2E; background: linear-gradient(180deg, #F9D3A5, #EDB36F); color: #3B2F22; box-shadow: 0 2px 0 #94601F, inset 0 1px 0 rgba(255,255,255,.6); }
+.warm-toggle:active { transform: translateY(1px); }
+.warm-ico { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,.75); font-size: 14px; flex-shrink: 0; filter: grayscale(1); opacity: .6; }
+.warm-toggle.on .warm-ico { filter: none; opacity: 1; }
+.field-row.warm-row .warm-toggle { width: 100px; flex: none; }
+
+/* === v2.44 Every window closes with a small plain CLOSE word === */
+.close-word { appearance: none; background: none !important; border: none !important; box-shadow: none !important; padding: 6px 2px; margin: 0; font-family: inherit; font-size: 11px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); cursor: pointer; flex-shrink: 0; line-height: 1; -webkit-tap-highlight-color: transparent; }
+#testimonialCloseBtn { align-self: flex-end; }
+#bakeLogPhotoLightboxCloseBtn { position: absolute; top: -26px; right: 2px; color: #fff; }
+#saveCloseBtn, #recipePreviewCloseBtn2 { display: none !important; }
+/* Bake Log: no photo status / refresh / unlock button (lock lives in Settings) */
+#bakeLogPhotoStatus, #bakeLogPhotoRefreshBtn, #bakeLogLockBtn2 { display: none !important; }
+#bakeLogPhotoStatus:only-child, #bakeLogOverlay #bakeLogPhotoStatus { }
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -1058,7 +1126,7 @@
     <div class="card" style="width:100%; max-width:480px; max-height:85vh; overflow-y:auto; box-shadow: var(--shadow-lg);">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
         <h1 class="serif" style="margin:0; font-size:32px;">Bake Recap</h1>
-        <button type="button" class="collapse-btn" id="closeRecapBtn" title="Close" style="width:36px; height:36px; font-size:16px; flex-shrink:0;">&#9650;</button>
+        <button type="button" class="close-word" id="closeRecapBtn" title="Close">CLOSE</button>
       </div>
 
       <div>
@@ -1093,9 +1161,9 @@
     <div class="card" style="width:100%; max-width:480px; max-height:85vh; overflow-y:auto; box-shadow: var(--shadow-lg);">
       <div style="display:flex; align-items:center; justify-content:space-between;">
         <h1 class="serif" style="margin:0; font-size:32px;">Bake Log</h1>
-        <button class="collapse-btn" id="closeBakeLogBtn" style="width:36px; height:36px; font-size:18px;">&#10005;</button>
+        <button type="button" class="close-word" id="closeBakeLogBtn" title="Close">CLOSE</button>
       </div>
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:-4px;">
+      <div style="display:none;">
         <p id="bakeLogPhotoStatus" style="font-size:12px; color:var(--muted); margin:0; line-height:1.35;">Photos: checking…</p>
         <button type="button" id="bakeLogPhotoRefreshBtn" style="flex-shrink:0; font-size:12px; font-weight:600; color:var(--ink); background:var(--card); border:1px solid var(--line-strong); border-radius:999px; padding:6px 12px; cursor:pointer; font-family:inherit;">Refresh photos</button>
       </div>
@@ -1110,7 +1178,7 @@
     <div style="position:relative;">
       <h1 class="serif" id="pageTitle">Bake</h1>
       <div id="recipeQtyRow" style="position:relative; display:flex; flex-direction:column; flex-wrap:nowrap; align-items:flex-start; gap:8px; margin:4px 0; width:100%; max-width:100%; box-sizing:border-box;">
-        <div id="bakeClock" class="bake-clock-d" style="display:none;"><div id="bakeClockLabel" class="bcd-label">Bake clock</div><div id="bakeClockTime" class="bcd-time">0:00:00</div><div class="bcd-rule"></div><p class="phase-sub" id="sessionStatus" style="display:none;">Session in progress</p></div>
+        
         <div style="position:relative; flex:0 0 auto; min-width:0; max-width:100%; display:flex; align-items:center; gap:8px;">
           <button type="button" id="recipeSelectBtn" style="display:inline-flex; align-items:center; gap:6px; font-size:16px; font-weight:700; color:var(--ink); background:var(--accent-tint); border:1px solid var(--accent); border-radius:999px; padding:10px 14px; font-family:inherit; cursor:pointer; max-width:100%; width:auto; box-sizing:border-box;">
             <span id="recipeHeart" style="display:none; font-size:16px; color:var(--accent); flex-shrink:0;">&#9829;</span>
@@ -1125,6 +1193,7 @@
           <button type="button" id="loafQtyPlusBtn" class="stepper-btn" style="width:28px; height:28px; font-size:16px;">&#43;</button>
         </div>
       </div>
+      <div id="bakeClock" class="bake-clock-d bake-clock-strip" style="display:none;"><div class="ck-left"><div id="bakeClockLabel" class="bcd-label">Bake clock</div><p class="phase-sub" id="sessionStatus" style="display:none;">Session in Progress</p></div><div id="bakeClockTime" class="bcd-time">0:00:00</div></div>
       <input class="subtitle" id="recipeNameInput" type="text" value="" placeholder="Select a recipe above" readonly style="border:none; background:transparent; padding:0; width:100%; font-family:inherit; outline:none; color:var(--muted); font-size:15px; cursor:default;" />
       <p id="recipeYieldNote" style="display:none; margin:2px 0 0; font-size:13px; font-weight:600; color:var(--accent-dark);"></p>
     </div>
@@ -1152,7 +1221,7 @@
 
     <div style="height:1px; background:var(--line); margin:8px 4px 0;"></div>
 
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.40</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.44</p>
   </div>
 
   <!-- RECIPE TAB -->
@@ -1180,7 +1249,7 @@
       <textarea id="recipeNotesInput" placeholder="Anything you want to remember about this recipe&hellip;" style="width:100%; box-sizing:border-box; height:120px; max-height:220px; overflow-y:auto; resize:vertical; border-radius:12px; border:1px solid var(--line-strong); padding:10px 12px; font-size:15px; font-family:inherit; color:var(--ink); line-height:1.4;"></textarea>
     </div>
     <button type="button" id="recipeBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.40</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.44</p>
   </div>
 
   <!-- TESTIMONIALS TAB -->
@@ -1202,7 +1271,7 @@
       </label>
     </div>
     <button type="button" id="testimonialsBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.40</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.44</p>
   </div>
 
   <!-- CALCULATOR TAB -->
@@ -1312,7 +1381,7 @@
     <button type="button" class="pill solid" id="levainCalcApplyBtn" style="width:100%; box-sizing:border-box; justify-content:center;">Use these amounts for Levain</button>
 
     <button type="button" id="calculatorBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.40</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.44</p>
   </div>
 
   <!-- DDT CALCULATOR TAB -->
@@ -1359,7 +1428,7 @@
     </div>
 
     <button type="button" id="ddtBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.40</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.44</p>
   </div>
 
   <!-- LOAF WEIGHT CALCULATOR TAB -->
@@ -1400,10 +1469,11 @@
     </div>
 
     <button type="button" id="loafWeightBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.40</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.44</p>
   </div>
 
-  <nav class="tabbar">
+  <button type="button" id="editCornerBox" class="edit-corner" aria-label="Editing unlocked - tap to lock"><span class="unlock-edit"><span class="ue-pen">&#9999;&#65039;</span><span class="ue-word">EDIT</span></span><span class="unlock-hint">&#128275; Tap to lock</span></button>
+<nav class="tabbar">
     <button type="button" class="tabbtn tab-bake active" id="tabBtn_bake_7" data-tab="bake">
       <span class="tabbtn-icon"><svg viewBox="0 0 48 48"><defs>
  <radialGradient id="tbi_bake_c" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#EFC07A"/><stop offset=".55" stop-color="#B9772E"/><stop offset="1" stop-color="#6B3A12"/></radialGradient>
@@ -1531,7 +1601,7 @@
         <button type="button" class="pill" id="testimonialEditBtn" style="flex:1; justify-content:center;">Edit</button>
         <button type="button" class="pill" id="testimonialDeleteBtn" style="flex:1; justify-content:center; color:var(--danger); border-color:var(--danger-line);">Delete</button>
       </div>
-      <button type="button" class="pill" id="testimonialCloseBtn" style="width:100%; box-sizing:border-box; justify-content:center;">Close</button>
+      <button type="button" class="close-word" id="testimonialCloseBtn" title="Close">CLOSE</button>
       <input type="file" id="testimonialEditInput" accept="image/*" style="display:none;" />
     </div>
   </div>
@@ -1539,7 +1609,7 @@
   <div id="bakeLogPhotoLightbox" style="display:none; position:fixed; inset:0; background:rgba(59,47,34,0.7); backdrop-filter:blur(2px); z-index:260; align-items:center; justify-content:center; padding:20px; box-sizing:border-box;">
     <div style="position:relative; width:100%; max-width:480px;">
       <img id="bakeLogPhotoLightboxImg" src="" style="width:100%; max-height:80vh; object-fit:contain; border-radius:16px; display:block; box-shadow: var(--shadow-lg);" />
-      <button type="button" id="bakeLogPhotoLightboxCloseBtn" title="Close" style="position:absolute; top:-14px; right:-14px; width:36px; height:36px; border-radius:50%; border:none; background:#fff; color:var(--ink); font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow: var(--shadow-md);">&#10005;</button>
+      <button type="button" class="close-word" id="bakeLogPhotoLightboxCloseBtn" title="Close">CLOSE</button>
     </div>
   </div>
 
@@ -1547,7 +1617,7 @@
     <div class="card" style="width:100%; max-width:440px; max-height:85vh; overflow-y:auto; box-shadow: var(--shadow-lg);">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
         <h2 id="recipePreviewTitle" class="serif" style="margin:0; font-size:24px;"></h2>
-        <button type="button" class="collapse-btn" id="recipePreviewCloseBtn" title="Close" style="width:36px; height:36px; font-size:16px; flex-shrink:0;">&#10005;</button>
+        <button type="button" class="close-word" id="recipePreviewCloseBtn" title="Close">CLOSE</button>
       </div>
       <p style="margin:8px 0 12px; font-size:12.5px; color:var(--muted); background:var(--accent-tint); border-radius:10px; padding:8px 10px;">Preview only — your active bake session stays untouched.</p>
       <div id="recipePreviewContent"></div>
@@ -1683,6 +1753,8 @@
         { key: "levainTemp", label: "Temp", value: "", placeholder: "\u00b0F", logLabel: "Temp" },
         { key: "starterUsed", label: "Starter used", value: "", placeholder: "e.g. rye starter, 100% hydration", pairKey: "levainPH", logLabel: "Starter used" },
         { key: "levainPH", label: "PH", value: "", placeholder: "e.g. 4.0", wide: true, logLabel: "PH" },
+        { key: "levainWarm", label: "Warming device", type: "toggle", value: "", pairKey: "levainWarmSet", logLabel: "Warmer" },
+        { key: "levainWarmSet", label: "Set to", value: "", placeholder: "\u00b0F", logLabel: "Warmer set to" },
       ] },
     { key: "autolyse", label: "Autolyse", icon: "&#128167;", defaultMinutes: 30, hasDone: true, hasSkip: true, ingredients: [
         { name: "Flour", qty: "500g" },
@@ -1692,6 +1764,8 @@
         { key: "flourUsed", label: "Flour used", value: "", placeholder: "e.g. bread flour, 00, rye blend", wide: true, logLabel: "Flour used" },
         { key: "autolyseTemp", label: "Temp", value: "", placeholder: "\u00b0F", pairKey: "autolysePH", logLabel: "Temp" },
         { key: "autolysePH", label: "PH", value: "", placeholder: "e.g. 4.0", logLabel: "PH" },
+        { key: "autolyseWarm", label: "Warming device", type: "toggle", value: "", pairKey: "autolyseWarmSet", logLabel: "Warmer" },
+        { key: "autolyseWarmSet", label: "Set to", value: "", placeholder: "\u00b0F", logLabel: "Warmer set to" },
       ] },
     { key: "bulk", label: "Bulk Fermentation", icon: "&#128200;", defaultMinutes: 20, folds: true, countUp: true, hint: "Start this timer once all the ingredients are mixed together.", hint2: "This timer will stop automatically at the end of Final Proof.", ingredients: [
         { name: "Levain", qty: "100g" },
@@ -1703,12 +1777,16 @@
         { key: "flourUsed", label: "Flour used", value: "", placeholder: "e.g. bread flour, 00, rye blend", wide: true, logLabel: "Flour used" },
         { key: "bulkTemp", label: "Temp", value: "", placeholder: "\u00b0F", pairKey: "bulkPH", logLabel: "Temp" },
         { key: "bulkPH", label: "PH", value: "", placeholder: "e.g. 4.0", logLabel: "PH" },
+        { key: "bulkWarm", label: "Warming device", type: "toggle", value: "", pairKey: "bulkWarmSet", logLabel: "Warmer" },
+        { key: "bulkWarmSet", label: "Set to", value: "", placeholder: "\u00b0F", logLabel: "Warmer set to" },
       ] },
     { key: "bulkRise", label: "Final Proof", icon: "&#127749;", defaultMinutes: 20, hasDone: true, countUp: true, fields: [
         { key: "roomTemp", label: "Room Temperature", value: "", placeholder: "\u00b0F" },
         { key: "doughTemp", label: "Dough Temperature", value: "", placeholder: "\u00b0F" },
         { key: "finalPH", label: "PH", value: "", placeholder: "e.g. 4.0" },
         { key: "riseP", label: "% Rise", value: "", placeholder: "%" },
+        { key: "finalProofWarm", label: "Warming device", type: "toggle", value: "", logLabel: "Warmer" },
+        { key: "finalProofWarmSet", label: "Warmer set to", value: "", placeholder: "\u00b0F", logLabel: "Warmer set to" },
       ], checklist: [
         { key: "aliquot", label: "Percent Rise on Aliquots", checked: false },
         { key: "domed", label: "Domed on Top", checked: false },
@@ -1871,6 +1949,8 @@
   let foldsDoneNote = "";
   let foldsTemp = "";
   let foldsPH = "";
+  let foldsWarm = "";
+  let foldsWarmSet = "";
   let foldsStartTime = "";
   let foldsEndTime = "";
   let foldsTimerStartedAt = null;
@@ -2217,6 +2297,8 @@
         foldsDoneNote,
         foldsTemp,
         foldsPH,
+        foldsWarm,
+        foldsWarmSet,
         foldsStartTime,
         foldsEndTime,
         foldsTimerStartedAt,
@@ -2280,6 +2362,8 @@
     foldsDoneNote = data.foldsDoneNote || "";
     foldsTemp = data.foldsTemp || "";
     foldsPH = data.foldsPH || "";
+    foldsWarm = data.foldsWarm || "";
+    foldsWarmSet = data.foldsWarmSet || "";
     foldsStartTime = data.foldsStartTime || "";
     foldsEndTime = data.foldsEndTime || "";
     foldsTimerStartedAt = typeof data.foldsTimerStartedAt === "number" ? data.foldsTimerStartedAt : null;
@@ -2308,7 +2392,12 @@
       p.showDoneBanner = false;
       if (sp.ingredients) p.ingredients = sp.ingredients.map((i) => ({ ...i }));
       if (sp.inclusions) p.inclusions = sp.inclusions.map((i) => ({ ...i }));
-      if (sp.fields) p.fields = sp.fields.map((f) => ({ ...f }));
+      if (sp.fields) {
+        const savedF = sp.fields.map((f) => ({ ...f }));
+        const defF = (PHASE_DEFS.find((d) => d.key === p.key) || {}).fields || [];
+        defF.forEach((df, idx) => { if (!savedF.some((x) => x.key === df.key)) savedF.splice(Math.min(idx, savedF.length), 0, { ...df }); });
+        p.fields = savedF;
+      }
       if (sp.checklist) p.checklist = sp.checklist.map((c) => ({
         ...c,
         children: c.children ? c.children.map((cc) => ({ ...cc })) : undefined,
@@ -3034,10 +3123,10 @@
             <input class="field-input" type="text" data-field-key="${f.key}" placeholder="${f.placeholder || "&mdash;"}" value="${f.value}" style="width:100%; box-sizing:border-box; text-align:left; padding:10px 12px;" />
           </div>`;
           const pairedRow = (primary, secondary) => `
-          <div class="${secondary && (primary.key === "flourUsed" || primary.key === "starterUsed") ? "pair-aligned" : ""}" style="display:flex; gap:10px; width:100%;">
+          <div class="${secondary && (primary.key === "flourUsed" || primary.key === "starterUsed" || primary.key === "levainWarm") ? "pair-aligned" : ""}${primary.type === "toggle" ? " warm-row" : ""}" style="display:flex; gap:10px; width:100%;">
             <div style="display:flex; flex-direction:column; gap:6px; flex:1; min-width:0;">
               <label style="font-size:14px; font-weight:600; color:var(--ink);">${primary.label}</label>
-              ${primary.key === "flourUsed" && secondary ? (() => {
+              ${primary.type === "toggle" ? `<button type="button" class="warm-toggle${String(primary.value).trim() ? " on" : ""}" data-warm-key="${primary.key}"><span class="warm-ico">&#128293;</span><span class="warm-txt">${String(primary.value).trim() ? "On" : "Off"}</span></button>` : primary.key === "flourUsed" && secondary ? (() => {
                 const parts = String(primary.value || "").split(" + ");
                 const n = Math.max(parts.length, p.flourBoxes || 1);
                 let boxes = "";
@@ -3064,6 +3153,11 @@
             if (f.wide) {
               return wideField(f);
             }
+            if (f.type === "toggle") return `
+          <div class="field-row warm-row">
+            <label>${f.label}</label>
+            <button type="button" class="warm-toggle${String(f.value).trim() ? " on" : ""}" data-warm-key="${f.key}"><span class="warm-ico">&#128293;</span><span class="warm-txt">${String(f.value).trim() ? "On" : "Off"}</span></button>
+          </div>`;
             return `
           <div class="field-row">
             <label>${f.label}</label>
@@ -3290,6 +3384,19 @@
           if (all.length) all[all.length - 1].focus();
         });
       }
+      panel.querySelectorAll("[data-warm-key]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const field = p.fields.find((f) => f.key === btn.getAttribute("data-warm-key"));
+          if (!field) return;
+          field.value = String(field.value || "").trim() ? "" : "On";
+          const on = !!field.value;
+          btn.classList.toggle("on", on);
+          btn.querySelector(".warm-txt").textContent = on ? "On" : "Off";
+          sessionStarted = true; if (!sessionStartedAt) sessionStartedAt = Date.now();
+          snapshotSession();
+        });
+      });
       panel.querySelectorAll("[data-field-key]").forEach((input) => {
         input.addEventListener("input", (e) => {
           const key = e.target.getAttribute("data-field-key");
@@ -3683,6 +3790,16 @@
               <input class="field-input" type="text" id="foldsPHInput" data-field-key="foldsPH" placeholder="e.g. 4.0" value="${foldsPH}" style="width:100%; box-sizing:border-box; text-align:left; padding:10px 12px;" />
             </div>
           </div>
+          <div class="warm-row" style="display:flex; gap:10px; width:100%;">
+            <div style="display:flex; flex-direction:column; gap:6px; flex:1;">
+              <label style="font-size:14px; font-weight:600; color:var(--ink);">Warming device</label>
+              <button type="button" class="warm-toggle${foldsWarm ? " on" : ""}" id="foldsWarmBtn"><span class="warm-ico">&#128293;</span><span class="warm-txt">${foldsWarm ? "On" : "Off"}</span></button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px; flex:0 0 100px;">
+              <label style="font-size:14px; font-weight:600; color:var(--ink);">Set to</label>
+              <input class="field-input" type="text" id="foldsWarmSetInput" placeholder="\u00b0F" value="${foldsWarmSet}" style="width:100%; box-sizing:border-box; text-align:left; padding:10px 12px;" />
+            </div>
+          </div>
         </div>
         ${foldsDoneNote ? `<p class="phase-sub" style="margin:0;">${foldsDoneNote}</p>` : ""}
         <div class="btn-row">
@@ -3696,6 +3813,14 @@
 
     el("foldsTempInput").addEventListener("input", (e) => { foldsTemp = e.target.value; sessionStarted = true; if (!sessionStartedAt) sessionStartedAt = Date.now(); snapshotSession(); });
     el("foldsPHInput").addEventListener("input", (e) => { foldsPH = e.target.value; sessionStarted = true; if (!sessionStartedAt) sessionStartedAt = Date.now(); snapshotSession(); });
+    el("foldsWarmSetInput").addEventListener("input", (e) => { foldsWarmSet = e.target.value; sessionStarted = true; if (!sessionStartedAt) sessionStartedAt = Date.now(); snapshotSession(); });
+    el("foldsWarmBtn").addEventListener("click", (e) => {
+      e.preventDefault();
+      foldsWarm = foldsWarm ? "" : "On";
+      e.currentTarget.classList.toggle("on", !!foldsWarm);
+      e.currentTarget.querySelector(".warm-txt").textContent = foldsWarm ? "On" : "Off";
+      sessionStarted = true; if (!sessionStartedAt) sessionStartedAt = Date.now(); snapshotSession();
+    });
 
     function refreshFoldTimerUI() {
       const startInput = el("foldCard") ? el("foldCard").querySelector('[data-role="foldStartTimeInput"]') : null;
@@ -4266,11 +4391,17 @@
         });
         if (p.fields) {
           p.fields.forEach((f) => {
+            if (f.type === "toggle" || /WarmSet$/.test(f.key)) return;
             if (f.value && f.value.trim()) {
               const label = f.logLabel || f.label || f.key;
               ingredientLines.push(`<span style="display:inline-block; margin-right:10px;">${label}: ${f.value.trim()}</span>`);
             }
           });
+          const wf = p.fields.find((f) => f.type === "toggle");
+          if (wf && String(wf.value || "").trim()) {
+            const ws = p.fields.find((f) => f.key === wf.key + "Set");
+            ingredientLines.push(`<span style="display:inline-block; margin-right:10px;">Warmer: On${ws && ws.value && ws.value.trim() ? ", " + ws.value.trim() : ""}</span>`);
+          }
         }
         rows.push(`<div style="padding:10px 0; border-bottom:1px solid var(--line);">
           <p style="margin:0; font-weight:700; color:var(--ink);">${p.label}</p>
@@ -4291,6 +4422,7 @@
       const foldsExtraLines = [];
       if (foldsTemp && foldsTemp.trim()) foldsExtraLines.push(`<span style="display:inline-block; margin-right:10px;">Temp: ${foldsTemp.trim()}</span>`);
       if (foldsPH && foldsPH.trim()) foldsExtraLines.push(`<span style="display:inline-block; margin-right:10px;">PH: ${foldsPH.trim()}</span>`);
+      if (foldsWarm) foldsExtraLines.push(`<span style="display:inline-block; margin-right:10px;">Warmer: On${foldsWarmSet && foldsWarmSet.trim() ? ", " + foldsWarmSet.trim() : ""}</span>`);
       FOLD_GROUPS.forEach((g) => {
         const incl = foldState[g.key] && foldState[g.key].inclusions;
         if (!incl) return;
@@ -5225,10 +5357,16 @@
         });
         if (p.fields) {
           p.fields.forEach((f) => {
+            if (f.type === "toggle" || /WarmSet$/.test(f.key)) return;
             if (f.logLabel && f.value && f.value.trim()) {
               ingredientLines.unshift(f.logLabel + ": " + f.value.trim());
             }
           });
+          const wf = p.fields.find((f) => f.type === "toggle");
+          if (wf && String(wf.value || "").trim()) {
+            const ws = p.fields.find((f) => f.key === wf.key + "Set");
+            ingredientLines.unshift("Warmer: On" + (ws && ws.value && ws.value.trim() ? ", " + ws.value.trim() : ""));
+          }
         }
         return { label: p.label, note: p.doneNote || "Completed", ingredients: ingredientLines, elapsedSeconds: parseElapsedSeconds(p) };
       });
@@ -5243,10 +5381,11 @@
         }
       });
     });
-    const foldSummary = (foldsCompleted || foldLog.length > 0 || (foldsTemp && foldsTemp.trim()) || (foldsPH && foldsPH.trim())) ? {
+    const foldSummary = (foldsCompleted || foldLog.length > 0 || (foldsTemp && foldsTemp.trim()) || (foldsPH && foldsPH.trim()) || foldsWarm) ? {
       note: foldsDoneNote || "Not marked done",
       temp: foldsTemp || "",
       ph: foldsPH || "",
+      warm: foldsWarm ? ("On" + (foldsWarmSet && foldsWarmSet.trim() ? ", " + foldsWarmSet.trim() : "")) : "",
       inclusions: foldInclusionLines,
       log: foldLog.map((entry) => {
         const group = FOLD_GROUPS.find((g) => g.key === entry.key);
@@ -5394,7 +5533,7 @@
         <div style="padding:6px 0; border-bottom:1px solid var(--line);">
           <p style="margin:0; font-weight:700; font-size:14px; color:var(--ink);">Folds</p>
           <p style="margin:1px 0 0; font-size:13px; color:var(--muted);">${record.folds.note}</p>
-          ${(record.folds.temp && record.folds.temp.trim()) || (record.folds.ph && record.folds.ph.trim()) ? `<p style="margin:2px 0 0; font-size:12px; color:var(--muted);">${[record.folds.temp && record.folds.temp.trim() ? "Temp: " + record.folds.temp.trim() : "", record.folds.ph && record.folds.ph.trim() ? "PH: " + record.folds.ph.trim() : ""].filter(Boolean).join(" &middot; ")}</p>` : ""}
+          ${(record.folds.temp && record.folds.temp.trim()) || (record.folds.ph && record.folds.ph.trim()) || record.folds.warm ? `<p style="margin:2px 0 0; font-size:12px; color:var(--muted);">${[record.folds.temp && record.folds.temp.trim() ? "Temp: " + record.folds.temp.trim() : "", record.folds.ph && record.folds.ph.trim() ? "PH: " + record.folds.ph.trim() : "", record.folds.warm ? "Warmer: " + record.folds.warm : ""].filter(Boolean).join(" &middot; ")}</p>` : ""}
           ${record.folds.inclusions && record.folds.inclusions.length ? `<p style="margin:2px 0 0; font-size:12px; color:var(--muted);">${record.folds.inclusions.map(escapeHtml).join(" &middot; ")}</p>` : ""}
         </div>
       ` : "";
@@ -5732,6 +5871,7 @@
       const foldTempPH = [
         record.folds.temp && record.folds.temp.trim() ? "Temp: " + record.folds.temp.trim() : "",
         record.folds.ph && record.folds.ph.trim() ? "PH: " + record.folds.ph.trim() : "",
+        record.folds.warm ? "Warmer: " + record.folds.warm : "",
       ].filter(Boolean).join(" · ");
       folds = `
         <div style="padding:10px 0; border-bottom:1px solid #e8dfd4;">
@@ -5838,6 +5978,43 @@
   // Bake Log entries. Locked by default so entries can't be changed or
   // removed by accident; tapping the button there unlocks/re-locks, and
   // the Bake Log screen (if open) reflects it immediately.
+  // Editing unlocked (same as the Garden app): chime + buzz when unlocking,
+  // then a chime + "still unlocked" reminder every 5 minutes until locked.
+  let sdAudioCtx = null, sdUnlockNagTimer = null, sdPrevUnlocked = false;
+  function sdUnlockChime() {
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      if (!sdAudioCtx) sdAudioCtx = new AC();
+      const ctx = sdAudioCtx;
+      const go = () => {
+        const t0 = ctx.currentTime + .02, g = ctx.createGain(); g.gain.value = .18; g.connect(ctx.destination);
+        [[0, 880], [.18, 660], [.36, 880]].forEach(([at, f]) => {
+          const o = ctx.createOscillator(), e = ctx.createGain();
+          o.type = "sine"; o.frequency.value = f;
+          e.gain.setValueAtTime(.0001, t0 + at); e.gain.exponentialRampToValueAtTime(1, t0 + at + .01);
+          e.gain.setTargetAtTime(.0001, t0 + at + .02, .06);
+          o.connect(e); e.connect(g); o.start(t0 + at); o.stop(t0 + at + .3);
+        });
+      };
+      if (ctx.state === "running") go(); else ctx.resume().then(go).catch(() => {});
+    } catch (e) {}
+    try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
+  }
+  function sdUnlockNag() {
+    if (!bakeLogUnlocked) return;
+    sdUnlockChime();
+  }
+  function sdEditLockChanged() {
+    if (bakeLogUnlocked === sdPrevUnlocked) return;
+    sdPrevUnlocked = bakeLogUnlocked;
+    clearInterval(sdUnlockNagTimer); sdUnlockNagTimer = null;
+    if (bakeLogUnlocked) {
+      sdUnlockChime();
+      sdUnlockNagTimer = setInterval(sdUnlockNag, 5 * 60 * 1000);
+    }
+  }
+
   function updateBakeLogLockUI() {
     const btn = el("bakeLogLockBtn");
     const hint = el("bakeLogLockHint");
@@ -5847,10 +6024,12 @@
     const big = el("bakeLogLockBtn3");
     if (big) {
       big.classList.toggle("unlocked", bakeLogUnlocked);
-      el("settingsLockIco").innerHTML = bakeLogUnlocked ? '<svg viewBox="0 0 48 48" overflow="visible"><defs><linearGradient id="lkc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFAE5A"/><stop offset="1" stop-color="#A45A1A"/></linearGradient><radialGradient id="lkm" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#F2D69A"/></radialGradient><linearGradient id="lkb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE68A"/><stop offset=".55" stop-color="#E0A91E"/><stop offset="1" stop-color="#8A5C06"/></linearGradient><linearGradient id="lks" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".5" stop-color="#EEF1F5"/><stop offset="1" stop-color="#6F747E"/></linearGradient><filter id="lkd" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#3b2a14" flood-opacity="0.38"/></filter></defs><path d="M16 12V6a8 8 0 0 1 16 0v6" fill="none" stroke="url(#lks)" stroke-width="4" stroke-linecap="round" transform="translate(10 -2.5)"/><g transform="translate(2.4 5) scale(.9)"><ellipse cx="24" cy="46.5" rx="15" ry="1.8" fill="#3b2a14" opacity=".16"/><path d="M9 45V22C3 20.5 3 7.5 13.5 6.5C18 2.5 30 2.5 34.5 6.5C45 7.5 45 20.5 39 22V45Z" fill="url(#lkc)" stroke="#00000030" filter="url(#lkd)"/><path d="M12.5 42V19.8C8 18.8 8 10 15 9.6C18.8 6.4 29.2 6.4 33 9.6C40 10 40 18.8 35.5 19.8V42Z" fill="url(#lkm)"/><ellipse cx="17" cy="15" rx="1.2" ry="0.96" fill="#E2BC72" opacity=".55"/><ellipse cx="30" cy="13" rx="1" ry="0.8" fill="#E2BC72" opacity=".55"/><ellipse cx="20" cy="27" rx="0.9" ry="0.7200000000000001" fill="#E2BC72" opacity=".55"/><ellipse cx="31" cy="31" rx="1.3" ry="1.04" fill="#E2BC72" opacity=".55"/><ellipse cx="17" cy="36" rx="1" ry="0.8" fill="#E2BC72" opacity=".55"/><ellipse cx="26" cy="20" rx="0.8" ry="0.6400000000000001" fill="#E2BC72" opacity=".55"/><path d="M15 12.5c3-2.4 7-3.2 10-2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".7"/></g><circle cx="24" cy="25" r="3.4" fill="#5A3A10"/><path d="M22.2 26.5h3.6l1 8h-5.6Z" fill="#5A3A10"/></svg>' : '<svg viewBox="0 0 48 48" overflow="visible"><defs><linearGradient id="lkc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFAE5A"/><stop offset="1" stop-color="#A45A1A"/></linearGradient><radialGradient id="lkm" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#F2D69A"/></radialGradient><linearGradient id="lkb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE68A"/><stop offset=".55" stop-color="#E0A91E"/><stop offset="1" stop-color="#8A5C06"/></linearGradient><linearGradient id="lks" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".5" stop-color="#EEF1F5"/><stop offset="1" stop-color="#6F747E"/></linearGradient><filter id="lkd" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#3b2a14" flood-opacity="0.38"/></filter></defs><path d="M16 12V6a8 8 0 0 1 16 0v6" fill="none" stroke="url(#lks)" stroke-width="4" stroke-linecap="round"/><g transform="translate(2.4 5) scale(.9)"><ellipse cx="24" cy="46.5" rx="15" ry="1.8" fill="#3b2a14" opacity=".16"/><path d="M9 45V22C3 20.5 3 7.5 13.5 6.5C18 2.5 30 2.5 34.5 6.5C45 7.5 45 20.5 39 22V45Z" fill="url(#lkc)" stroke="#00000030" filter="url(#lkd)"/><path d="M12.5 42V19.8C8 18.8 8 10 15 9.6C18.8 6.4 29.2 6.4 33 9.6C40 10 40 18.8 35.5 19.8V42Z" fill="url(#lkm)"/><ellipse cx="17" cy="15" rx="1.2" ry="0.96" fill="#E2BC72" opacity=".55"/><ellipse cx="30" cy="13" rx="1" ry="0.8" fill="#E2BC72" opacity=".55"/><ellipse cx="20" cy="27" rx="0.9" ry="0.7200000000000001" fill="#E2BC72" opacity=".55"/><ellipse cx="31" cy="31" rx="1.3" ry="1.04" fill="#E2BC72" opacity=".55"/><ellipse cx="17" cy="36" rx="1" ry="0.8" fill="#E2BC72" opacity=".55"/><ellipse cx="26" cy="20" rx="0.8" ry="0.6400000000000001" fill="#E2BC72" opacity=".55"/><path d="M15 12.5c3-2.4 7-3.2 10-2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".7"/></g><circle cx="24" cy="25" r="3.4" fill="#5A3A10"/><path d="M22.2 26.5h3.6l1 8h-5.6Z" fill="#5A3A10"/></svg>';
+      el("settingsLockIco").innerHTML = bakeLogUnlocked ? '<svg viewBox="0 0 48 48" overflow="visible"><defs><linearGradient id="lkc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFAE5A"/><stop offset="1" stop-color="#A45A1A"/></linearGradient><radialGradient id="lkm" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#F2D69A"/></radialGradient><linearGradient id="lkb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE68A"/><stop offset=".55" stop-color="#E0A91E"/><stop offset="1" stop-color="#8A5C06"/></linearGradient><linearGradient id="lks" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".5" stop-color="#EEF1F5"/><stop offset="1" stop-color="#6F747E"/></linearGradient><filter id="lkd" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#3b2a14" flood-opacity="0.38"/></filter></defs><path d="M14 13.5V6.5a10 10 0 0 1 20 0V13.5" fill="none" stroke="url(#lks)" stroke-width="4.8" stroke-linecap="round" transform="translate(10.5 -1.5)"/><g transform="translate(4.80 10.00) scale(0.8)"><ellipse cx="24" cy="46.5" rx="15" ry="1.8" fill="#3b2a14" opacity=".16"/><path d="M9 45V22C3 20.5 3 7.5 13.5 6.5C18 2.5 30 2.5 34.5 6.5C45 7.5 45 20.5 39 22V45Z" fill="url(#lkc)" stroke="#00000030" filter="url(#lkd)"/><path d="M12.5 42V19.8C8 18.8 8 10 15 9.6C18.8 6.4 29.2 6.4 33 9.6C40 10 40 18.8 35.5 19.8V42Z" fill="url(#lkm)"/><ellipse cx="17" cy="15" rx="1.2" ry="0.96" fill="#E2BC72" opacity=".55"/><ellipse cx="30" cy="13" rx="1" ry="0.8" fill="#E2BC72" opacity=".55"/><ellipse cx="20" cy="27" rx="0.9" ry="0.7200000000000001" fill="#E2BC72" opacity=".55"/><ellipse cx="31" cy="31" rx="1.3" ry="1.04" fill="#E2BC72" opacity=".55"/><ellipse cx="17" cy="36" rx="1" ry="0.8" fill="#E2BC72" opacity=".55"/><ellipse cx="26" cy="20" rx="0.8" ry="0.6400000000000001" fill="#E2BC72" opacity=".55"/><path d="M15 12.5c3-2.4 7-3.2 10-2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".7"/></g><circle cx="24" cy="28.5" r="4.2" fill="#5A3A10"/><path d="M21.9 30.0h4.2l1.5 8.8h-7.1Z" fill="#5A3A10"/></svg>' : '<svg viewBox="0 0 48 48" overflow="visible"><defs><linearGradient id="lkc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFAE5A"/><stop offset="1" stop-color="#A45A1A"/></linearGradient><radialGradient id="lkm" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#F2D69A"/></radialGradient><linearGradient id="lkb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE68A"/><stop offset=".55" stop-color="#E0A91E"/><stop offset="1" stop-color="#8A5C06"/></linearGradient><linearGradient id="lks" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".5" stop-color="#EEF1F5"/><stop offset="1" stop-color="#6F747E"/></linearGradient><filter id="lkd" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#3b2a14" flood-opacity="0.38"/></filter></defs><path d="M14 13.5V6.5a10 10 0 0 1 20 0V13.5" fill="none" stroke="url(#lks)" stroke-width="4.8" stroke-linecap="round"/><g transform="translate(4.80 10.00) scale(0.8)"><ellipse cx="24" cy="46.5" rx="15" ry="1.8" fill="#3b2a14" opacity=".16"/><path d="M9 45V22C3 20.5 3 7.5 13.5 6.5C18 2.5 30 2.5 34.5 6.5C45 7.5 45 20.5 39 22V45Z" fill="url(#lkc)" stroke="#00000030" filter="url(#lkd)"/><path d="M12.5 42V19.8C8 18.8 8 10 15 9.6C18.8 6.4 29.2 6.4 33 9.6C40 10 40 18.8 35.5 19.8V42Z" fill="url(#lkm)"/><ellipse cx="17" cy="15" rx="1.2" ry="0.96" fill="#E2BC72" opacity=".55"/><ellipse cx="30" cy="13" rx="1" ry="0.8" fill="#E2BC72" opacity=".55"/><ellipse cx="20" cy="27" rx="0.9" ry="0.7200000000000001" fill="#E2BC72" opacity=".55"/><ellipse cx="31" cy="31" rx="1.3" ry="1.04" fill="#E2BC72" opacity=".55"/><ellipse cx="17" cy="36" rx="1" ry="0.8" fill="#E2BC72" opacity=".55"/><ellipse cx="26" cy="20" rx="0.8" ry="0.6400000000000001" fill="#E2BC72" opacity=".55"/><path d="M15 12.5c3-2.4 7-3.2 10-2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".7"/></g><circle cx="24" cy="28.5" r="4.2" fill="#5A3A10"/><path d="M21.9 30.0h4.2l1.5 8.8h-7.1Z" fill="#5A3A10"/></svg>';
       el("settingsLockTitle").textContent = bakeLogUnlocked ? "Editing Unlocked" : "Editing Locked";
-      el("settingsLockSub").textContent = bakeLogUnlocked ? "You can edit or delete Bake Log entries. Tap to lock." : "Bake Log entries are protected. Tap to unlock.";
+      el("settingsLockSub").textContent = bakeLogUnlocked ? "Tap to lock and keep entries safe." : "Tap to unlock and edit entries.";
     }
+    document.body.classList.toggle("edit-unlocked", bakeLogUnlocked);
+    sdEditLockChanged();
     const bl = el("bakeLogLockBtn4");
     if (bl) {
       bl.classList.toggle("unlocked", bakeLogUnlocked);
@@ -6078,6 +6257,8 @@
       foldsDoneNote = "";
       foldsTemp = "";
       foldsPH = "";
+      foldsWarm = "";
+      foldsWarmSet = "";
       foldsStartTime = "";
       foldsEndTime = "";
     }
@@ -6399,6 +6580,8 @@
     foldsDoneNote = "";
     foldsTemp = "";
     foldsPH = "";
+    foldsWarm = "";
+    foldsWarmSet = "";
     foldsStartTime = "";
     foldsEndTime = "";
     bakePanelOpen = false;
@@ -7283,6 +7466,7 @@ async function actionCreatePdfBakeLog() {
       openSettingsPanel();
       return;
     }
+    if (t.closest("#editCornerBox")) { ev.preventDefault(); const lb = document.getElementById("bakeLogLockBtn"); if (lb && bakeLogUnlocked) lb.click(); return; }
     if (t.closest("#bottomSettingsBtn_7")) {
       ev.preventDefault();
       openSettingsPanel();
@@ -7401,14 +7585,14 @@ async function actionCreatePdfBakeLog() {
   <div class="card" style="width:100%; max-width:480px; max-height:85vh; overflow-y:auto; box-shadow: var(--shadow-lg); gap:12px;">
     <div style="display:flex; align-items:center; justify-content:space-between;">
       <h1 class="serif" style="margin:0; font-size:32px;">Settings</h1>
-      <button type="button" class="collapse-btn" id="closeSettingsBtn" style="width:36px; height:36px; font-size:18px;">&#10005;</button>
+      <button type="button" class="close-word" id="closeSettingsBtn" title="Close">CLOSE</button>
     </div>
     <div class="settings-list">
-      <button type="button" class="phase-row settings-lock" id="bakeLogLockBtn3" style="background:#F6DDD3; border-color:#E6BFB0;"><span class="lock-ico" id="settingsLockIco"><svg viewBox="0 0 48 48" overflow="visible"><defs><linearGradient id="lkc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFAE5A"/><stop offset="1" stop-color="#A45A1A"/></linearGradient><radialGradient id="lkm" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#F2D69A"/></radialGradient><linearGradient id="lkb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE68A"/><stop offset=".55" stop-color="#E0A91E"/><stop offset="1" stop-color="#8A5C06"/></linearGradient><linearGradient id="lks" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".5" stop-color="#EEF1F5"/><stop offset="1" stop-color="#6F747E"/></linearGradient><filter id="lkd" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#3b2a14" flood-opacity="0.38"/></filter></defs><path d="M16 12V6a8 8 0 0 1 16 0v6" fill="none" stroke="url(#lks)" stroke-width="4" stroke-linecap="round"/><g transform="translate(2.4 5) scale(.9)"><ellipse cx="24" cy="46.5" rx="15" ry="1.8" fill="#3b2a14" opacity=".16"/><path d="M9 45V22C3 20.5 3 7.5 13.5 6.5C18 2.5 30 2.5 34.5 6.5C45 7.5 45 20.5 39 22V45Z" fill="url(#lkc)" stroke="#00000030" filter="url(#lkd)"/><path d="M12.5 42V19.8C8 18.8 8 10 15 9.6C18.8 6.4 29.2 6.4 33 9.6C40 10 40 18.8 35.5 19.8V42Z" fill="url(#lkm)"/><ellipse cx="17" cy="15" rx="1.2" ry="0.96" fill="#E2BC72" opacity=".55"/><ellipse cx="30" cy="13" rx="1" ry="0.8" fill="#E2BC72" opacity=".55"/><ellipse cx="20" cy="27" rx="0.9" ry="0.7200000000000001" fill="#E2BC72" opacity=".55"/><ellipse cx="31" cy="31" rx="1.3" ry="1.04" fill="#E2BC72" opacity=".55"/><ellipse cx="17" cy="36" rx="1" ry="0.8" fill="#E2BC72" opacity=".55"/><ellipse cx="26" cy="20" rx="0.8" ry="0.6400000000000001" fill="#E2BC72" opacity=".55"/><path d="M15 12.5c3-2.4 7-3.2 10-2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".7"/></g><circle cx="24" cy="25" r="3.4" fill="#5A3A10"/><path d="M22.2 26.5h3.6l1 8h-5.6Z" fill="#5A3A10"/></svg></span><span class="serif p-name"><span id="settingsLockTitle">Editing Locked</span><span class="s-sub" id="settingsLockSub">Bake Log entries are protected. Tap to unlock.</span></span></button>
+      <button type="button" class="phase-row settings-lock" id="bakeLogLockBtn3" style="background:#F6DDD3; border-color:#E6BFB0;"><span class="lock-ico" id="settingsLockIco"><svg viewBox="0 0 48 48" overflow="visible"><defs><linearGradient id="lkc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFAE5A"/><stop offset="1" stop-color="#A45A1A"/></linearGradient><radialGradient id="lkm" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#F2D69A"/></radialGradient><linearGradient id="lkb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE68A"/><stop offset=".55" stop-color="#E0A91E"/><stop offset="1" stop-color="#8A5C06"/></linearGradient><linearGradient id="lks" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".5" stop-color="#EEF1F5"/><stop offset="1" stop-color="#6F747E"/></linearGradient><filter id="lkd" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#3b2a14" flood-opacity="0.38"/></filter></defs><path d="M14 13.5V6.5a10 10 0 0 1 20 0V13.5" fill="none" stroke="url(#lks)" stroke-width="4.8" stroke-linecap="round"/><g transform="translate(4.80 10.00) scale(0.8)"><ellipse cx="24" cy="46.5" rx="15" ry="1.8" fill="#3b2a14" opacity=".16"/><path d="M9 45V22C3 20.5 3 7.5 13.5 6.5C18 2.5 30 2.5 34.5 6.5C45 7.5 45 20.5 39 22V45Z" fill="url(#lkc)" stroke="#00000030" filter="url(#lkd)"/><path d="M12.5 42V19.8C8 18.8 8 10 15 9.6C18.8 6.4 29.2 6.4 33 9.6C40 10 40 18.8 35.5 19.8V42Z" fill="url(#lkm)"/><ellipse cx="17" cy="15" rx="1.2" ry="0.96" fill="#E2BC72" opacity=".55"/><ellipse cx="30" cy="13" rx="1" ry="0.8" fill="#E2BC72" opacity=".55"/><ellipse cx="20" cy="27" rx="0.9" ry="0.7200000000000001" fill="#E2BC72" opacity=".55"/><ellipse cx="31" cy="31" rx="1.3" ry="1.04" fill="#E2BC72" opacity=".55"/><ellipse cx="17" cy="36" rx="1" ry="0.8" fill="#E2BC72" opacity=".55"/><ellipse cx="26" cy="20" rx="0.8" ry="0.6400000000000001" fill="#E2BC72" opacity=".55"/><path d="M15 12.5c3-2.4 7-3.2 10-2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".7"/></g><circle cx="24" cy="28.5" r="4.2" fill="#5A3A10"/><path d="M21.9 30.0h4.2l1.5 8.8h-7.1Z" fill="#5A3A10"/></svg></span><span class="serif p-name"><span id="settingsLockTitle">Editing Locked</span><span class="s-sub" id="settingsLockSub">Tap to unlock and edit entries.</span></span></button>
       <button type="button" class="phase-row" id="settingsHelpBtn" style="background:#F7E2CB; border-color:#E8C8A4;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="sh_b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6B5B"/><stop offset="1" stop-color="#143A31"/></linearGradient><linearGradient id="sh_p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#EAD9B6"/></linearGradient><filter id="sh_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44" rx="14" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#sh_d)"><rect x="11" y="7" width="28" height="34" rx="3" fill="url(#sh_p)" stroke="#00000030"/><rect x="9" y="5" width="27" height="34" rx="3" fill="url(#sh_b)" stroke="#00000030"/></g><rect x="14" y="11" width="17" height="7" rx="1.5" fill="#FBEFC8"/><text x="22.5" y="34" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="13" fill="#FBEFC8">?</text><path d="M12 9v26" stroke="#fff" stroke-width="1.6" opacity=".35" stroke-linecap="round"/></svg></span><span class="serif p-name">How to use this app<span class="s-sub">Step-by-step guide &amp; what&rsquo;s new</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
       <button type="button" class="phase-row" id="settingsSaveBtn" style="background:#F5E8BE; border-color:#E4D393;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="sd_b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E7BC4"/><stop offset="1" stop-color="#4A3A7E"/></linearGradient><linearGradient id="sd_l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#EADFC8"/></linearGradient><filter id="sd_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44" rx="14" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#sd_d)"><path d="M8 9a3 3 0 0 1 3-3h22l7 7v24a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3Z" fill="url(#sd_b)" stroke="#00000030"/></g><rect x="14" y="6" width="17" height="11" rx="1.5" fill="#D9D3E8"/><rect x="25" y="8" width="4" height="7" rx="1" fill="#4A3A7E"/><rect x="13" y="24" width="22" height="14" rx="2" fill="url(#sd_l)"/><path d="M16 29h16M16 33h12" stroke="#B9A88A" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="serif p-name">Save &amp; Backup<span class="s-sub">Save a copy, restore, PDF, sync, share</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
     </div>
-    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.40</p>
+    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.44</p>
   </div>
 </div>
 
@@ -7416,12 +7600,20 @@ async function actionCreatePdfBakeLog() {
   <div class="card" style="width:100%; max-width:480px; max-height:85vh; overflow-y:auto; box-shadow: var(--shadow-lg); gap:12px;">
     <div style="display:flex; align-items:center; justify-content:space-between;">
       <h1 class="serif" style="margin:0; font-size:32px;">How to use</h1>
-      <button type="button" class="collapse-btn" id="closeHelpBtn" style="width:36px; height:36px; font-size:18px;">&#10005;</button>
+      <button type="button" class="close-word" id="closeHelpBtn" title="Close">CLOSE</button>
     </div>
     <div style="font-size:15px; color:var(--ink); line-height:1.5;">
       <p style="margin:0 0 10px; color:var(--muted);">A simple guide for this bake timer.</p>
       <div style="margin:0 0 10px; padding:10px 12px; border-radius:12px; background:var(--accent-bg, #F8E6F1); border:1px solid var(--line);">
-        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.40</p>
+        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.44</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Every window now closes with a small <strong>CLOSE</strong> word in the top right corner. The Bake Log is cleaner: no photo status line, no Refresh photos button and no Unlock button (unlock in Settings).</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.43</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">New <strong>&#128293; Warming device</strong> switch on Levain, Autolyse, Bulk Fermentation, Folds and Final Proof. Tap it On when you use a heat mat or proofing box, and type what it&rsquo;s set to. It&rsquo;s saved in the Bake Log so you can compare warmed and unwarmed bakes.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.42</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">New bread lock in Settings, with a bigger keyhole and shackle. While editing is unlocked, a rainbow-glowing <strong>&#9999;&#65039; EDIT</strong> box sits in the upper right corner with a blinking &ldquo;&#128275; Tap to lock&rdquo;, just like the Garden app. Unlocking plays a short chime and buzz, and the chime repeats every 5 minutes until you lock. Tap the box to lock again.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.41</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Tidier top of the Bake page: the recipe button and Qty sit side by side, and the Bake Clock is a strip below them with &ldquo;Session in Progress&rdquo; on the left and the time on the right.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.40</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">A new, cleaner <strong>Bake Clock</strong>: large serif time with a thin gold line. &ldquo;Session in progress&rdquo; now shows right under the clock. The recipe name line under Qty is gone, since the recipe button already shows it.</p>
         <p style="margin:0 0 4px; font-weight:700;">v2.39</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;"><strong>Save &amp; Backup</strong> now works like the Garden app: tap a section to open it (Save a copy as HTML or JSON, Restore from JSON, PDF Bake Log, Editing lock, Sync, Storage, Share). The buttons match the rest of the app. The back buttons are gone from every window; use the taskbar instead.</p>
@@ -7447,6 +7639,9 @@ async function actionCreatePdfBakeLog() {
       <p style="margin:14px 0 4px; font-weight:700;">5. Flour used, Temp &amp; PH</p>
       <p style="margin:0 0 8px; color:var(--muted);">On Levain, Autolyse, and Bulk you can type which flour you used, plus Temp and PH for that stage. On Levain, you can also note which starter you used. Pre-Shape, Bench Rest, and Cold Proof each have their own Temp and PH fields too. All of these notes are saved with the bake.</p>
 
+      <p style="margin:14px 0 4px; font-weight:700;">5b. Warming device</p>
+      <p style="margin:0 0 8px; color:var(--muted);">On cool days, tap the &#128293; <strong>Warming device</strong> switch to On in Levain, Autolyse, Bulk Fermentation, Folds or Final Proof, and enter what it&rsquo;s <strong>Set to</strong> (&deg;F). It shows in the Bake Log with that bake.</p>
+
       <p style="margin:14px 0 4px; font-weight:700;">6. Progress &amp; chart</p>
       <p style="margin:0 0 8px; color:var(--muted);">Completed steps appear under <strong>Progress</strong>. A horizontal bar chart shows how long each step took.</p>
 
@@ -7471,7 +7666,7 @@ async function actionCreatePdfBakeLog() {
   <div class="save-sheet card" role="dialog" aria-labelledby="saveTitle">
     <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
       <h1 id="saveTitle" class="serif" style="margin:0; font-size:30px;">Save &amp; Backup</h1>
-      <button type="button" class="collapse-btn" id="saveCloseTriangleBtn" title="Close" style="width:36px; height:36px; font-size:18px; flex-shrink:0;" onclick="window.closeSavePanel &amp;&amp; window.closeSavePanel();">&#10005;</button>
+      <button type="button" class="close-word" id="saveCloseTriangleBtn" title="Close" onclick="window.closeSavePanel && window.closeSavePanel();">CLOSE</button>
     </div>
     <p class="save-lead">Tap a section to open it.</p>
     <details class="dropbox tinted save-sec" style="--tint-bg:#F6DDD3; --tint-border:#E6BFB0; --tint-edge:#C98A74; --tb1:#F8C9BA; --tb2:#EBA290; --tink:#B96B55; --tedge:#9B4F3B;">
