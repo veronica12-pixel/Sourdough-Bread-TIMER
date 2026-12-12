@@ -3,11 +3,16 @@
 // the page (and the Firebase scripts) on the device so it opens with no wifi.
 // Online: always tries the network first, so new versions show up as soon as
 // they are published. Offline (or a very slow connection): uses the saved copy.
-const CACHE = "sourdough-timer-v2.14";
+const CACHE = "sourdough-timer-v2.36";
 const NETWORK_WAIT_MS = 4000;
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
+  // Save a copy of the page right away, so offline works after the very first visit.
+  event.waitUntil(caches.open(CACHE).then((cache) => Promise.all(
+    [self.registration.scope, self.registration.scope + "index.html", self.registration.scope + "Sourdough_Bread.html"]
+      .map((u) => cache.add(new Request(u, { cache: "reload" })).catch(() => {}))
+  )));
 });
 
 self.addEventListener("activate", (event) => {
