@@ -1426,7 +1426,7 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
 
     <div style="height:1px; background:var(--line); margin:8px 4px 0;"></div>
 
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.76</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.77</p>
   </div>
 
   <!-- RECIPE TAB -->
@@ -1454,7 +1454,7 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
       <textarea id="recipeNotesInput" placeholder="Anything you want to remember about this recipe&hellip;" style="width:100%; box-sizing:border-box; height:120px; max-height:220px; overflow-y:auto; resize:vertical; border-radius:12px; border:1px solid var(--line-strong); padding:10px 12px; font-size:15px; font-family:inherit; color:var(--ink); line-height:1.4;"></textarea>
     </div>
     <button type="button" id="recipeBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.76</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.77</p>
   </div>
 
   <!-- TESTIMONIALS TAB -->
@@ -1476,7 +1476,7 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
       </label>
     </div>
     <button type="button" id="testimonialsBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.76</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.77</p>
   </div>
 
   <!-- CALCULATOR TAB -->
@@ -1604,7 +1604,7 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
 
 
     <button type="button" id="calculatorBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.76</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.77</p>
   </div>
 
   <!-- DDT CALCULATOR TAB -->
@@ -1651,7 +1651,7 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
     </div>
 
     <button type="button" id="ddtBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.76</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.77</p>
   </div>
 
   <!-- LOAF WEIGHT CALCULATOR TAB -->
@@ -1692,7 +1692,7 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
     </div>
 
     <button type="button" id="loafWeightBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.76</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.77</p>
   </div>
 
   <button type="button" id="editCornerBox" class="edit-corner" aria-label="Editing unlocked - tap to lock"><span class="unlock-edit"><span class="ue-pen">&#9999;&#65039;</span><span class="ue-word">EDIT</span></span><span class="unlock-hint">&#128275; Tap to lock</span></button>
@@ -4765,76 +4765,87 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
     return { point: Object.assign(out, { temp, hours: secs / 3600, tempFrom }) };
   }
 
+  function mixHex(a, b, t) {
+    const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+    const ch = (v, s) => (v >> s) & 255;
+    const m = (s) => Math.round(ch(pa, s) + (ch(pb, s) - ch(pa, s)) * t);
+    return "#" + ((1 << 24) + (m(16) << 16) + (m(8) << 8) + m(0)).toString(16).slice(1);
+  }
   function buildBakeComparisonChart(log) {
-    const results = (log || []).map(extractBulkFermentationPoint);
-    const points = results.filter((r) => r.point).map((r) => r.point).reverse(); // oldest first
-    const skipped = results.filter((r) => r.skip);
-    if (!points.length) return "";
-    points.forEach((p, i) => { p.color = BAKE_DOT_COLORS[i % BAKE_DOT_COLORS.length]; p.idx = i; });
+    // v2.77: months of the year across, bulk fermentation length up; dots only, tap one for details
+    const pts = [];
+    (log || []).forEach((record) => {
+      if (!record || !record.phases) return;
+      const bulk = record.phases.find((p) => p.label === "Bulk Fermentation");
+      const secs = bulk && typeof bulk.elapsedSeconds === "number" ? bulk.elapsedSeconds : 0;
+      if (!(secs > 0)) return;
+      const d = new Date(record.date || record.dateLabel);
+      if (isNaN(d)) return;
+      const r = extractBulkFermentationPoint(record);
+      const temp = r && r.point ? r.point.temp : NaN;
+      pts.push({ d, hours: secs / 3600, temp, recipeName: record.recipeName, label: record.dateLabel });
+    });
+    if (!pts.length) return "";
+    pts.sort((a, b) => a.d - b.d);
+    pts.forEach((p, i) => { p.color = BAKE_DOT_COLORS[i % BAKE_DOT_COLORS.length]; p.idx = i; });
 
-    const pad = 34;
-    const w = 320, h = 240;
-    const plotW = w - pad * 2, plotH = h - pad * 2;
+    const left = 34, right = 10, top = 14, bottom = 26;
+    const w = 340, h = 230;
+    const plotW = w - left - right, plotH = h - top - bottom;
+    const maxHrs = Math.max(...pts.map((p) => p.hours));
+    const step = maxHrs <= 4 ? 1 : maxHrs <= 8 ? 2 : maxHrs <= 16 ? 4 : 6;
+    const yMax = Math.max(step, Math.ceil((maxHrs * 1.1) / step) * step);
+    const xPos = (d) => { const m = d.getMonth(); const days = new Date(d.getFullYear(), m + 1, 0).getDate(); return left + ((m + (d.getDate() - 0.5) / days) / 12) * plotW; };
+    const yPos = (hrs) => top + plotH - (hrs / yMax) * plotH;
 
-    const temps = points.map((p) => p.temp);
-    const hoursArr = points.map((p) => p.hours);
-    let minT = Math.min(...temps), maxT = Math.max(...temps);
-    let minH = Math.min(...hoursArr), maxH = Math.max(...hoursArr);
-    const tPad = Math.max(1, (maxT - minT) * 0.2 || 2);
-    const hPad = Math.max(0.25, (maxH - minH) * 0.2 || 0.5);
-    minT -= tPad; maxT += tPad;
-    minH -= hPad; maxH += hPad;
-
-    const xPos = (t) => pad + ((t - minT) / (maxT - minT || 1)) * plotW;
-    const yPos = (hrs) => pad + plotH - ((hrs - minH) / (maxH - minH || 1)) * plotH;
-
-    const gridLines = [0.25, 0.5, 0.75].map((f) => {
-      const yy = (pad + plotH * (1 - f)).toFixed(1);
-      return `<line x1="${pad}" y1="${yy}" x2="${w - pad}" y2="${yy}" stroke="#E7D9F2" stroke-width="1" />`;
-    }).join("");
-
-    const fmtH = (hrs) => formatDurationCompact(Math.round(hrs * 3600));
-    const tip = (p) => `${p.recipeName || "Bake"} · ${p.label}: ${p.temp}°F, bulk ${fmtH(p.hours)}`;
-    const dots = points.map((p) => {
-      const cx = xPos(p.temp), cy = yPos(p.hours);
-      const txt = escapeHtml(shortBakeDate(p.label));
-      const bw = Math.max(36, txt.length * 6.2 + 12);
-      const by = cy - 26 < 4 ? cy + 10 : cy - 26;   // flip below the dot near the top edge
-      const bx = Math.min(Math.max(cx - bw / 2, 2), w - bw - 2);
+    let grid = "";
+    for (let v = 0; v <= yMax + 1e-9; v += step) {
+      const yy = yPos(v).toFixed(1);
+      grid += `<line x1="${left}" y1="${yy}" x2="${w - right}" y2="${yy}" stroke="${v === 0 ? "#9E8CB8" : "#E7D9F2"}" stroke-width="${v === 0 ? 1.5 : 1}" />`
+        + `<text x="${left - 5}" y="${(+yy + 3.5).toFixed(1)}" font-size="10" fill="#9E8CB8" text-anchor="end">${v}h</text>`;
+    }
+    const MONTHS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+    let months = "";
+    for (let m = 0; m < 12; m++) {
+      const x0 = left + (m / 12) * plotW, xc = left + ((m + 0.5) / 12) * plotW;
+      if (m > 0) months += `<line x1="${x0.toFixed(1)}" y1="${top}" x2="${x0.toFixed(1)}" y2="${(top + plotH).toFixed(1)}" stroke="#F1E8F8" stroke-width="1" />`;
+      months += `<text x="${xc.toFixed(1)}" y="${h - 9}" font-size="10.5" font-weight="700" fill="#9E8CB8" text-anchor="middle">${MONTHS[m]}</text>`;
+    }
+    const dots = pts.map((p) => {
+      const cx = xPos(p.d).toFixed(1), cy = yPos(p.hours).toFixed(1);
       return `<g data-bake-dot="${p.idx}" style="cursor:pointer;">
-        <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="17" rx="8.5" fill="#fff" stroke="${p.color}" stroke-width="1.6" />
-        <text x="${(bx + bw / 2).toFixed(1)}" y="${(by + 12).toFixed(1)}" font-size="10" font-weight="700" fill="${p.color}" text-anchor="middle">${txt}</text>
-        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="9" fill="transparent" />
-        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6" fill="${p.color}" stroke="#fff" stroke-width="1.5"><title>${escapeHtml(tip(p))}</title></circle>
+        <circle cx="${cx}" cy="${cy}" r="16" fill="transparent" />
+        <circle class="bake-dot-ring" cx="${cx}" cy="${cy}" r="17" fill="#FFF9EC" stroke="${p.color}" stroke-width="2.2" opacity="0" />
+        <radialGradient id="crust${p.idx}" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="${mixHex(p.color, "#ffffff", .55)}"/><stop offset=".55" stop-color="${p.color}"/><stop offset="1" stop-color="${mixHex(p.color, "#000000", .45)}"/></radialGradient>
+        <g transform="translate(${(cx - 15).toFixed(1)} ${(cy - 18).toFixed(1)}) scale(0.625)"><ellipse cx="24" cy="43" rx="15" ry="2.6" fill="#3b2a14" opacity="0.24"/>
+  <rect x="4" y="34" width="40" height="7" rx="3.2" fill="url(#tbi_bake_b_ch)" stroke="#00000030" filter="url(#tbi_bake_d_ch)"/>
+  <rect x="6" y="35" width="36" height="1.6" rx=".8" fill="#fff" opacity=".35"/><path d="M6 33c-1.200-7 6-14.500 18-14.500S43.200 26 42 33c0 2.200-5 3.600-18 3.600S6 35.200 6 33Z" fill="url(#crust${p.idx})" stroke="#00000030" filter="url(#tbi_bake_d_ch)"/><path d="M15 24c3.500-2 7-3 10.500-2.800M23 28.500c4-1.600 8-2 12-1.400M12.500 29.500c3-1.200 6-1.700 9.500-1.400" fill="none" stroke="#FFE6BC" stroke-width="2.200" stroke-linecap="round" opacity=".9"/>
+  <path d="M11 25.500c2.500-3.600 6-5.600 10-6.200" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" opacity="0.385"/></g>
       </g>`;
     }).join("");
-
-    const legend = points.slice().reverse().map((p) => `<button type="button" data-bake-dot="${p.idx}" style="display:flex; align-items:center; gap:8px; width:100%; text-align:left; background:none; border:0; padding:5px 0; font-family:inherit; font-size:13px; color:var(--ink); cursor:pointer;">
-        <span style="width:12px; height:12px; border-radius:50%; background:${p.color}; flex-shrink:0;"></span>
-        <span><b>${escapeHtml(shortBakeDate(p.label))}</b> · ${escapeHtml(p.recipeName || "Bake")} · ${p.temp}°F · ${fmtH(p.hours)}${p.tempFrom ? " <span style='color:var(--muted-light);'>(temp from " + escapeHtml(p.tempFrom) + ")</span>" : ""}</span>
-      </button>`).join("");
-
-    const skippedHtml = skipped.length ? `<p style="margin:8px 0 0; font-size:12px; color:var(--muted);">Not on the chart: ${skipped.map((r) => escapeHtml(shortBakeDate(r.info.label)) + " (" + r.skip + ")").join("; ")}. Add a Temp on the Bulk Fermentation step to include a bake.</p>` : "";
-
-    window.__bakeChartPoints = points.map((p) => ({ idx: p.idx, text: `${shortBakeDate(p.label)} — ${tip(p)}`, color: p.color }));
-
+    const tempLabels = pts.map((p) => isNaN(p.temp) ? "" : `<text x="${xPos(p.d).toFixed(1)}" y="${(yPos(p.hours) + 22).toFixed(1)}" font-size="10.5" font-weight="800" fill="${mixHex(p.color, "#000000", .25)}" text-anchor="middle" stroke="#FFFCF4" stroke-width="3" paint-order="stroke" style="pointer-events:none;">${Math.round(p.temp)}&#176;</text>`).join("");
+    const fmtH = (hrs) => formatDurationCompact(Math.round(hrs * 3600));
+    window.__bakeChartPoints = pts.map((p) => ({
+      idx: p.idx, color: p.color,
+      html: `<b>${escapeHtml(p.d.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric", year: "numeric" }))}</b> &middot; ${escapeHtml(p.recipeName || "Bake")}<br>Bulk fermentation: <b>${fmtH(p.hours)}</b>${isNaN(p.temp) ? "" : " &middot; Dough temp: <b>" + p.temp + "&deg;F</b>"}`,
+    }));
     return `<div style="padding:14px 0; border-bottom:1px solid var(--line);">
-      <p style="margin:0 0 2px; font-weight:700; color:var(--ink);">Bulk fermentation: temp vs. length</p>
-      <p style="margin:0 0 10px; font-size:12px; color:var(--muted);">Each colored dot is one bake, labeled with its date. Tap a dot or a row below to see which bake it is.</p>
-      <svg viewBox="0 0 ${w} ${h}" style="width:100%; max-width:360px; height:auto; display:block; margin:0 auto;">
-        ${gridLines}
-        <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${h - pad}" stroke="#9E8CB8" stroke-width="1.5" />
-        <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#9E8CB8" stroke-width="1.5" />
-        ${dots}
-        <text x="${pad}" y="${h - 10}" font-size="10" fill="#9E8CB8">${minT.toFixed(0)}&#176;F</text>
-        <text x="${w - pad}" y="${h - 10}" font-size="10" fill="#9E8CB8" text-anchor="end">${maxT.toFixed(0)}&#176;F</text>
-        <text x="${pad - 5}" y="${pad + 4}" font-size="10" fill="#9E8CB8" text-anchor="end">${maxH.toFixed(1)}h</text>
-        <text x="${pad - 5}" y="${h - pad + 3}" font-size="10" fill="#9E8CB8" text-anchor="end">${minH.toFixed(1)}h</text>
+      <p style="margin:0 0 2px; font-weight:700; color:var(--ink);">Bulk fermentation through the year</p>
+      <p style="margin:0 0 10px; font-size:12px; color:var(--muted);">Each bread is one bake. Tap a bread to see which bake it was.</p>
+      <svg viewBox="0 0 ${w} ${h}" style="width:100%; max-width:380px; height:auto; display:block; margin:0 auto;">
+        <defs>
+ <radialGradient id="tbi_bake_c_ch" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#EFC07A"/><stop offset=".55" stop-color="#B9772E"/><stop offset="1" stop-color="#6B3A12"/></radialGradient>
+ <linearGradient id="tbi_bake_b_ch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8D5B33"/><stop offset="1" stop-color="#4F2F17"/></linearGradient>
+ <linearGradient id="tbi_bake_v_ch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6B5B"/><stop offset="1" stop-color="#143A31"/></linearGradient>
+ <linearGradient id="tbi_bake_m_ch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7D6A0"/><stop offset=".5" stop-color="#C8863E"/><stop offset="1" stop-color="#7C4A1B"/></linearGradient>
+ <linearGradient id="tbi_bake_s_ch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBEFC8"/><stop offset="1" stop-color="#DDB75E"/></linearGradient>
+ <linearGradient id="tbi_bake_g_ch" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E3F0EC" stop-opacity=".95"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#E3F0EC" stop-opacity=".9"/></linearGradient>
+ <filter id="tbi_bake_d_ch" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs>
+        ${months}${grid}
+        <line x1="${left}" y1="${top}" x2="${left}" y2="${top + plotH}" stroke="#9E8CB8" stroke-width="1.5" />
+        ${dots}${tempLabels}
       </svg>
-      <p style="margin:6px 0 8px; font-size:11px; color:var(--muted-light);">X: dough temperature (&deg;F) &middot; Y: bulk fermentation length (hours)</p>
-      <div id="bakeDotDetail" style="min-height:20px; margin:0 0 6px; padding:8px 10px; border-radius:10px; background:var(--soft, #f6eefb); font-size:13px; color:var(--ink);">Tap a dot to see the bake.</div>
-      ${legend}
-      ${skippedHtml}
+      <div id="bakeDotDetail" style="min-height:20px; margin:8px 0 0; padding:9px 12px; border-radius:12px; background:#FFF9EC; border:1px solid #E6CFA0; font-size:13px; line-height:1.45; color:var(--ink);">Tap a bread to see the bake.</div>
     </div>`;
   }
 
@@ -4843,8 +4854,10 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
     if (!g || !window.__bakeChartPoints) return;
     const pt = window.__bakeChartPoints.find((x) => String(x.idx) === g.getAttribute("data-bake-dot"));
     const box = document.getElementById("bakeDotDetail");
+    document.querySelectorAll(".bake-dot-ring").forEach((r) => r.setAttribute("opacity", "0"));
+    const ring = g.querySelector(".bake-dot-ring"); if (ring) ring.setAttribute("opacity", "1");
     if (pt && box) {
-      box.innerHTML = `<span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:${pt.color}; margin-right:6px;"></span>${escapeHtml(pt.text)}`;
+      box.innerHTML = `<span style="display:inline-block; width:11px; height:11px; border-radius:50%; background:${pt.color}; margin-right:6px;"></span>${pt.html}`;
     }
   });
 
@@ -8546,7 +8559,7 @@ async function actionCreatePdfBakeLog() {
       <button type="button" class="phase-row" id="settingsIosAlarmBtn" style="background:#E3EBCB; border-color:#C6D3A0;"><span class="phase-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="27" y="3" width="10" height="7" rx="2" fill="#C98A47"/><rect x="45" y="11" width="7" height="6" rx="2" fill="#C98A47" transform="rotate(40 48 14)"/><circle cx="32" cy="36" r="24" fill="#B3712F"/><circle cx="32" cy="36" r="20" fill="#FFF3DC"/><g stroke="#B3712F" stroke-width="2" stroke-linecap="round"><path d="M32 18v4M32 50v4M14 36h4M46 36h4"/></g><path d="M32 36V23" stroke="#5B4B7A" stroke-width="3" stroke-linecap="round"/><path d="M32 36l8 5" stroke="#E091C7" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="36" r="3" fill="#5B4B7A"/></svg></span><span class="serif p-name">iPhone Alarm<span class="s-sub">Rings even when the phone is asleep</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
       <button type="button" class="phase-row" id="settingsMixerBtn" style="background:#D8E4EA; border-color:#B2C8D4;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="smx_body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A7F88"/><stop offset=".55" stop-color="#4A4E56"/><stop offset="1" stop-color="#2A2C31"/></linearGradient><linearGradient id="smx_bowl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".45" stop-color="#F1F3F6"/><stop offset="1" stop-color="#7A808A"/></linearGradient><linearGradient id="smx_base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43464D"/><stop offset="1" stop-color="#1F2125"/></linearGradient><radialGradient id="smx_dough" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#EBCB8E"/></radialGradient><filter id="smx_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44.5" rx="17" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#smx_d)"> <rect x="7" y="37" width="34" height="7" rx="3" fill="url(#smx_base)" stroke="#00000030"/> <rect x="31" y="9" width="9" height="30" rx="3.5" fill="url(#smx_body)" stroke="#00000030"/> <rect x="12" y="7" width="28" height="9" rx="4.5" fill="url(#smx_body)" stroke="#00000030"/> <path d="M9 24h24l-2.2 12.5c-.3 1.6-1.6 2.5-3.2 2.5H14.4c-1.6 0-2.9-.9-3.2-2.5Z" fill="url(#smx_bowl)" stroke="#00000035"/></g><ellipse cx="21" cy="24.2" rx="12" ry="2.6" fill="#5E646E"/><ellipse cx="21" cy="24.6" rx="9.5" ry="2" fill="url(#smx_dough)"/><path d="M21 16v4.5c0 1.4 2.4 1.6 2.4 3s-2.4 1.6-2.4 3" fill="none" stroke="#C9CDD4" stroke-width="2" stroke-linecap="round"/><path d="M14 10.5h20" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".35"/><path d="M33.5 13v22" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".25"/><path d="M12.5 27.5l1.4 8" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></svg></span><span class="serif p-name">OONI Mixer Pro<span class="s-sub" id="settingsMixerSub">Shown on the Bake page</span></span><span class="warm-toggle on" id="settingsMixerToggle" style="width:84px; flex:none; pointer-events:none;"><span class="warm-ico">&#127838;</span><span class="warm-txt">On</span></span></button>
     </div>
-    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.76</p>
+    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.77</p>
   </div>
 </div>
 
@@ -8591,7 +8604,9 @@ async function actionCreatePdfBakeLog() {
     <div style="font-size:15px; color:var(--ink); line-height:1.5;">
       <p style="margin:0 0 10px; color:var(--muted);">A simple guide for this bake timer.</p>
       <div style="margin:0 0 10px; padding:10px 12px; border-radius:12px; background:var(--accent-bg, #F8E6F1); border:1px solid var(--line);">
-        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.76</p>
+        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.77</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Bake Log chart: <strong>Bulk fermentation through the year</strong> &mdash; months across, hours up. Each bake is a little loaf in its own color with the dough temperature under it; tap a loaf to see the date, recipe, bulk time and temperature.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.76</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">The app remembers names you&rsquo;ve used. Tap into <strong>Flour used</strong>, <strong>Starter used</strong> or an ingredient name and a list of your past ones opens; type to narrow it, tap one to fill the box, &#10005; to remove a name from the list.</p>
         <p style="margin:0 0 4px; font-weight:700;">v2.75</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Feeding ratios renamed <strong>My Stiff Starter #1</strong>, <strong>#2</strong> and <strong>#3 &middot; Cold</strong>.</p>
