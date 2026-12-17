@@ -1283,7 +1283,7 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
 
     <div style="height:1px; background:var(--line); margin:8px 4px 0;"></div>
 
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.60</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.62</p>
   </div>
 
   <!-- RECIPE TAB -->
@@ -1311,7 +1311,7 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
       <textarea id="recipeNotesInput" placeholder="Anything you want to remember about this recipe&hellip;" style="width:100%; box-sizing:border-box; height:120px; max-height:220px; overflow-y:auto; resize:vertical; border-radius:12px; border:1px solid var(--line-strong); padding:10px 12px; font-size:15px; font-family:inherit; color:var(--ink); line-height:1.4;"></textarea>
     </div>
     <button type="button" id="recipeBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.60</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.62</p>
   </div>
 
   <!-- TESTIMONIALS TAB -->
@@ -1333,7 +1333,7 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
       </label>
     </div>
     <button type="button" id="testimonialsBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.60</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.62</p>
   </div>
 
   <!-- CALCULATOR TAB -->
@@ -1446,7 +1446,7 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
     <button type="button" class="pill solid" id="levainCalcApplyBtn" style="width:100%; box-sizing:border-box; justify-content:center;">Use these amounts for Levain</button>
 
     <button type="button" id="calculatorBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.60</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.62</p>
   </div>
 
   <!-- DDT CALCULATOR TAB -->
@@ -1493,7 +1493,7 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
     </div>
 
     <button type="button" id="ddtBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.60</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.62</p>
   </div>
 
   <!-- LOAF WEIGHT CALCULATOR TAB -->
@@ -1534,7 +1534,7 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
     </div>
 
     <button type="button" id="loafWeightBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.60</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.62</p>
   </div>
 
   <button type="button" id="editCornerBox" class="edit-corner" aria-label="Editing unlocked - tap to lock"><span class="unlock-edit"><span class="ue-pen">&#9999;&#65039;</span><span class="ue-word">EDIT</span></span><span class="unlock-hint">&#128275; Tap to lock</span></button>
@@ -7305,16 +7305,23 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
         syncRef.child("localStorage/sourdoughBakeLog").once("value").then((x) => x.val()).catch(() => null),
         syncRef.child("localStorage/" + BAKE_DELETED_KEY).once("value").then((x) => x.val()).catch(() => null),
       ]).then(([cloudLog, cloudDeleted]) => {
+        // Save the combined data QUIETLY (no new send) and only when it changed —
+        // otherwise each save would trigger another send, forever, and make the
+        // other device reload every second.
+        let gotNew = false, dropped = false;
+        syncApplyingRemote = true;
         try {
           const del = mergeDeleted(localStorage.getItem(BAKE_DELETED_KEY), cloudDeleted);
-          localStorage.setItem(BAKE_DELETED_KEY, del);
-          const before = bakeLogSignature(localStorage.getItem("sourdoughBakeLog"));
-          const merged = mergeBakeLogs(localStorage.getItem("sourdoughBakeLog"), cloudLog, del);
-          localStorage.setItem("sourdoughBakeLog", merged);
-          const gotNew = bakeLogSignature(merged) !== before;
-          const dropped = dropStaleSession();
-          if (gotNew || dropped) setTimeout(reloadWhenIdle, 1200);
+          if (del !== (localStorage.getItem(BAKE_DELETED_KEY) || "[]")) localStorage.setItem(BAKE_DELETED_KEY, del);
+          const curLog = localStorage.getItem("sourdoughBakeLog");
+          const before = bakeLogSignature(curLog);
+          const merged = mergeBakeLogs(curLog, cloudLog, del);
+          gotNew = bakeLogSignature(merged) !== before;
+          if (gotNew) localStorage.setItem("sourdoughBakeLog", merged);
+          dropped = dropStaleSession();
         } catch (e) {}
+        syncApplyingRemote = false;
+        if (gotNew || dropped) setTimeout(reloadWhenIdle, 1200);
         syncPushMerged();
       });
     }, 800);
@@ -7599,7 +7606,16 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
           }
         } else {
           syncSetStatus("online");
-          if (!syncReceivedFirst) syncPushNow();
+          // On opening, send only if this device holds a bake the cloud doesn't have
+          // (sending on every opening made two open devices reload each other forever).
+          if (!syncReceivedFirst) {
+            syncRef.child("localStorage/sourdoughBakeLog").once("value").then((x) => {
+              const cloudIds = new Set(parseList(x.val()).map((r) => String(r.id)));
+              const deleted = new Set(parseList(localStorage.getItem(BAKE_DELETED_KEY)).map(String));
+              const localHasMore = parseList(localStorage.getItem("sourdoughBakeLog")).some((r) => !cloudIds.has(String(r.id)) && !deleted.has(String(r.id)));
+              if (localHasMore) syncPushNow();
+            }).catch(() => {});
+          }
         }
         syncReceivedFirst = true;
       };
@@ -8196,7 +8212,7 @@ async function actionCreatePdfBakeLog() {
       <button type="button" class="phase-row" id="settingsIosAlarmBtn" style="background:#E3EBCB; border-color:#C6D3A0;"><span class="phase-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="27" y="3" width="10" height="7" rx="2" fill="#C98A47"/><rect x="45" y="11" width="7" height="6" rx="2" fill="#C98A47" transform="rotate(40 48 14)"/><circle cx="32" cy="36" r="24" fill="#B3712F"/><circle cx="32" cy="36" r="20" fill="#FFF3DC"/><g stroke="#B3712F" stroke-width="2" stroke-linecap="round"><path d="M32 18v4M32 50v4M14 36h4M46 36h4"/></g><path d="M32 36V23" stroke="#5B4B7A" stroke-width="3" stroke-linecap="round"/><path d="M32 36l8 5" stroke="#E091C7" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="36" r="3" fill="#5B4B7A"/></svg></span><span class="serif p-name">iPhone Alarm<span class="s-sub">Rings even when the phone is asleep</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
       <button type="button" class="phase-row" id="settingsMixerBtn" style="background:#D8E4EA; border-color:#B2C8D4;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="smx_body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A7F88"/><stop offset=".55" stop-color="#4A4E56"/><stop offset="1" stop-color="#2A2C31"/></linearGradient><linearGradient id="smx_bowl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".45" stop-color="#F1F3F6"/><stop offset="1" stop-color="#7A808A"/></linearGradient><linearGradient id="smx_base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43464D"/><stop offset="1" stop-color="#1F2125"/></linearGradient><radialGradient id="smx_dough" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#EBCB8E"/></radialGradient><filter id="smx_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44.5" rx="17" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#smx_d)"> <rect x="7" y="37" width="34" height="7" rx="3" fill="url(#smx_base)" stroke="#00000030"/> <rect x="31" y="9" width="9" height="30" rx="3.5" fill="url(#smx_body)" stroke="#00000030"/> <rect x="12" y="7" width="28" height="9" rx="4.5" fill="url(#smx_body)" stroke="#00000030"/> <path d="M9 24h24l-2.2 12.5c-.3 1.6-1.6 2.5-3.2 2.5H14.4c-1.6 0-2.9-.9-3.2-2.5Z" fill="url(#smx_bowl)" stroke="#00000035"/></g><ellipse cx="21" cy="24.2" rx="12" ry="2.6" fill="#5E646E"/><ellipse cx="21" cy="24.6" rx="9.5" ry="2" fill="url(#smx_dough)"/><path d="M21 16v4.5c0 1.4 2.4 1.6 2.4 3s-2.4 1.6-2.4 3" fill="none" stroke="#C9CDD4" stroke-width="2" stroke-linecap="round"/><path d="M14 10.5h20" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".35"/><path d="M33.5 13v22" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".25"/><path d="M12.5 27.5l1.4 8" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></svg></span><span class="serif p-name">OONI Mixer Pro<span class="s-sub" id="settingsMixerSub">Shown on the Bake page</span></span><span class="warm-toggle on" id="settingsMixerToggle" style="width:84px; flex:none; pointer-events:none;"><span class="warm-ico">&#127838;</span><span class="warm-txt">On</span></span></button>
     </div>
-    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.60</p>
+    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.62</p>
   </div>
 </div>
 
@@ -8241,7 +8257,11 @@ async function actionCreatePdfBakeLog() {
     <div style="font-size:15px; color:var(--ink); line-height:1.5;">
       <p style="margin:0 0 10px; color:var(--muted);">A simple guide for this bake timer.</p>
       <div style="margin:0 0 10px; padding:10px 12px; border-radius:12px; background:var(--accent-bg, #F8E6F1); border:1px solid var(--line);">
-        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.60</p>
+        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.62</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Fixed for good: with the phone and computer both open, they no longer keep reloading each other, so buttons and windows open normally.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.61</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Fixed: windows opening and closing in a flash. The safe sync was sending to the cloud over and over, making the other device reload every second.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.60</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Stopped a timer by mistake? Tap <strong>Start Timer</strong> again: the End time is erased and the timer keeps counting from the original Start time.</p>
         <p style="margin:0 0 4px; font-weight:700;">v2.59</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">The bottom taskbar is now solid, so the page no longer shows through it.</p>
