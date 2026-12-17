@@ -1194,6 +1194,9 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
 #tab-calculator h1, #tab-calculator h1.serif { font-size: 28px !important; line-height: 1.05 !important; margin: 0 !important; }
 #tab-calculator .ratio-sub { font-size: .9em; }
 .ratio-opt b, #ratioPickText b { display: inline-block; min-width: 5.6em; }
+.ratio-opt, #ratioPickText { display: flex !important; align-items: baseline; }
+.ratio-opt b, #ratioPickText b { flex: 0 0 5.7em; min-width: 5.7em; }
+.ratio-opt .ratio-sub, #ratioPickText .ratio-sub { white-space: nowrap; font-size: .86em !important; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 #tab-calculator > .subtitle { font-size: 13px; line-height: 1.3; margin: 0 !important; }
 #tab-calculator .recipe-phase-card { padding: 10px 12px !important; gap: 6px !important; }
 #tab-calculator .ingredients-title { margin: 0 0 2px !important; }
@@ -1281,6 +1284,16 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
 .recap-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 205; overflow: hidden; }
 .recap-confetti span { position: absolute; top: 0; animation: recapFall var(--dur, 3s) cubic-bezier(.3,.6,.5,1) var(--delay, 0s) both; }
 @media (prefers-reduced-motion: reduce) { .recap-anim .recap-medal, .recap-anim .recap-title, .recap-anim .recap-sub, .recap-anim .recap-chips { animation: none; } .recap-confetti { display: none; } }
+
+/* === v2.76 suggestions from names used before === */
+.sugg-panel { position: absolute; z-index: 1000; background: #FFFBF2; border: 1px solid #E0C79C; border-radius: 14px; box-shadow: 0 10px 24px rgba(80,55,25,.25); padding: 4px; max-height: 260px; overflow-y: auto; box-sizing: border-box; }
+.sugg-head { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #A8794A; font-weight: 700; padding: 6px 10px 4px; }
+.sugg-row { display: flex; align-items: center; gap: 6px; border-radius: 10px; }
+.sugg-row + .sugg-row { border-top: 1px solid #F0E3CC; }
+.sugg-opt { flex: 1; text-align: left; font-family: inherit; font-size: 15px; color: var(--ink); background: none; border: 0; padding: 10px 10px; cursor: pointer; border-radius: 10px; }
+.sugg-opt:active, .sugg-opt.hl { background: #F7E2CB; }
+.sugg-opt mark { background: none; color: inherit; font-weight: 800; }
+.sugg-x { border: 0; background: none; color: #C7B3D9; font-size: 13px; padding: 8px 10px; cursor: pointer; }
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -1413,7 +1426,7 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
 
     <div style="height:1px; background:var(--line); margin:8px 4px 0;"></div>
 
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.74</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.76</p>
   </div>
 
   <!-- RECIPE TAB -->
@@ -1441,7 +1454,7 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
       <textarea id="recipeNotesInput" placeholder="Anything you want to remember about this recipe&hellip;" style="width:100%; box-sizing:border-box; height:120px; max-height:220px; overflow-y:auto; resize:vertical; border-radius:12px; border:1px solid var(--line-strong); padding:10px 12px; font-size:15px; font-family:inherit; color:var(--ink); line-height:1.4;"></textarea>
     </div>
     <button type="button" id="recipeBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.74</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.76</p>
   </div>
 
   <!-- TESTIMONIALS TAB -->
@@ -1463,7 +1476,7 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
       </label>
     </div>
     <button type="button" id="testimonialsBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.74</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.76</p>
   </div>
 
   <!-- CALCULATOR TAB -->
@@ -1514,9 +1527,9 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
             <div id="ratioPickPanel" class="ratio-panel" style="display:none;"></div>
             <select id="levainCalcRatioSelect" style="display:none; border-radius:10px; border:1px solid var(--line-strong); padding:8px 10px; font-size:15px; font-family:inherit; color:var(--ink); background:var(--card);">
               <option value="custom">Custom</option>
-              <option value="stiff">1:1.2:2 My Stiff Starter (50 · 60 · 100)</option>
+              <option value="stiff">1:1.2:2 My Stiff Starter #1 (50 · 60 · 100)</option>
               <option value="medium">1:2.8:4.6 My Stiff Starter #2 (25 · 70 · 115)</option>
-              <option value="cool">1:8:12 My Stiff Starter · Cold (10 · 80 · 120)</option>
+              <option value="cool">1:8:12 My Stiff Starter #3 · Cold (10 · 80 · 120)</option>
               <option value="1">1:1:1</option>
               <option value="2" selected>1:2:2</option>
               <option value="3">1:3:3</option>
@@ -1591,7 +1604,7 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
 
 
     <button type="button" id="calculatorBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.74</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.76</p>
   </div>
 
   <!-- DDT CALCULATOR TAB -->
@@ -1638,7 +1651,7 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
     </div>
 
     <button type="button" id="ddtBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.74</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.76</p>
   </div>
 
   <!-- LOAF WEIGHT CALCULATOR TAB -->
@@ -1679,7 +1692,7 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
     </div>
 
     <button type="button" id="loafWeightBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.74</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.76</p>
   </div>
 
   <button type="button" id="editCornerBox" class="edit-corner" aria-label="Editing unlocked - tap to lock"><span class="unlock-edit"><span class="ue-pen">&#9999;&#65039;</span><span class="ue-word">EDIT</span></span><span class="unlock-hint">&#128275; Tap to lock</span></button>
@@ -8533,7 +8546,7 @@ async function actionCreatePdfBakeLog() {
       <button type="button" class="phase-row" id="settingsIosAlarmBtn" style="background:#E3EBCB; border-color:#C6D3A0;"><span class="phase-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="27" y="3" width="10" height="7" rx="2" fill="#C98A47"/><rect x="45" y="11" width="7" height="6" rx="2" fill="#C98A47" transform="rotate(40 48 14)"/><circle cx="32" cy="36" r="24" fill="#B3712F"/><circle cx="32" cy="36" r="20" fill="#FFF3DC"/><g stroke="#B3712F" stroke-width="2" stroke-linecap="round"><path d="M32 18v4M32 50v4M14 36h4M46 36h4"/></g><path d="M32 36V23" stroke="#5B4B7A" stroke-width="3" stroke-linecap="round"/><path d="M32 36l8 5" stroke="#E091C7" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="36" r="3" fill="#5B4B7A"/></svg></span><span class="serif p-name">iPhone Alarm<span class="s-sub">Rings even when the phone is asleep</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
       <button type="button" class="phase-row" id="settingsMixerBtn" style="background:#D8E4EA; border-color:#B2C8D4;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="smx_body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A7F88"/><stop offset=".55" stop-color="#4A4E56"/><stop offset="1" stop-color="#2A2C31"/></linearGradient><linearGradient id="smx_bowl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".45" stop-color="#F1F3F6"/><stop offset="1" stop-color="#7A808A"/></linearGradient><linearGradient id="smx_base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43464D"/><stop offset="1" stop-color="#1F2125"/></linearGradient><radialGradient id="smx_dough" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#EBCB8E"/></radialGradient><filter id="smx_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44.5" rx="17" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#smx_d)"> <rect x="7" y="37" width="34" height="7" rx="3" fill="url(#smx_base)" stroke="#00000030"/> <rect x="31" y="9" width="9" height="30" rx="3.5" fill="url(#smx_body)" stroke="#00000030"/> <rect x="12" y="7" width="28" height="9" rx="4.5" fill="url(#smx_body)" stroke="#00000030"/> <path d="M9 24h24l-2.2 12.5c-.3 1.6-1.6 2.5-3.2 2.5H14.4c-1.6 0-2.9-.9-3.2-2.5Z" fill="url(#smx_bowl)" stroke="#00000035"/></g><ellipse cx="21" cy="24.2" rx="12" ry="2.6" fill="#5E646E"/><ellipse cx="21" cy="24.6" rx="9.5" ry="2" fill="url(#smx_dough)"/><path d="M21 16v4.5c0 1.4 2.4 1.6 2.4 3s-2.4 1.6-2.4 3" fill="none" stroke="#C9CDD4" stroke-width="2" stroke-linecap="round"/><path d="M14 10.5h20" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".35"/><path d="M33.5 13v22" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".25"/><path d="M12.5 27.5l1.4 8" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></svg></span><span class="serif p-name">OONI Mixer Pro<span class="s-sub" id="settingsMixerSub">Shown on the Bake page</span></span><span class="warm-toggle on" id="settingsMixerToggle" style="width:84px; flex:none; pointer-events:none;"><span class="warm-ico">&#127838;</span><span class="warm-txt">On</span></span></button>
     </div>
-    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.74</p>
+    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.76</p>
   </div>
 </div>
 
@@ -8578,7 +8591,11 @@ async function actionCreatePdfBakeLog() {
     <div style="font-size:15px; color:var(--ink); line-height:1.5;">
       <p style="margin:0 0 10px; color:var(--muted);">A simple guide for this bake timer.</p>
       <div style="margin:0 0 10px; padding:10px 12px; border-radius:12px; background:var(--accent-bg, #F8E6F1); border:1px solid var(--line);">
-        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.74</p>
+        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.76</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">The app remembers names you&rsquo;ve used. Tap into <strong>Flour used</strong>, <strong>Starter used</strong> or an ingredient name and a list of your past ones opens; type to narrow it, tap one to fill the box, &#10005; to remove a name from the list.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.75</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Feeding ratios renamed <strong>My Stiff Starter #1</strong>, <strong>#2</strong> and <strong>#3 &middot; Cold</strong>.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.74</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">New app icon: the bread loaf, bigger, on a lavender &middot; pink &middot; cream gradient. To see it on your iPhone, remove the app from the Home Screen and add it again from Safari.</p>
         <p style="margin:0 0 4px; font-weight:700;">v2.73</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">A marimba fanfare plays with the trophy medal and bread confetti when you end a session.</p>
@@ -8811,6 +8828,128 @@ async function actionCreatePdfBakeLog() {
   const obs = new MutationObserver(() => { if (busy) return; clearTimeout(timer); timer = setTimeout(run, 30); });
   obs.observe(document.body, { childList: true, subtree: true });
   setTimeout(run, 300);
+})();
+</script>
+<script>
+// v2.76: remember ingredient, flour and starter names you've used, and offer them in a
+// list under the box while you type (tap one to fill it in; x removes it from the list).
+(function nameSuggestions() {
+  const KEY = "sourdoughNameHistory";
+  const kindOf = (t) => {
+    if (!t || !t.matches) return null;
+    if (t.matches("[data-flour-idx], [data-field-key=flourUsed]")) return "flour";
+    if (t.matches("[data-field-key=starterUsed]")) return "starter";
+    if (t.matches(".ingredient-name")) return "ing";
+    return null;
+  };
+  const TITLES = { ing: "Ingredients you've used", flour: "Flours you've used", starter: "Starters you've used" };
+  function loadStore() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
+  function saveStore(st) { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  const clean = (v) => String(v || "").replace(/\s+/g, " ").trim();
+  // names from the Bake Log (so older bakes count too)
+  function fromLog() {
+    const out = { ing: [], flour: [], starter: [] };
+    let log = []; try { log = JSON.parse(localStorage.getItem("sourdoughBakeLog") || "[]") || []; } catch (e) {}
+    log.forEach((r) => {
+      (r.phases || []).forEach((ph) => (ph.ingredients || []).forEach((line) => {
+        const m = String(line).match(/^([^:]+):\s*(.+)$/); if (!m) return;
+        const k = m[1].trim(), v = m[2].trim();
+        if (/^flour used$/i.test(k)) v.split(" + ").forEach((x) => out.flour.push(clean(x)));
+        else if (/^starter used$/i.test(k)) out.starter.push(clean(v));
+        else if (!/^(temp|ph|warmer|set to)$/i.test(k) && /\d/.test(v)) out.ing.push(clean(k));
+      }));
+      ((r.recipeSummary && r.recipeSummary.items) || []).forEach((it) => out.ing.push(clean(it.name)));
+    });
+    return out;
+  }
+  function listFor(kind) {
+    const st = loadStore(); const hidden = new Set(((st.hidden || {})[kind] || []).map((x) => x.toLowerCase()));
+    const seen = new Map();
+    const add = (name, score) => { const n = clean(name); if (!n || n.length < 2) return; const k = n.toLowerCase(); if (hidden.has(k)) return; const cur = seen.get(k); if (!cur || cur.score < score) seen.set(k, { name: cur ? cur.name : n, score }); };
+    ((st[kind] || [])).forEach((e, i) => add(e.n, (e.t || 0)));
+    fromLog()[kind].forEach((n) => add(n, 0));
+    return Array.from(seen.values()).sort((a, b) => b.score - a.score).map((x) => x.name);
+  }
+  function remember(kind, value) {
+    const vals = kind === "flour" ? String(value).split(" + ") : [value];
+    const st = loadStore(); st[kind] = st[kind] || []; let changed = false;
+    vals.map(clean).filter((v) => v.length >= 2).forEach((v) => {
+      const k = v.toLowerCase();
+      const hid = st.hidden && st.hidden[kind]; if (hid) { const j = hid.findIndex((x) => x.toLowerCase() === k); if (j >= 0) { hid.splice(j, 1); changed = true; } }
+      const e = st[kind].find((x) => x.n.toLowerCase() === k);
+      if (!e) { st[kind].push({ n: v, t: Date.now() }); changed = true; }
+      else if (Date.now() - (e.t || 0) > 6 * 3600000) { e.t = Date.now(); changed = true; }
+    });
+    if (st[kind].length > 80) { st[kind].sort((a, b) => (b.t || 0) - (a.t || 0)); st[kind].length = 80; }
+    if (changed) saveStore(st);
+  }
+  function forget(kind, name) {
+    const st = loadStore(); st.hidden = st.hidden || {}; st.hidden[kind] = st.hidden[kind] || [];
+    if (!st.hidden[kind].some((x) => x.toLowerCase() === name.toLowerCase())) st.hidden[kind].push(name);
+    st[kind] = (st[kind] || []).filter((x) => x.n.toLowerCase() !== name.toLowerCase());
+    saveStore(st);
+  }
+  let panel = null, target = null;
+  function hide() { if (panel) panel.style.display = "none"; target = null; }
+  function place() {
+    if (!panel || !target) return;
+    const r = target.getBoundingClientRect();
+    panel.style.left = (r.left + window.scrollX) + "px";
+    panel.style.width = Math.max(r.width, 220) + "px";
+    // room below (above the keyboard / bottom taskbar)? otherwise open above the box
+    const vv = window.visualViewport;
+    const viewBottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+    const bar = document.querySelector("nav.tabbar");
+    const barTop = bar ? bar.getBoundingClientRect().top : viewBottom;
+    const limit = Math.min(viewBottom, barTop) - 8;
+    const h = panel.offsetHeight || 200;
+    if (r.bottom + 4 + h > limit && r.top - 4 - h > 0) panel.style.top = (r.top + window.scrollY - 4 - h) + "px";
+    else panel.style.top = (r.bottom + window.scrollY + 4) + "px";
+  }
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  function show(t) {
+    const kind = kindOf(t); if (!kind) return hide();
+    const q = clean(t.value).toLowerCase();
+    let names = listFor(kind).filter((n) => n.toLowerCase() !== q);
+    if (q) {
+      const starts = names.filter((n) => n.toLowerCase().startsWith(q));
+      const has = names.filter((n) => !n.toLowerCase().startsWith(q) && n.toLowerCase().includes(q));
+      names = starts.concat(has);
+    }
+    names = names.slice(0, 6);
+    if (!names.length) return hide();
+    if (!panel) {
+      panel = document.createElement("div"); panel.className = "sugg-panel"; document.body.appendChild(panel);
+      panel.addEventListener("pointerdown", (e) => e.preventDefault()); // keep the keyboard open
+      panel.addEventListener("mousedown", (e) => e.preventDefault());
+      panel.addEventListener("click", (e) => {
+        const x = e.target.closest(".sugg-x");
+        if (x) { forget(x.dataset.kind, x.dataset.name); if (target) show(target); return; }
+        const b = e.target.closest(".sugg-opt"); if (!b || !target) return;
+        const t2 = target; t2.value = b.dataset.name;
+        t2.dispatchEvent(new Event("input", { bubbles: true }));
+        t2.dispatchEvent(new Event("change", { bubbles: true }));
+        if (!t2.closest("#loafCalcRows")) remember(kindOf(t2), t2.value);
+        hide();
+      });
+    }
+    target = t;
+    const mark = (n) => { if (!q) return esc(n); const i = n.toLowerCase().indexOf(q); return i < 0 ? esc(n) : esc(n.slice(0, i)) + "<mark>" + esc(n.slice(i, i + q.length)) + "</mark>" + esc(n.slice(i + q.length)); };
+    panel.innerHTML = '<div class="sugg-head">' + TITLES[kind] + '</div>' + names.map((n) => '<div class="sugg-row"><button type="button" class="sugg-opt" data-name="' + esc(n).replace(/"/g, "&quot;") + '">' + mark(n) + '</button><button type="button" class="sugg-x" title="Remove from list" data-kind="' + kind + '" data-name="' + esc(n).replace(/"/g, "&quot;") + '">&#10005;</button></div>').join("");
+    panel.style.display = "block"; place();
+  }
+  document.addEventListener("focusin", (e) => { if (kindOf(e.target)) show(e.target); });
+  document.addEventListener("input", (e) => { if (kindOf(e.target) && e.isTrusted !== false) show(e.target); }, true);
+  document.addEventListener("focusout", (e) => {
+    const k = kindOf(e.target); if (!k) return;
+    if (!e.target.closest("#loafCalcRows")) remember(k, e.target.value);
+    setTimeout(() => { if (target === e.target && document.activeElement !== e.target) hide(); }, 120);
+  });
+  window.addEventListener("scroll", place, { passive: true });
+  window.addEventListener("resize", place);
+  if (window.visualViewport) { window.visualViewport.addEventListener("resize", place); window.visualViewport.addEventListener("scroll", place); }
+  // also learn from the names already in the current bake
+  setTimeout(() => { document.querySelectorAll(".ingredient-name, [data-flour-idx], [data-field-key=starterUsed]").forEach((t) => { if (clean(t.value) && !t.closest("#loafCalcRows")) remember(kindOf(t), t.value); }); }, 1500);
 })();
 </script>
 </body>
