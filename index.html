@@ -1165,6 +1165,82 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
 
 /* v2.59 solid bottom bar (not see-through); the solid color also fills the screen edges on wider screens */
 body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: calc(101px + env(safe-area-inset-bottom) + 6px); background: #F6E6C4; border-top: 1px solid #E4CFA3; z-index: 29; pointer-events: none; }
+
+/* === v2.65 calculator: dropdown list, apply button + °F/°C in app colors === */
+.ratio-pick { width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:left; font-family:inherit; font-size:15px; color:var(--ink); padding:10px 14px; border-radius:14px; cursor:pointer; position:relative; top:0;
+  background: linear-gradient(180deg, #FFFBF2 0%, #FBF1DE 60%, #F3E2C2 100%); border:1px solid #E0C79C; box-shadow: 0 3px 0 #CDAE7C, 0 5px 8px rgba(110,80,40,0.16), inset 0 1px 0 #fff; }
+.ratio-pick:active { top:2px; box-shadow: 0 1px 0 #CDAE7C, inset 0 1px 0 #fff; }
+.ratio-pick b, .ratio-opt b { font-weight:800; }
+.ratio-caret { color:#8A5A2B; font-size:14px; }
+.ratio-panel { position:absolute; top:calc(100% + 6px); left:0; right:0; z-index:70; background:#FFFBF2; border:1px solid #E0C79C; border-radius:14px; box-shadow:0 10px 24px rgba(80,55,25,0.25); padding:6px; max-height:340px; overflow-y:auto; }
+.ratio-opt { display:block; width:100%; text-align:left; font-family:inherit; font-size:15px; color:var(--ink); background:none; border:0; border-radius:10px; padding:10px 12px; cursor:pointer; }
+.ratio-opt + .ratio-opt { border-top:1px solid #F0E3CC; }
+.ratio-opt.sel { background:#F7E2CB; }
+.ratio-opt .ratio-sub { color:var(--muted); }
+.calc-apply { width:100%; box-sizing:border-box; display:flex; align-items:center; gap:10px; margin-top:14px; padding:6px 16px 6px 8px; min-height:46px; border-radius:999px; font-family:inherit; font-size:16px; font-weight:700; color:var(--ink); cursor:pointer; position:relative; top:0; text-shadow:0 1px 0 rgba(255,255,255,0.6);
+  background: linear-gradient(180deg, #FDF0DD 0%, #F7E2CB 55%, #F0D2AF 100%); border:1px solid #E0BE92; box-shadow: 0 4px 0 #C9A271, 0 7px 10px rgba(110,80,40,0.2), inset 0 1px 0 rgba(255,255,255,0.9); }
+.calc-apply:active { top:3px; box-shadow: 0 1px 0 #C9A271, inset 0 1px 0 rgba(255,255,255,0.9); }
+.calc-apply-ico { width:34px; height:34px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; background: radial-gradient(circle at 35% 28%, #FFFFFF 0%, #F6EBDD 55%, #E4CDAE 100%); border:1px solid #D2B48A; }
+#levainCalcTempF, #levainCalcTempC { background: radial-gradient(circle at 35% 28%, #FFFFFF 0%, #F6EBDD 55%, #E4CDAE 100%) !important; border:1px solid #D2B48A !important; color:#8A5A2B !important; box-shadow: 0 3px 0 #B9946A, 0 4px 6px rgba(110,80,40,0.2), inset 0 1px 1px rgba(255,255,255,0.95) !important; font-weight:700; }
+#levainCalcTempF.active, #levainCalcTempC.active { background: linear-gradient(180deg, #FBF3D2 0%, #F5E8BE 55%, #EBD998 100%) !important; border-color:#C9AE5C !important; color:#5B4A12 !important; box-shadow: 0 3px 0 #BFA758, 0 4px 6px rgba(110,90,30,0.25), inset 0 1px 0 rgba(255,255,255,0.9) !important; }
+
+#bakeClock.bake-clock-strip .wake-badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; margin: 0 6px; }
+.wake-badge.on { color: #6B5A12; background: #FBF0C4; border: 1px solid #E3CB78; }
+.wake-badge.off { color: #8A4B3B; background: #F9E0D8; border: 1px solid #E8B9A8; animation: wakePulse 1.6s ease-in-out infinite; }
+@keyframes wakePulse { 50% { opacity: .55; } }
+
+/* === v2.66 compact Starter & Levain Calculator === */
+#tab-calculator { gap: 10px !important; }
+#tab-calculator h1, #tab-calculator h1.serif { font-size: 28px !important; line-height: 1.05 !important; margin: 0 !important; }
+#tab-calculator .ratio-sub { font-size: .9em; }
+.ratio-opt b, #ratioPickText b { display: inline-block; min-width: 5.6em; }
+#tab-calculator > .subtitle { font-size: 13px; line-height: 1.3; margin: 0 !important; }
+#tab-calculator .recipe-phase-card { padding: 10px 12px !important; gap: 6px !important; }
+#tab-calculator .ingredients-title { margin: 0 0 2px !important; }
+#tab-calculator .recipe-phase-card > div[style*="gap:16px"] { gap: 6px !important; margin-top: 2px !important; }
+#tab-calculator .calc-row { display: grid; grid-template-columns: 92px 86px 14px 1fr; align-items: center; column-gap: 6px; }
+#tab-calculator .calc-row > label { font-size: 13px !important; line-height: 1.15; }
+#tab-calculator .calc-row > div { display: contents !important; }
+#tab-calculator .calc-row input[type=number] { width: 86px !important; padding: 6px 8px !important; font-size: 16px !important; }
+#tab-calculator .calc-row span { font-size: 12px !important; text-align: center; }
+#tab-calculator .calc-row input[type=range] { width: 100%; margin: 0; }
+#tab-calculator #levainCalcRatioLabel { display: none; }
+#tab-calculator .ratio-pick { padding: 8px 12px; font-size: 14px; }
+#tab-calculator .ratio-opt { font-size: 14px; padding: 8px 10px; }
+#tab-calculator .calc-apply { margin-top: 8px; min-height: 42px; font-size: 15px; padding: 4px 14px 4px 6px; }
+#tab-calculator .calc-apply-ico { width: 32px; height: 32px; }
+#tab-calculator .recipe-phase-card div[style*="padding:12px; text-align:center"] { padding: 6px 4px !important; }
+#tab-calculator [id^="levainCalc"][id$="Out"]:not(#levainCalcTotalOut):not(#levainCalcTimeOut) { font-size: 18px !important; margin-top: 2px !important; }
+#tab-calculator div[style*="height:14px; border-radius:999px"] { height: 10px !important; margin-top: 8px !important; }
+#tab-calculator div[style*="justify-content:center; margin-top:8px"] { margin-top: 4px !important; }
+#tab-calculator div[style*="background:var(--ink); color:#FBF3E9"] { padding: 8px 14px !important; margin-top: 8px !important; }
+#tab-calculator #levainCalcTemp { padding: 5px 8px !important; }
+#tab-calculator div[style*="gap:10px; margin-bottom:10px"] { margin-bottom: 4px !important; }
+#tab-calculator #levainCalcTimeOut { font-size: 17px !important; }
+#tab-calculator #levainCalcTimeDesc { margin-top: 2px !important; font-size: 12px !important; }
+
+/* === v2.67 titles centered on every page and window === */
+h1.serif { text-align: center !important; }
+div:has(> h1.serif) { justify-content: center !important; }
+div:has(> h1.serif) > h1.serif { flex: 1 1 auto; }
+div:has(> div > h1.serif) > div:has(> h1.serif) { flex: 1 1 auto; }
+div:has(> h1.serif):has(> .close-word) { position: relative; }
+div:has(> h1.serif):has(> .close-word) > h1.serif { padding: 0 58px; }
+div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+
+/* === v2.68 "+" sits inside the last box of each list === */
+.plus-wrap { position: relative; display: block; flex: 1 1 0; min-width: 0; }
+.plus-wrap > textarea { display: block; }
+.plus-wrap > input, .plus-wrap > textarea { width: 100% !important; box-sizing: border-box; padding-right: 40px !important; }
+.plus-in { position: absolute !important; right: 6px; top: 50% !important; width: 24px !important; height: 24px !important; min-width: 0 !important; padding: 0 !important; font-size: 14px !important; line-height: 1 !important; z-index: 20; display: flex !important; align-items: center; justify-content: center;
+  transform: translateY(calc(-50% - 1px)) !important; box-shadow: 0 2px 0 #B9946A, 0 2px 4px rgba(110,80,40,0.22), inset 0 1px 1px rgba(255,255,255,0.95) !important; }
+.plus-in:active { transform: translateY(calc(-50% + 1px)) !important; box-shadow: 0 0 0 #B9946A, inset 0 1px 1px rgba(255,255,255,0.8) !important; }
+.plus-wrap > input, .plus-wrap > textarea { padding-right: 38px !important; }
+/* every box in an ingredient row has the same height */
+.ingredient-row { align-items: center !important; }
+.ingredient-row .ingredient-qty, #loafCalcRows input:not(.ingredient-name) { height: 38px !important; min-height: 38px !important; box-sizing: border-box !important; padding-top: 0 !important; padding-bottom: 1px !important; }
+.ingredient-row .ingredient-name { min-height: 38px !important; padding-top: 8px !important; padding-bottom: 6px !important; }
+.plus-tucked { display: none !important; }
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -1255,7 +1331,7 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
           <button type="button" id="loafQtyPlusBtn" class="stepper-btn" style="width:28px; height:28px; font-size:16px;">&#43;</button>
         </div>
       </div>
-      <div id="bakeClock" class="bake-clock-d bake-clock-strip" style="display:none;"><div class="ck-left"><div id="bakeClockLabel" class="bcd-label">Bake clock</div><p class="phase-sub" id="sessionStatus" style="display:none;">Session in Progress</p></div><div id="bakeClockTime" class="bcd-time">0:00:00</div></div>
+      <div id="bakeClock" class="bake-clock-d bake-clock-strip" style="display:none;"><div class="ck-left"><div id="bakeClockLabel" class="bcd-label">Bake clock</div><p class="phase-sub" id="sessionStatus" style="display:none;">Session in Progress</p></div><div id="wakeBadge" class="wake-badge off">&#127769; Tap: may sleep</div><div id="bakeClockTime" class="bcd-time">0:00:00</div></div>
       <input class="subtitle" id="recipeNameInput" type="text" value="" placeholder="Select a recipe above" readonly style="border:none; background:transparent; padding:0; width:100%; font-family:inherit; outline:none; color:var(--muted); font-size:15px; cursor:default;" />
       <p id="recipeYieldNote" style="display:none; margin:2px 0 0; font-size:13px; font-weight:600; color:var(--accent-dark);"></p>
     </div>
@@ -1283,7 +1359,7 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
 
     <div style="height:1px; background:var(--line); margin:8px 4px 0;"></div>
 
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.62</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.68</p>
   </div>
 
   <!-- RECIPE TAB -->
@@ -1311,7 +1387,7 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
       <textarea id="recipeNotesInput" placeholder="Anything you want to remember about this recipe&hellip;" style="width:100%; box-sizing:border-box; height:120px; max-height:220px; overflow-y:auto; resize:vertical; border-radius:12px; border:1px solid var(--line-strong); padding:10px 12px; font-size:15px; font-family:inherit; color:var(--ink); line-height:1.4;"></textarea>
     </div>
     <button type="button" id="recipeBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.62</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.68</p>
   </div>
 
   <!-- TESTIMONIALS TAB -->
@@ -1333,7 +1409,7 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
       </label>
     </div>
     <button type="button" id="testimonialsBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.62</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.68</p>
   </div>
 
   <!-- CALCULATOR TAB -->
@@ -1350,17 +1426,17 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
       <p class="ingredients-title" style="margin:0 0 4px;">Build Parameters</p>
 
       <div style="display:flex; flex-direction:column; gap:16px; margin-top:8px;">
-        <div>
-          <label style="font-size:13px; font-weight:700; color:var(--ink);">Desired Output Levain Weight</label>
+        <div class="calc-row">
+          <label style="font-size:13px; font-weight:700; color:var(--ink);">Levain weight</label>
           <div style="display:flex; align-items:center; gap:10px; margin-top:6px;">
             <input type="number" id="levainCalcWeight" inputmode="decimal" value="100" style="width:90px; flex-shrink:0; border-radius:10px; border:1px solid var(--line-strong); padding:8px 10px; font-size:16px; font-family:inherit; color:var(--ink);" />
-            <span style="font-size:13px; color:var(--muted); flex-shrink:0;">grams</span>
+            <span style="font-size:13px; color:var(--muted); flex-shrink:0;">g</span>
             <input type="range" id="levainCalcWeightSlider" min="10" max="1000" step="5" value="100" style="flex:1; accent-color: var(--accent);" />
           </div>
         </div>
 
-        <div>
-          <label style="font-size:13px; font-weight:700; color:var(--ink);">Hydration Percentage</label>
+        <div class="calc-row">
+          <label style="font-size:13px; font-weight:700; color:var(--ink);">Hydration</label>
           <div style="display:flex; align-items:center; gap:10px; margin-top:6px;">
             <input type="number" id="levainCalcHydration" inputmode="decimal" value="100" style="width:90px; flex-shrink:0; border-radius:10px; border:1px solid var(--line-strong); padding:8px 10px; font-size:16px; font-family:inherit; color:var(--ink);" />
             <span style="font-size:13px; color:var(--muted); flex-shrink:0;">%</span>
@@ -1368,8 +1444,8 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
           </div>
         </div>
 
-        <div>
-          <label style="font-size:13px; font-weight:700; color:var(--ink);">Ripe Starter Inoculation Percentage</label>
+        <div class="calc-row">
+          <label style="font-size:13px; font-weight:700; color:var(--ink);">Starter inoculation</label>
           <div style="display:flex; align-items:center; gap:10px; margin-top:6px;">
             <input type="number" id="levainCalcInoculation" inputmode="decimal" value="50" style="width:90px; flex-shrink:0; border-radius:10px; border:1px solid var(--line-strong); padding:8px 10px; font-size:16px; font-family:inherit; color:var(--ink);" />
             <span style="font-size:13px; color:var(--muted); flex-shrink:0;">%</span>
@@ -1378,13 +1454,15 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
         </div>
 
         <div>
-          <label style="font-size:13px; font-weight:700; color:var(--ink);">Common Feeding Ratios (Starter:Water:Flour)</label>
-          <div style="display:flex; align-items:center; gap:10px; margin-top:6px; flex-wrap:wrap;">
-            <select id="levainCalcRatioSelect" style="border-radius:10px; border:1px solid var(--line-strong); padding:8px 10px; font-size:15px; font-family:inherit; color:var(--ink); background:var(--card);">
+          <label style="font-size:13px; font-weight:700; color:var(--ink);">Feeding ratio <span style="font-weight:600; color:var(--muted);">(Starter : Water : Flour)</span></label>
+          <div style="position:relative; display:flex; align-items:center; gap:10px; margin-top:6px; flex-wrap:wrap;">
+            <button type="button" id="ratioPickBtn" class="ratio-pick"><span id="ratioPickText"></span><span class="ratio-caret">&#9662;</span></button>
+            <div id="ratioPickPanel" class="ratio-panel" style="display:none;"></div>
+            <select id="levainCalcRatioSelect" style="display:none; border-radius:10px; border:1px solid var(--line-strong); padding:8px 10px; font-size:15px; font-family:inherit; color:var(--ink); background:var(--card);">
               <option value="custom">Custom</option>
-              <option value="stiff">1:1.2:2 My stiff starter (50 · 60 · 100)</option>
-              <option value="medium">1:2.8:4.6 In between (25 · 70 · 115)</option>
-              <option value="cool">1:8:12 Cool weather, slower (10 · 80 · 120)</option>
+              <option value="stiff">1:1.2:2 My Stiff Starter (50 · 60 · 100)</option>
+              <option value="medium">1:2.8:4.6 My Stiff Starter #2 (25 · 70 · 115)</option>
+              <option value="cool">1:8:12 My Stiff Starter · Cold (10 · 80 · 120)</option>
               <option value="1">1:1:1</option>
               <option value="2" selected>1:2:2</option>
               <option value="3">1:3:3</option>
@@ -1394,6 +1472,20 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
             </select>
             <span id="levainCalcRatioLabel" style="font-size:14px; font-weight:700; color:var(--ink);">1:2:2</span>
           </div>
+          <button type="button" class="calc-apply" id="levainCalcApplyBtn"><span class="calc-apply-ico"><svg width="30" height="30" viewBox="0 0 48 48"><defs>
+ <radialGradient id="tbi_starter_c_ap" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#EFC07A"/><stop offset=".55" stop-color="#B9772E"/><stop offset="1" stop-color="#6B3A12"/></radialGradient>
+ <linearGradient id="tbi_starter_b_ap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8D5B33"/><stop offset="1" stop-color="#4F2F17"/></linearGradient>
+ <linearGradient id="tbi_starter_v_ap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6B5B"/><stop offset="1" stop-color="#143A31"/></linearGradient>
+ <linearGradient id="tbi_starter_m_ap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7D6A0"/><stop offset=".5" stop-color="#C8863E"/><stop offset="1" stop-color="#7C4A1B"/></linearGradient>
+ <linearGradient id="tbi_starter_s_ap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBEFC8"/><stop offset="1" stop-color="#DDB75E"/></linearGradient>
+ <linearGradient id="tbi_starter_g_ap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E3F0EC" stop-opacity=".95"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#E3F0EC" stop-opacity=".9"/></linearGradient>
+ <filter id="tbi_starter_d_ap" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="43" rx="15" ry="2.6" fill="#3b2a14" opacity="0.24"/>
+  <rect x="11" y="6" width="26" height="7" rx="2.6" fill="url(#tbi_starter_m_ap)" stroke="#00000030" filter="url(#tbi_starter_d_ap)"/>
+  <path d="M13 13h22v1.6c4 1.4 6 4.6 6 9V37a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5V23.600c0-4.400 2-7.600 6-9Z" fill="url(#tbi_starter_g_ap)" stroke="#00000030" filter="url(#tbi_starter_d_ap)"/>
+  <path d="M7.600 26c3-1.800 5.400 1.400 8.400 0s5.400-1.800 8.400 0 5.400 1.400 8.400 0 5.200-1 8.200 0V37a5 5 0 0 1-5 5H12.600A5 5 0 0 1 7.600 37Z" fill="url(#tbi_starter_s_ap)" opacity=".97"/>
+  <circle cx="15" cy="33" r="2.200" fill="#fff" opacity=".7"/><circle cx="23" cy="37" r="1.500" fill="#fff" opacity=".75"/><circle cx="30" cy="31.500" r="2.500" fill="#fff" opacity=".65"/><circle cx="33.500" cy="38" r="1.200" fill="#fff" opacity=".75"/>
+  <rect x="7.600" y="27.600" width="32.800" height="1.800" fill="#C8863E" opacity=".85"/>
+  <path d="M11.500 18v18" stroke="#fff" stroke-width="2.400" stroke-linecap="round" opacity="0.5599999999999999"/></svg></span><span>Use these amounts for Levain</span></button>
         </div>
       </div>
     </div>
@@ -1443,10 +1535,9 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
       <p id="levainCalcTimeDesc" style="margin:6px 0 0; font-size:13px; color:var(--muted);">A moderate build with good flavor development.</p>
     </div>
 
-    <button type="button" class="pill solid" id="levainCalcApplyBtn" style="width:100%; box-sizing:border-box; justify-content:center;">Use these amounts for Levain</button>
 
     <button type="button" id="calculatorBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.62</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.68</p>
   </div>
 
   <!-- DDT CALCULATOR TAB -->
@@ -1493,7 +1584,7 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
     </div>
 
     <button type="button" id="ddtBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.62</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.68</p>
   </div>
 
   <!-- LOAF WEIGHT CALCULATOR TAB -->
@@ -1534,7 +1625,7 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
     </div>
 
     <button type="button" id="loafWeightBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.62</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.68</p>
   </div>
 
   <button type="button" id="editCornerBox" class="edit-corner" aria-label="Editing unlocked - tap to lock"><span class="unlock-edit"><span class="ue-pen">&#9999;&#65039;</span><span class="ue-word">EDIT</span></span><span class="unlock-hint">&#128275; Tap to lock</span></button>
@@ -1733,8 +1824,9 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
       if (!("wakeLock" in navigator)) return;
       try {
         wakeLock = await navigator.wakeLock.request("screen");
+        paintWake();
         wakeLock.addEventListener("release", () => {
-          wakeLock = null;
+          wakeLock = null; paintWake();
         });
       } catch (e) {
         // Screen Wake Lock isn't available (unsupported browser, insecure
@@ -1742,7 +1834,18 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
       }
     }
 
+    // v2.65: small sign by the Bake Clock — sun = screen stays on (alarms can ring)
+    function paintWake() {
+      const b = document.getElementById("wakeBadge"); if (!b) return;
+      const on = !!wakeLock;
+      if (!("wakeLock" in navigator)) { b.style.display = "none"; return; }
+      b.className = "wake-badge " + (on ? "on" : "off");
+      b.innerHTML = on ? "&#9728;&#65039; Screen stays on" : "&#127769; Tap: may sleep";
+    }
+    window.__wakeLockOn = () => !!wakeLock;
+    ["pointerdown", "touchend", "keydown"].forEach((ev) => document.addEventListener(ev, () => { if (!wakeLock) requestWakeLock(); }, { passive: true }));
     requestWakeLock();
+    setTimeout(paintWake, 0);
 
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible" && reacquireOnVisible && !wakeLock) {
@@ -2044,22 +2147,19 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
   }
 
   function applyLoafMultiplier(newMultiplier) {
+    // v2.63: scale the amounts currently in the boxes (keeps custom edits)
+    const ratio = newMultiplier / (loafMultiplier || 1);
     phases.forEach((p) => {
-      const def = PHASE_DEFS.find((d) => d.key === p.key);
-      if (!def) return;
       ["ingredients", "inclusions"].forEach((field) => {
-        if (!def[field]) return;
-        def[field].forEach((defItem) => {
-          if (!defItem.name || !defItem.qty) return;
-          const match = defItem.qty.match(/^([\d.]+)/);
+        (p[field] || []).forEach((item) => {
+          if (!item || !item.qty) return;
+          const match = String(item.qty).trim().match(/^([\d.]+)(.*)$/);
           if (!match) return;
           const baseNum = parseFloat(match[1]);
-          const unit = defItem.qty.slice(match[1].length) || "g";
-          const target = p[field] && p[field].find((it) => it.name.trim() === defItem.name.trim());
-          if (target) {
-            const newNum = Math.round(baseNum * newMultiplier * 10) / 10;
-            target.qty = (Number.isInteger(newNum) ? newNum : newNum.toFixed(1)) + unit;
-          }
+          if (isNaN(baseNum)) return;
+          const unit = match[2] || "g";
+          const newNum = Math.round(baseNum * ratio * 10) / 10;
+          item.qty = (Number.isInteger(newNum) ? newNum : newNum.toFixed(1)) + unit;
         });
       });
     });
@@ -2466,6 +2566,9 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
 
   function applySession(data) {
     if (!data || !data.phases) return;
+    // v2.64: one time, put the alarms back to 30 / 30 / 5 minutes (On)
+    let forceAlarms = false;
+    try { forceAlarms = !localStorage.getItem("sourdoughAlarmDefaults20261217"); if (forceAlarms) localStorage.setItem("sourdoughAlarmDefaults20261217", "1"); } catch (e) {}
     sessionStarted = !!data.sessionStarted;
     sessionStartedAt = typeof data.sessionStartedAt === "number" ? data.sessionStartedAt : null;
     foldsCompleted = !!data.foldsCompleted;
@@ -2480,6 +2583,7 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
     if (typeof data.foldsAlarmOn === "boolean") foldsAlarmOn = data.foldsAlarmOn;
     if (data.foldsAlarmMinutes !== undefined && data.foldsAlarmMinutes !== null && data.foldsAlarmMinutes !== "") foldsAlarmMinutes = data.foldsAlarmMinutes;
     foldsAlarmFiredFor = data.foldsAlarmFiredFor || null;
+    if (forceAlarms) { foldsAlarmOn = true; foldsAlarmMinutes = 30; window.__alarmsForced = true; }
     loafMultiplier = typeof data.loafMultiplier === "number" ? data.loafMultiplier : 1;
     foldLog = Array.isArray(data.foldLog) ? data.foldLog.map((f) => ({
       key: f.key,
@@ -2503,6 +2607,7 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
       p.timerStartedAt = typeof sp.timerStartedAt === "number" ? sp.timerStartedAt : null;
       if (typeof sp.alarmOn === "boolean") p.alarmOn = sp.alarmOn;
       if (sp.alarmMinutes !== undefined && sp.alarmMinutes !== null && sp.alarmMinutes !== "") p.alarmMinutes = sp.alarmMinutes;
+      if (forceAlarms) { const ad = { autolyse: 30, coveredBake: 5 }[p.key]; if (ad) { p.alarmOn = true; p.alarmMinutes = ad; } }
       p.alarmFiredFor = sp.alarmFiredFor || null;
       p.open = false;
       p.showDoneBanner = false;
@@ -2663,6 +2768,12 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
     } catch (e) {}
   }
   setInterval(checkPhaseAlarms, 1000);
+  window.__anyTimerRunning = function () {
+    try {
+      if (foldsTimerStartedAt && !foldsCompleted) return true;
+      return phases.some((p) => p.timerStartedAt && !p.completed);
+    } catch (e) { return false; }
+  };
 
   function render() { renderCore(); try { mixerAfterRender(); } catch (e) {} }
   function renderCore() {
@@ -5268,6 +5379,26 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
     });
     if (tempEl) tempEl.addEventListener("input", calc);
 
+
+  // v2.65: feeding-ratio list that opens in place (instead of the iPhone wheel)
+  (function ratioPicker() {
+    const sel = el("levainCalcRatioSelect"), btn = el("ratioPickBtn"), panel = el("ratioPickPanel"), txt = el("ratioPickText");
+    if (!sel || !btn || !panel) return;
+    const fmt = (t) => { const m = String(t).match(/^(\S+)(.*)$/); return m ? "<b>" + m[1] + "</b>" + (m[2] ? '<span class="ratio-sub">' + m[2] + "</span>" : "") : t; };
+    let shown = null;
+    function paint() { const o = sel.options[sel.selectedIndex]; const key = sel.value; if (key !== shown) { shown = key; txt.innerHTML = o ? fmt(o.textContent) : ""; } }
+    function build() {
+      panel.innerHTML = [...sel.options].map((o) => '<button type="button" class="ratio-opt' + (o.value === sel.value ? " sel" : "") + '" data-v="' + o.value + '">' + fmt(o.textContent) + "</button>").join("");
+    }
+    btn.addEventListener("click", (e) => { e.stopPropagation(); if (panel.style.display === "none") { build(); panel.style.display = "block"; } else panel.style.display = "none"; });
+    panel.addEventListener("click", (e) => {
+      const b = e.target.closest(".ratio-opt"); if (!b) return; e.stopPropagation();
+      sel.value = b.getAttribute("data-v"); sel.dispatchEvent(new Event("change", { bubbles: true }));
+      panel.style.display = "none"; paint();
+    });
+    document.addEventListener("click", (e) => { if (!e.target.closest("#ratioPickPanel") && !e.target.closest("#ratioPickBtn")) panel.style.display = "none"; });
+    paint(); setInterval(paint, 500);
+  })();
     if (ratioSelect) {
       ratioSelect.addEventListener("change", () => {
         const val = ratioSelect.value;
@@ -6989,6 +7120,7 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
 
   function resetSessionAfterRecap() {
     phases = makePhases();
+    foldsAlarmOn = true; foldsAlarmMinutes = 30;
     FOLD_GROUPS.forEach((g) => {
       foldState[g.key] = { count: 0, inclusions: [{ name: "", qty: "" }] };
     });
@@ -7056,6 +7188,7 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
     if (pendingResume.sessionStarted) {
       applySession(pendingResume);
       if (typeof updateYieldNote === "function") updateYieldNote();
+      try { if (window.__alarmsForced) snapshotSession(); } catch (e) {}
     }
     pendingResume = null;
   }
@@ -7474,6 +7607,19 @@ body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height
       setTimeout(reloadWhenIdle, 1500);
       return;
     }
+    // v2.65: while a phase timer is running and the screen is showing, don't
+    // reload (a reload lets the screen fall asleep and the alarm can't ring).
+    // Reload later: when no timer runs, or when the app is in the background.
+    try {
+      if (document.visibilityState === "visible" && typeof window.__anyTimerRunning === "function" && window.__anyTimerRunning()) {
+        if (!window.__reloadPending) {
+          window.__reloadPending = true;
+          document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") location.reload(); });
+        }
+        setTimeout(reloadWhenIdle, 20000);
+        return;
+      }
+    } catch (e) {}
     location.reload();
   }
 
@@ -8212,7 +8358,7 @@ async function actionCreatePdfBakeLog() {
       <button type="button" class="phase-row" id="settingsIosAlarmBtn" style="background:#E3EBCB; border-color:#C6D3A0;"><span class="phase-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="27" y="3" width="10" height="7" rx="2" fill="#C98A47"/><rect x="45" y="11" width="7" height="6" rx="2" fill="#C98A47" transform="rotate(40 48 14)"/><circle cx="32" cy="36" r="24" fill="#B3712F"/><circle cx="32" cy="36" r="20" fill="#FFF3DC"/><g stroke="#B3712F" stroke-width="2" stroke-linecap="round"><path d="M32 18v4M32 50v4M14 36h4M46 36h4"/></g><path d="M32 36V23" stroke="#5B4B7A" stroke-width="3" stroke-linecap="round"/><path d="M32 36l8 5" stroke="#E091C7" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="36" r="3" fill="#5B4B7A"/></svg></span><span class="serif p-name">iPhone Alarm<span class="s-sub">Rings even when the phone is asleep</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
       <button type="button" class="phase-row" id="settingsMixerBtn" style="background:#D8E4EA; border-color:#B2C8D4;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="smx_body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A7F88"/><stop offset=".55" stop-color="#4A4E56"/><stop offset="1" stop-color="#2A2C31"/></linearGradient><linearGradient id="smx_bowl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".45" stop-color="#F1F3F6"/><stop offset="1" stop-color="#7A808A"/></linearGradient><linearGradient id="smx_base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43464D"/><stop offset="1" stop-color="#1F2125"/></linearGradient><radialGradient id="smx_dough" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#EBCB8E"/></radialGradient><filter id="smx_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44.5" rx="17" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#smx_d)"> <rect x="7" y="37" width="34" height="7" rx="3" fill="url(#smx_base)" stroke="#00000030"/> <rect x="31" y="9" width="9" height="30" rx="3.5" fill="url(#smx_body)" stroke="#00000030"/> <rect x="12" y="7" width="28" height="9" rx="4.5" fill="url(#smx_body)" stroke="#00000030"/> <path d="M9 24h24l-2.2 12.5c-.3 1.6-1.6 2.5-3.2 2.5H14.4c-1.6 0-2.9-.9-3.2-2.5Z" fill="url(#smx_bowl)" stroke="#00000035"/></g><ellipse cx="21" cy="24.2" rx="12" ry="2.6" fill="#5E646E"/><ellipse cx="21" cy="24.6" rx="9.5" ry="2" fill="url(#smx_dough)"/><path d="M21 16v4.5c0 1.4 2.4 1.6 2.4 3s-2.4 1.6-2.4 3" fill="none" stroke="#C9CDD4" stroke-width="2" stroke-linecap="round"/><path d="M14 10.5h20" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".35"/><path d="M33.5 13v22" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".25"/><path d="M12.5 27.5l1.4 8" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></svg></span><span class="serif p-name">OONI Mixer Pro<span class="s-sub" id="settingsMixerSub">Shown on the Bake page</span></span><span class="warm-toggle on" id="settingsMixerToggle" style="width:84px; flex:none; pointer-events:none;"><span class="warm-ico">&#127838;</span><span class="warm-txt">On</span></span></button>
     </div>
-    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.62</p>
+    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.68</p>
   </div>
 </div>
 
@@ -8257,7 +8403,20 @@ async function actionCreatePdfBakeLog() {
     <div style="font-size:15px; color:var(--ink); line-height:1.5;">
       <p style="margin:0 0 10px; color:var(--muted);">A simple guide for this bake timer.</p>
       <div style="margin:0 0 10px; padding:10px 12px; border-radius:12px; background:var(--accent-bg, #F8E6F1); border:1px solid var(--line);">
-        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.62</p>
+        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.68</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">The <strong>+</strong> to add a line now sits inside the last box of each list (saves a row). Name and amount boxes are all the same height and lined up. Calculator number boxes are wider so numbers like 60.87 show in full.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.67</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Every page and window title is now centered. In windows, CLOSE stays small in the upper right corner.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.66</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Starter &amp; Levain Calculator is tighter: each setting on one row, less space between boxes. Your feeding ratios are renamed <strong>My Stiff Starter</strong>, <strong>My Stiff Starter #2</strong> and <strong>My Stiff Starter &middot; Cold</strong>, lined up in the list.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.65</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Starter &amp; Levain Calculator: the feeding ratios open as a list right on the page (ratios in bold), &ldquo;Use these amounts for Levain&rdquo; moved under the ratios, and the buttons now match the rest of the app.</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Alarms and sleep: next to the Bake Clock, &#9728;&#65039; <strong>Screen stays on</strong> means alarms can ring. &#127769; <strong>Tap: may sleep</strong> means the phone may sleep and stay silent &mdash; just tap anywhere. While a timer runs, changes from the other device wait instead of reloading the page. For an alarm with the phone locked, turn on Settings &rarr; iPhone Alarm.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.64</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Alarms set to: Autolyse 30 min, every Stretch &amp; Fold and Coil Fold 30 min, Covered Bake 5 min, all On. Every new bake starts with these.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.63</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Qty now keeps your own amounts: change the levain or any ingredient, tap + or &minus;, and your amounts are multiplied, not reset to the original recipe.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.62</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Fixed for good: with the phone and computer both open, they no longer keep reloading each other, so buttons and windows open normally.</p>
         <p style="margin:0 0 4px; font-weight:700;">v2.61</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Fixed: windows opening and closing in a flash. The safe sync was sending to the cloud over and over, making the other device reload every second.</p>
@@ -8268,7 +8427,7 @@ async function actionCreatePdfBakeLog() {
         <p style="margin:0 0 4px; font-weight:700;">v2.58</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Feeding ratios list cleaned up: the standard ratios (1:1:1, 1:2:2, 1:3:3&hellip;) no longer show a percentage.</p>
         <p style="margin:0 0 4px; font-weight:700;">v2.57</p>
-        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">New feeding ratio between your stiff starter and the cool-weather build: <strong>1:2.8:4.6 In between</strong> (25 starter &middot; 70 water &middot; 115 flour).</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">New feeding ratio between your stiff starter and the cool-weather build: <strong>1:2.8:4.6 My Stiff Starter #2</strong> (25 starter &middot; 70 water &middot; 115 flour).</p>
         <p style="margin:0 0 4px; font-weight:700;">v2.56</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Two of your own builds in the Starter &amp; Levain Calculator&rsquo;s feeding ratios: <strong>1:1.2:2 My stiff starter</strong> (50 starter &middot; 60 water &middot; 100 flour) and <strong>1:8:12 Cool weather, slower</strong> (10 &middot; 80 &middot; 120), listed as Starter:Water:Flour. The calculated amounts, bar and legend follow the same order.. They scale to any total weight.</p>
         <p style="margin:0 0 4px; font-weight:700;">v2.55</p>
@@ -8414,5 +8573,56 @@ async function actionCreatePdfBakeLog() {
   </div>
 </div>
 
+<script>
+// v2.68: show each list's "+" inside the right end of its last box (saves a row).
+// The original button stays in the page (hidden); the small one inside just presses it.
+(function tuckPlusButtons() {
+  const SEL = '[data-role="addIngredient"],[data-role="addInclusion"],[data-role="addFlour"],[id^="recipeAddIngredientBtn-"],[id^="recipeAddInclusionBtn-"],[id^="addInclusionBtn-"],#loafCalcAddBtn';
+  let busy = false, timer = null;
+  function lastInputFor(btn) {
+    if (btn.matches('[data-role="addFlour"]')) { const l = btn.parentElement.querySelectorAll('input[data-flour-idx]'); return l[l.length - 1]; }
+    let box = btn.previousElementSibling;
+    while (box && box.tagName !== "DIV") box = box.previousElementSibling;
+    if (!box) return null;
+    const l = box.querySelectorAll(".ingredient-name, input[type=text]:not(.ingredient-qty)");
+    return l[l.length - 1] || null;
+  }
+  function run() {
+    busy = true;
+    try {
+      const keep = new Set();
+      document.querySelectorAll(SEL).forEach((btn) => {
+        const inp = lastInputFor(btn);
+        if (!inp) { btn.classList.remove("plus-tucked"); return; }
+        let wrap = inp.parentElement;
+        if (!wrap.classList.contains("plus-wrap")) {
+          wrap = document.createElement("span"); wrap.className = "plus-wrap";
+          inp.parentElement.insertBefore(wrap, inp); wrap.appendChild(inp);
+        }
+        let proxy = wrap.querySelector(".plus-in");
+        if (!proxy) {
+          proxy = document.createElement("button"); proxy.type = "button";
+          proxy.className = "stepper-btn plus-in"; proxy.innerHTML = "&#43;"; proxy.title = btn.title || "Add";
+          wrap.appendChild(proxy);
+        }
+        proxy.__target = btn;
+        proxy.onclick = (e) => { e.preventDefault(); e.stopPropagation(); const t = proxy.__target; if (t) t.click(); setTimeout(() => { const n = lastInputFor(t); if (n) n.focus(); }, 60); };
+        keep.add(proxy);
+        btn.classList.add("plus-tucked");
+      });
+      document.querySelectorAll(".plus-in").forEach((p) => {
+        if (keep.has(p)) return;
+        const wrap = p.parentElement; p.remove();
+        const inp = wrap && wrap.querySelector("input, textarea");
+        if (wrap && wrap.classList.contains("plus-wrap") && inp) { wrap.parentElement.insertBefore(inp, wrap); wrap.remove(); }
+      });
+    } catch (e) {}
+    busy = false;
+  }
+  const obs = new MutationObserver(() => { if (busy) return; clearTimeout(timer); timer = setTimeout(run, 30); });
+  obs.observe(document.body, { childList: true, subtree: true });
+  setTimeout(run, 300);
+})();
+</script>
 </body>
 </html>
