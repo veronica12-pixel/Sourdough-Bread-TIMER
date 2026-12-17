@@ -670,8 +670,8 @@
   nav.tabbar {
     position: fixed; left: 50%; transform: translateX(-50%); bottom: 0;
     width: 100%; max-width: 420px;
-    padding: 8px 4px calc(2px + env(safe-area-inset-bottom));
-    background: linear-gradient(180deg, rgba(246,230,196,0) 0%, rgba(246,230,196,0.88) 38%, rgba(246,230,196,0.94) 100%); border-top: none;
+    padding: 8px 4px calc(6px + env(safe-area-inset-bottom));
+    background: #F6E6C4; border-top: 1px solid #E4CFA3; box-shadow: 0 -4px 12px rgba(110,80,40,0.12);
     display: flex; justify-content: space-between; gap: 2px;
     z-index: 30; box-sizing: border-box;
     overflow-x: auto;
@@ -1148,6 +1148,23 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
 
 .mixer-hand-btn { width: 100%; justify-content: flex-start !important; white-space: nowrap; text-align: left; font-size: 15px !important; padding: 8px 14px 8px 8px !important; }
 .mixer-hand-btn .pill-ico { width: 28px; height: 28px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,.6); font-size: 16px; margin-right: 4px; }
+
+/* v2.53 mixer step text wraps onto as many lines as needed */
+.mixer-row textarea.mx-name { resize: none; overflow: hidden; min-height: 32px; line-height: 1.35; padding-top: 6px !important; padding-bottom: 6px !important; font-family: inherit; white-space: pre-wrap; word-break: break-word; display: block; }
+.mx-line1 { align-items: flex-start !important; }
+.mx-line1 .mx-num { margin-top: 5px; }
+
+/* v2.53 mixer: one "Add step" button that opens Add / Remove last / Reset */
+#mixerPanel .mixer-tools { flex-direction: column; align-items: stretch; gap: 8px; }
+#mixerPanel .mixer-tools .pill { width: 100%; justify-content: flex-start; font-size: 15px; padding: 8px 14px 8px 8px; gap: 8px; white-space: nowrap; }
+#mixerPanel .pill-ico { width: 28px; height: 28px; border-radius: 9px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; background: rgba(255,255,255,.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(60,40,20,.18); }
+#mixerPanel .mx-caret { margin-left: auto; font-size: 13px; opacity: .7; }
+#mixerPanel .mx-menu { display: flex; flex-direction: column; gap: 6px; padding-left: 18px; }
+#mixerPanel .mx-menu .pill { font-size: 14px; padding: 6px 12px 6px 6px; }
+#mixerPanel .mx-menu .pill-ico { width: 24px; height: 24px; font-size: 15px; }
+
+/* v2.59 solid bottom bar (not see-through); the solid color also fills the screen edges on wider screens */
+body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: calc(101px + env(safe-area-inset-bottom) + 6px); background: #F6E6C4; border-top: 1px solid #E4CFA3; z-index: 29; pointer-events: none; }
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -1266,7 +1283,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
 
     <div style="height:1px; background:var(--line); margin:8px 4px 0;"></div>
 
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.51</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.60</p>
   </div>
 
   <!-- RECIPE TAB -->
@@ -1294,7 +1311,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
       <textarea id="recipeNotesInput" placeholder="Anything you want to remember about this recipe&hellip;" style="width:100%; box-sizing:border-box; height:120px; max-height:220px; overflow-y:auto; resize:vertical; border-radius:12px; border:1px solid var(--line-strong); padding:10px 12px; font-size:15px; font-family:inherit; color:var(--ink); line-height:1.4;"></textarea>
     </div>
     <button type="button" id="recipeBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.51</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.60</p>
   </div>
 
   <!-- TESTIMONIALS TAB -->
@@ -1316,7 +1333,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
       </label>
     </div>
     <button type="button" id="testimonialsBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.51</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.60</p>
   </div>
 
   <!-- CALCULATOR TAB -->
@@ -1361,16 +1378,19 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
         </div>
 
         <div>
-          <label style="font-size:13px; font-weight:700; color:var(--ink);">Common Feeding Ratios (Starter:Flour:Water)</label>
+          <label style="font-size:13px; font-weight:700; color:var(--ink);">Common Feeding Ratios (Starter:Water:Flour)</label>
           <div style="display:flex; align-items:center; gap:10px; margin-top:6px; flex-wrap:wrap;">
             <select id="levainCalcRatioSelect" style="border-radius:10px; border:1px solid var(--line-strong); padding:8px 10px; font-size:15px; font-family:inherit; color:var(--ink); background:var(--card);">
               <option value="custom">Custom</option>
-              <option value="1">1:1:1 (100%)</option>
-              <option value="2" selected>1:2:2 (50%)</option>
-              <option value="3">1:3:3 (33%)</option>
-              <option value="4">1:4:4 (25%)</option>
-              <option value="5">1:5:5 (20%)</option>
-              <option value="10">1:10:10 (10%)</option>
+              <option value="stiff">1:1.2:2 My stiff starter (50 · 60 · 100)</option>
+              <option value="medium">1:2.8:4.6 In between (25 · 70 · 115)</option>
+              <option value="cool">1:8:12 Cool weather, slower (10 · 80 · 120)</option>
+              <option value="1">1:1:1</option>
+              <option value="2" selected>1:2:2</option>
+              <option value="3">1:3:3</option>
+              <option value="4">1:4:4</option>
+              <option value="5">1:5:5</option>
+              <option value="10">1:10:10</option>
             </select>
             <span id="levainCalcRatioLabel" style="font-size:14px; font-weight:700; color:var(--ink);">1:2:2</span>
           </div>
@@ -1386,24 +1406,24 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
           <p id="levainCalcStarterOut" style="margin:4px 0 0; font-size:20px; font-weight:700; color:var(--ink);">0g</p>
         </div>
         <div style="flex:1; background:var(--accent-tint); border-radius:12px; padding:12px; text-align:center;">
-          <p style="margin:0; font-size:11px; letter-spacing:0.05em; text-transform:uppercase; color:var(--muted);">Flour</p>
-          <p id="levainCalcFlourOut" style="margin:4px 0 0; font-size:20px; font-weight:700; color:var(--ink);">0g</p>
-        </div>
-        <div style="flex:1; background:var(--accent-tint); border-radius:12px; padding:12px; text-align:center;">
           <p style="margin:0; font-size:11px; letter-spacing:0.05em; text-transform:uppercase; color:var(--muted);">Water</p>
           <p id="levainCalcWaterOut" style="margin:4px 0 0; font-size:20px; font-weight:700; color:var(--ink);">0g</p>
+        </div>
+        <div style="flex:1; background:var(--accent-tint); border-radius:12px; padding:12px; text-align:center;">
+          <p style="margin:0; font-size:11px; letter-spacing:0.05em; text-transform:uppercase; color:var(--muted);">Flour</p>
+          <p id="levainCalcFlourOut" style="margin:4px 0 0; font-size:20px; font-weight:700; color:var(--ink);">0g</p>
         </div>
       </div>
 
       <div style="display:flex; height:14px; border-radius:999px; overflow:hidden; margin-top:14px; box-shadow: inset 0 0 0 1px rgba(59,47,34,0.1);">
         <div id="levainCalcBarStarter" style="background:#3B2F22;"></div>
-        <div id="levainCalcBarFlour" style="background:#E0AA6B;"></div>
         <div id="levainCalcBarWater" style="background:#7CA8C7;"></div>
+        <div id="levainCalcBarFlour" style="background:#E0AA6B;"></div>
       </div>
       <div style="display:flex; gap:14px; justify-content:center; margin-top:8px; font-size:12px; color:var(--muted);">
         <span><span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#3B2F22; margin-right:4px;"></span>Starter</span>
-        <span><span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#E0AA6B; margin-right:4px;"></span>Flour</span>
         <span><span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#7CA8C7; margin-right:4px;"></span>Water</span>
+        <span><span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#E0AA6B; margin-right:4px;"></span>Flour</span>
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; background:var(--ink); color:#FBF3E9; border-radius:12px; padding:12px 16px; margin-top:14px; font-weight:700;">
@@ -1426,7 +1446,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     <button type="button" class="pill solid" id="levainCalcApplyBtn" style="width:100%; box-sizing:border-box; justify-content:center;">Use these amounts for Levain</button>
 
     <button type="button" id="calculatorBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.51</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.60</p>
   </div>
 
   <!-- DDT CALCULATOR TAB -->
@@ -1473,7 +1493,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     </div>
 
     <button type="button" id="ddtBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.51</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.60</p>
   </div>
 
   <!-- LOAF WEIGHT CALCULATOR TAB -->
@@ -1514,7 +1534,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     </div>
 
     <button type="button" id="loafWeightBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.51</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.60</p>
   </div>
 
   <button type="button" id="editCornerBox" class="edit-corner" aria-label="Editing unlocked - tap to lock"><span class="unlock-edit"><span class="ue-pen">&#9999;&#65039;</span><span class="ue-word">EDIT</span></span><span class="unlock-hint">&#128275; Tap to lock</span></button>
@@ -1857,7 +1877,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
         { key: "finalProofPH", label: "PH", value: "", placeholder: "e.g. 4.0", logLabel: "PH" },
       ] },
     { key: "scoreTimer", label: "Start baking and Score after", icon: "&#128293;", defaultMinutes: 5 },
-    { key: "coveredBake", label: "Covered Bake", icon: "&#128293;", defaultMinutes: 35, hasDone: true, fields: [
+    { key: "coveredBake", label: "Covered Bake", icon: "&#128293;", defaultMinutes: 35, hasDone: true, alarmMinutes: 5, alarmOn: true, fields: [
         { key: "temperature", label: "Temperature", value: "", placeholder: "\u00b0F" },
       ] },
     { key: "uncoveredBake", label: "Uncovered Bake", icon: "&#127859;", defaultMinutes: 5, hasDone: true, hasSkip: true, fields: [
@@ -2246,12 +2266,13 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     ov.className = "phase-done-overlay";
     var safeTitle = String(title || "Time's up").replace(/</g, "&lt;");
     var hint = opts.hint ? opts.hint : opts.keepOpen
-      ? (opts.phaseKey === "autolyse" ? "Tap anywhere to dismiss<br>then Mark Done when you\u2019re ready" : "Tap the Bread to dismiss — close Folds when you are ready")
+      ? (opts.phaseKey && opts.phaseKey !== "folds" ? "Tap anywhere to dismiss<br>then Mark Done when you\u2019re ready" : "Tap the Bread to dismiss — close Folds when you are ready")
       : "Tap the Bread to close";
     var icoHtml = '<div class="done-bread">&#127838;</div>';
     try {
-      if (opts.phaseKey && typeof PHASE_ICONS_3D !== "undefined" && PHASE_ICONS_3D[opts.phaseKey]) {
-        icoHtml = '<div class="done-ico3d">' + (typeof svgInstance === "function" ? svgInstance(PHASE_ICONS_3D[opts.phaseKey]) : PHASE_ICONS_3D[opts.phaseKey]) + '</div>';
+      const icoKey = opts.phaseKey && typeof PHASE_ICONS_3D !== "undefined" ? (PHASE_ICONS_3D[opts.phaseKey] ? opts.phaseKey : (/bake/i.test(opts.phaseKey) && PHASE_ICONS_3D.bake ? "bake" : null)) : null;
+      if (icoKey) {
+        icoHtml = '<div class="done-ico3d">' + (typeof svgInstance === "function" ? svgInstance(PHASE_ICONS_3D[icoKey]) : PHASE_ICONS_3D[icoKey]) + '</div>';
       }
     } catch (e) {}
     ov.innerHTML = icoHtml +
@@ -2314,27 +2335,36 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
   ["touchend", "click", "keydown"].forEach((evName) => document.addEventListener(evName, primeAudioOnTap, true));
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && sharedAudioCtx && sharedAudioCtx.state !== "running") sharedAudioCtx.resume().catch(() => {}); });
 
+  // Alarm jingle "B · Marimba": a warm wooden C–E–G–C climb, played twice (~3 s).
+  const MARIMBA_BOOST = 1.63;
+  function playMarimba(ctx, start) {
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    // Full volume: a compressor makes it loud and full, then the level is raised to just below the maximum.
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -24; comp.knee.value = 6; comp.ratio.value = 8; comp.attack.value = 0.002; comp.release.value = 0.25;
+    const boost = ctx.createGain(); boost.gain.value = MARIMBA_BOOST;
+    const master = ctx.createGain(); master.gain.value = 1.0;
+    master.connect(comp); comp.connect(boost); boost.connect(ctx.destination);
+    [0, 1.4].forEach((rep) => {
+      notes.forEach((f, i) => {
+        const t0 = start + rep + i * 0.16;
+        [[1, 1, 7], [4, 0.35, 25], [10, 0.08, 37]].forEach(([mult, amp, decay]) => {
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = "sine"; osc.frequency.value = f * mult;
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(amp, t0 + 0.004);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + Math.min(0.7, 5 / decay));
+          osc.connect(g); g.connect(master);
+          osc.start(t0); osc.stop(t0 + 0.75);
+        });
+      });
+    });
+  }
+  window.__sdPlayMarimba = playMarimba;
   function playChime() {
     try {
       const ctx = getSharedAudioCtx(); if (!ctx) return;
-      const notes = [660, 880, 990];
-      const repeats = 3;
-      for (let r = 0; r < repeats; r++) {
-        notes.forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.value = freq;
-          const t0 = ctx.currentTime + r * 0.85 + i * 0.22;
-          gain.gain.setValueAtTime(0.0001, t0);
-          gain.gain.exponentialRampToValueAtTime(0.65, t0 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.35);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(t0);
-          osc.stop(t0 + 0.4);
-        });
-      }
+      playMarimba(ctx, ctx.currentTime + 0.02);
     } catch (e) {}
   }
 
@@ -2651,8 +2681,19 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     }).map((p) => {
       let rowCls = "phase-row";
       let nameCls = "p-name" + (p.completed ? " done" : "");
-      let mixerColor = null;
-      if (p.key === "bulk" && !mixerHidden()) { mixerColor = RAINBOW_PALETTE[colorIdx % RAINBOW_PALETTE.length]; colorIdx++; }
+      let mixerRowHtml = "";
+      if (p.key === "bulk" && !mixerHidden()) {
+        // OONI Mixer Pro sits right after Autolyse; crossed out once Bulk Fermentation starts.
+        const mc = RAINBOW_PALETTE[colorIdx % RAINBOW_PALETTE.length];
+        colorIdx++;
+        const bulkStarted = !!(p.startTime || p.timerStartedAt || p.completed);
+        mixerRowHtml = `<button class="phase-row" id="mixerToggleRow" type="button" style="background:${mc.bg}; border-color:${mc.border};">
+          ${phaseIco("mixer")}<span class="serif p-name${bulkStarted ? " done" : ""}">OONI Mixer Pro</span>
+          ${bulkStarted ? `<span class="check" style="color:${mc.ink};">&#9829;</span>` : ""}
+          <span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:16px;">&#127838;</span>
+        </button>
+        <div class="card tinted" id="mixerPanel" style="display:none; --tint-bg:${mc.bg}; --tint-border:${mc.border}; --tb1:${mc.b1}; --tb2:${mc.b2}; --tink:${mc.tink}; --tedge:${mc.tedge};"></div>`;
+      }
       const color = RAINBOW_PALETTE[colorIdx % RAINBOW_PALETTE.length];
       colorIdx++;
       let tag = p.completed
@@ -2666,15 +2707,6 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
       }
       const colorStyle = `style="background:${color.bg}; border-color:${color.border};"`;
       const rowLabel = p.label;
-      let mixerRowHtml = "";
-      if (p.key === "bulk" && mixerColor) {
-        const mc = mixerColor;
-        mixerRowHtml = `<button class="phase-row" id="mixerToggleRow" type="button" style="background:${mc.bg}; border-color:${mc.border};">
-          ${phaseIco("mixer")}<span class="serif p-name">OONI Mixer Pro</span>
-          <span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:16px;">&#127838;</span>
-        </button>
-        <div class="card tinted" id="mixerPanel" style="display:none; --tint-bg:${mc.bg}; --tint-border:${mc.border}; --tb1:${mc.b1}; --tb2:${mc.b2}; --tink:${mc.tink}; --tedge:${mc.tedge};"></div>`;
-      }
       let rowHtml = mixerRowHtml + `<button class="${rowCls}" data-key="${p.key}" ${colorStyle}>
         ${phaseIco(p.key)}<span class="serif ${nameCls}">${rowLabel}</span>
         ${durationBadge}
@@ -3425,6 +3457,25 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
           }
         } else {
           p.timerStartedAt = Date.now();
+          // Restarting after a Stop (phase not done): erase the End time and keep
+          // counting from the original Start time instead of starting over.
+          const resuming = !p.completed && !!p.endTime && !!p.startTime;
+          if (resuming) {
+            let d0 = timeStringToDate(p.startTime, new Date());
+            if (d0 && d0.getTime() > Date.now()) d0 = new Date(d0.getTime() - 24 * 3600000);
+            if (d0 && Date.now() - d0.getTime() < 24 * 3600000) p.timerStartedAt = d0.getTime();
+            p.endTime = "";
+            p.endTimeAutoFilled = false;
+            const eIn = panel.querySelector('[data-role="endTimeInput"]');
+            if (eIn) eIn.value = "";
+          }
+          if (p.key === "bulkRise" && !resuming) {
+            // Final Proof follows the last fold: start its clock from that fold's end.
+            const lf = getLatestFoldEndTime();
+            let d = lf ? timeStringToDate(lf, new Date()) : null;
+            if (d && d.getTime() > Date.now()) d = new Date(d.getTime() - 24 * 3600000);
+            if (d && Date.now() - d.getTime() < 12 * 3600000) p.timerStartedAt = d.getTime();
+          }
           maybeStartIphoneTimer(p);
           {
             // Show the start time right away in the Start time box.
@@ -5221,6 +5272,17 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
       ratioSelect.addEventListener("change", () => {
         const val = ratioSelect.value;
         if (val === "custom") { if (ratioLabel) ratioLabel.textContent = "Custom"; return; }
+        // Her own builds in grams, shown as Starter : Water : Flour (any total; they scale).
+        const MY_BUILDS = { stiff: { s: 50, f: 100, w: 60, label: "1:1.2:2" }, medium: { s: 25, f: 115, w: 70, label: "1:2.8:4.6" }, cool: { s: 10, f: 120, w: 80, label: "1:8:12" } };
+        if (MY_BUILDS[val]) {
+          const b = MY_BUILDS[val];
+          hydrationEl.value = String(Math.round((b.w / b.f) * 10000) / 100);
+          inoculationEl.value = String(Math.round((b.s / b.f) * 10000) / 100);
+          if (!(parseFloat(weightEl.value) > 0)) weightEl.value = String(b.s + b.f + b.w);
+          if (ratioLabel) ratioLabel.textContent = b.label;
+          calc();
+          return;
+        }
         const ratio = parseFloat(val);
         hydrationEl.value = "100";
         inoculationEl.value = String(Math.round(100 / ratio));
@@ -5879,6 +5941,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
         const filtered = getBakeLog().filter((r) => r.id !== id);
         try {
           localStorage.setItem("sourdoughBakeLog", JSON.stringify(filtered));
+          localStorage.setItem(BAKE_DELETED_KEY, mergeDeleted(localStorage.getItem(BAKE_DELETED_KEY), [String(id)]));
         } catch (e) {}
         if (bakeLogEditingId === id) bakeLogEditingId = null;
         if (bakeLogExpandedIds) bakeLogExpandedIds.delete(id);
@@ -6266,7 +6329,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     { name: "Mix", speed: 40, mins: 6 },
     { name: "No windowpane? Mix again", speed: 45, mins: 2 },
   ];
-  let mixerOpen = false, mixerAlarmLoop = null;
+  let mixerOpen = false, mixerAlarmLoop = null, mixerMenuOpen = false;
   function mixerHidden() { try { return localStorage.getItem("sdMixerHidden") === "1"; } catch (e) { return false; } }
   function mixerSetHidden(h) { try { if (h) localStorage.setItem("sdMixerHidden", "1"); else localStorage.removeItem("sdMixerHidden"); } catch (e) {} }
   function mixerSteps() {
@@ -6290,33 +6353,41 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
       <div class="ingredients-box mixer-box">
         ${steps.map((st, i) => `
         <div class="mixer-row" data-mix-idx="${i}">
-          <div class="mx-line1"><span class="mx-num">${i + 1}</span><input class="field-input mx-name" type="text" data-mx="name" value="${esc(st.name)}" placeholder="What to do" /></div>
+          <div class="mx-line1"><span class="mx-num">${i + 1}</span><textarea class="field-input mx-name" data-mx="name" rows="1" placeholder="What to do">${esc(st.name)}</textarea></div>
           <div class="mx-line2">
             <label>Speed</label><div class="mx-unit"><input class="field-input" type="text" inputmode="numeric" data-mx="speed" value="${esc(st.speed)}" /><span>%</span></div>
             <label>Min</label><input class="field-input mx-min" type="text" inputmode="decimal" data-mx="mins" value="${esc(st.mins)}" />
           </div>
         </div>`).join("")}
         <div class="mixer-tools">
-          <button class="stepper-btn" type="button" id="mixerAddBtn" title="Add a step">&#43;</button>
-          ${steps.length > 1 ? `<button type="button" class="close-word" id="mixerRemoveBtn">REMOVE LAST STEP</button>` : ""}
-          <button type="button" class="close-word" id="mixerResetBtn">RESET TO BASIC</button>
+          <button type="button" class="pill mx-add" id="mixerMenuBtn"><span class="pill-ico">&#43;</span>Add step<span class="mx-caret">${mixerMenuOpen ? "&#9652;" : "&#9662;"}</span></button>
+          ${mixerMenuOpen ? `
+          <div class="mx-menu">
+            <button type="button" class="pill" id="mixerAddBtn"><span class="pill-ico">&#43;</span>Add a step</button>
+            ${steps.length > 1 ? `<button type="button" class="pill" id="mixerRemoveBtn"><span class="pill-ico">&minus;</span>Remove last step</button>` : ""}
+            <button type="button" class="pill" id="mixerResetBtn"><span class="pill-ico">&#8634;</span>Reset to basic</button>
+          </div>` : ""}
         </div>
       </div>
       <p class="phase-sub" style="margin:0;">Your mixing steps with speed and minutes. Change any of them; they&rsquo;re saved for next time.</p>`;
+    const growMx = (t) => { t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; };
+    panel.querySelectorAll("textarea.mx-name").forEach((t) => { growMx(t); t.addEventListener("input", () => growMx(t)); });
     panel.querySelectorAll("[data-mx]").forEach((inp) => inp.addEventListener("input", () => {
       const row = inp.closest("[data-mix-idx]"); const i = +row.getAttribute("data-mix-idx");
       const s2 = mixerSteps(); const k = inp.getAttribute("data-mx");
       s2[i][k] = k === "name" ? inp.value : inp.value.replace(",", ".");
       mixerSave(s2);
     }));
+    const menuBtn = panel.querySelector("#mixerMenuBtn");
+    if (menuBtn) menuBtn.addEventListener("click", (e) => { e.preventDefault(); mixerMenuOpen = !mixerMenuOpen; renderMixerPanel(); });
     const add = panel.querySelector("#mixerAddBtn");
-    if (add) add.addEventListener("click", (e) => { e.preventDefault(); const s2 = mixerSteps(); s2.push({ name: "", speed: 40, mins: 1 }); mixerSave(s2); renderMixerPanel(); });
+    if (add) add.addEventListener("click", (e) => { e.preventDefault(); const s2 = mixerSteps(); s2.push({ name: "", speed: 40, mins: 1 }); mixerSave(s2); mixerMenuOpen = false; renderMixerPanel(); });
     const rem = panel.querySelector("#mixerRemoveBtn");
-    if (rem) rem.addEventListener("click", (e) => { e.preventDefault(); const s2 = mixerSteps(); if (s2.length > 1) s2.pop(); mixerSave(s2); renderMixerPanel(); });
+    if (rem) rem.addEventListener("click", (e) => { e.preventDefault(); const s2 = mixerSteps(); if (s2.length > 1) s2.pop(); mixerSave(s2); mixerMenuOpen = false; renderMixerPanel(); });
     const hand = panel.querySelector("#mixerHandBtn");
     if (hand) hand.addEventListener("click", (e) => { e.preventDefault(); mixerSetHidden(true); mixerOpen = false; render(); mixerPaintSetting(); });
     const rst = panel.querySelector("#mixerResetBtn");
-    if (rst) rst.addEventListener("click", (e) => { e.preventDefault(); mixerSave(MIXER_DEFAULT.map((x) => ({ ...x }))); renderMixerPanel(); });
+    if (rst) rst.addEventListener("click", (e) => { e.preventDefault(); mixerSave(MIXER_DEFAULT.map((x) => ({ ...x }))); mixerMenuOpen = false; renderMixerPanel(); });
   }
   function mixerStart(i) {
     const st = mixerSteps()[i]; if (!st) return;
@@ -7070,6 +7141,55 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     try { render(); } catch (e) {}
   })();
 
+  // ONE-TIME FIX (Dec 16, 2026): on the Dec 12 bake, Final Proof's start was set
+  // when its timer was tapped (19:23) instead of at the last fold's end. Set it to
+  // the last fold's end time — read from that bake's own fold log — and redo its
+  // duration. Runs once per device; touches only Final Proof of that one bake.
+  (function oneTimeFinalProofFix20261216() {
+    const FLAG = "sourdoughFixFinalProof20261216";
+    try { if (localStorage.getItem(FLAG)) return; localStorage.setItem(FLAG, "1"); } catch (e) { return; }
+    const toMin = (t) => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(t || "").trim()); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+    // a) saved in the Bake Log
+    try {
+      const log = getBakeLog(); let changed = false;
+      log.forEach((r) => {
+        const d = new Date(r.date);
+        const isThatBake = d.getFullYear() === 2026 && d.getMonth() === 11 && (d.getDate() === 12 || d.getDate() === 13);
+        if (!isThatBake || !r.folds || !Array.isArray(r.folds.log) || !r.folds.log.length || !Array.isArray(r.phases)) return;
+        let lastEnd = null, lastEndMin = -1;
+        r.folds.log.forEach((f) => { const m = /to\s+(\d{1,2}:\d{2})/.exec(f.time || ""); if (m) { const v = toMin(m[1]); if (v !== null && v >= lastEndMin) { lastEndMin = v; lastEnd = m[1].padStart(5, "0"); } } });
+        const fp = r.phases.find((ph) => ph.label === "Final Proof");
+        if (!lastEnd || !fp || !fp.note) return;
+        const m = /\((\d{1,2}:\d{2})\s*[\u2013-]\s*(\d{1,2}:\d{2})\)/.exec(fp.note);
+        if (!m || m[1].padStart(5, "0") === lastEnd) return;
+        const secs = durationBetweenTimes(lastEnd, m[2].padStart(5, "0"));
+        if (secs === null || secs <= 0) return;
+        fp.note = formatDurationWords(secs) + " (" + lastEnd + " \u2013 " + m[2].padStart(5, "0") + ")";
+        fp.elapsedSeconds = secs;
+        changed = true;
+      });
+      if (changed) localStorage.setItem("sourdoughBakeLog", JSON.stringify(log));
+    } catch (e) {}
+    // b) still open as the current bake
+    try {
+      const bulkRise = phases.find((ph) => ph.key === "bulkRise");
+      const lf = getLatestFoldEndTime();
+      if (!bulkRise || !lf || !foldLog.length) return;
+      const lastFoldDate = foldLog.reduce((a, b) => (b.endTime > a.endTime ? b : a)).endTime;
+      const ld = new Date(lastFoldDate);
+      if (!(ld.getFullYear() === 2026 && ld.getMonth() === 11 && (ld.getDate() === 12 || ld.getDate() === 13))) return;
+      if (bulkRise.startTime === lf) return;
+      bulkRise.startTime = lf;
+      if (bulkRise.timerStartedAt) bulkRise.timerStartedAt = ld.getTime();
+      if (bulkRise.completed && bulkRise.endTime) {
+        const secs = durationBetweenTimes(lf, bulkRise.endTime);
+        if (secs !== null && secs > 0) bulkRise.doneNote = formatDurationWords(secs) + " (" + formatTimeInputDisplay(lf) + " \u2013 " + formatTimeInputDisplay(bulkRise.endTime) + ")";
+      }
+      snapshotSession();
+      try { render(); } catch (e) {}
+    } catch (e) {}
+  })();
+
   // Export / import recipes
   const exportBtn = el("exportRecipesBtn");
   const importBtn = el("importRecipesBtn");
@@ -7181,6 +7301,26 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     if (!syncRef || syncApplyingRemote) return;
     clearTimeout(syncPushTimer);
     syncPushTimer = setTimeout(() => {
+      Promise.all([
+        syncRef.child("localStorage/sourdoughBakeLog").once("value").then((x) => x.val()).catch(() => null),
+        syncRef.child("localStorage/" + BAKE_DELETED_KEY).once("value").then((x) => x.val()).catch(() => null),
+      ]).then(([cloudLog, cloudDeleted]) => {
+        try {
+          const del = mergeDeleted(localStorage.getItem(BAKE_DELETED_KEY), cloudDeleted);
+          localStorage.setItem(BAKE_DELETED_KEY, del);
+          const before = bakeLogSignature(localStorage.getItem("sourdoughBakeLog"));
+          const merged = mergeBakeLogs(localStorage.getItem("sourdoughBakeLog"), cloudLog, del);
+          localStorage.setItem("sourdoughBakeLog", merged);
+          const gotNew = bakeLogSignature(merged) !== before;
+          const dropped = dropStaleSession();
+          if (gotNew || dropped) setTimeout(reloadWhenIdle, 1200);
+        } catch (e) {}
+        syncPushMerged();
+      });
+    }, 800);
+  }
+  function syncPushMerged() {
+    {
       const data = getAllAppData();
       const updatedAt = Date.now();
       // Record this as "already applied" BEFORE sending it, so that when Firebase
@@ -7195,7 +7335,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
         console.error("Sync push failed", err);
         syncSetStatus("offline");
       });
-    }, 800);
+    }
   }
 
   // Photos live in each device's own IndexedDB (see photo storage above),
@@ -7354,6 +7494,45 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
     return JSON.stringify(deduped);
   }
 
+
+  // ===== Safe sync (v2.54): never lose a bake =====
+  // The Bake Log is COMBINED across devices (every bake kept, by its id) instead
+  // of one device's copy replacing the other's. Deleted bakes are remembered in
+  // "sourdoughBakeLogDeleted" so a delete still sticks. A bake that was finished
+  // and saved on one device closes the same bake still running on another.
+  const BAKE_DELETED_KEY = "sourdoughBakeLogDeleted";
+  function parseList(raw) { try { const v = typeof raw === "string" ? JSON.parse(raw) : raw; return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function mergeDeleted(aRaw, bRaw) {
+    const set = new Set([...parseList(aRaw), ...parseList(bRaw)].map(String));
+    return JSON.stringify([...set]);
+  }
+  // preferFirst: which side wins when the same bake exists on both (an edit).
+  function mergeBakeLogs(firstRaw, secondRaw, deletedRaw) {
+    const deleted = new Set(parseList(deletedRaw).map(String));
+    const byId = new Map();
+    [...parseList(secondRaw), ...parseList(firstRaw)].forEach((r) => {
+      if (!r || r.id === undefined || r.id === null) return;
+      const k = String(r.id);
+      if (deleted.has(k)) return;
+      byId.set(k, r); // first list is applied last, so it wins on the same id
+    });
+    const out = [...byId.values()];
+    out.sort((a, b) => (new Date(b.date).getTime() || 0) - (new Date(a.date).getTime() || 0));
+    return JSON.stringify(out);
+  }
+  // A running bake is stale if a bake was saved after it started (on any device).
+  function dropStaleSession() {
+    try {
+      const raw = localStorage.getItem(SESSION_KEY); if (!raw) return false;
+      const sess = JSON.parse(raw); const started = sess && sess.sessionStartedAt;
+      if (!started) return false;
+      const newest = parseList(localStorage.getItem("sourdoughBakeLog")).reduce((m, r) => Math.max(m, new Date(r.date).getTime() || 0), 0);
+      if (newest > started) { localStorage.removeItem(SESSION_KEY); return true; }
+    } catch (e) {}
+    return false;
+  }
+  function bakeLogSignature(raw) { return parseList(raw).map((r) => String(r.id)).sort().join(","); }
+
   function initFirebaseSync() {
     if (typeof firebase === "undefined") {
       syncSetStatus("offline");
@@ -7374,6 +7553,8 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
         const lastApplied = parseInt(localStorage.getItem("sourdoughSyncLastApplied") || "0", 10);
         if (remote.updatedAt && remote.updatedAt > lastApplied) {
           syncApplyingRemote = true;
+          const localLogBefore = localStorage.getItem("sourdoughBakeLog");
+          const localDeletedBefore = localStorage.getItem(BAKE_DELETED_KEY);
           const mergedTestimonials = mergeTestimonialSets(
             localStorage.getItem("sourdoughTestimonials"),
             remote.localStorage["sourdoughTestimonials"]
@@ -7395,9 +7576,20 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
           if (mergedTestimonials !== null) {
             try { localStorage.setItem("sourdoughTestimonials", mergedTestimonials); } catch (e) {}
           }
+          // Keep every bake from both sides (the other device's edit wins on the same bake).
+          let needPushBack = false;
+          try {
+            const del = mergeDeleted(localDeletedBefore, remote.localStorage[BAKE_DELETED_KEY]);
+            localStorage.setItem(BAKE_DELETED_KEY, del);
+            const merged = mergeBakeLogs(remote.localStorage["sourdoughBakeLog"], localLogBefore, del);
+            localStorage.setItem("sourdoughBakeLog", merged);
+            if (bakeLogSignature(merged) !== bakeLogSignature(remote.localStorage["sourdoughBakeLog"])) needPushBack = true;
+            if (dropStaleSession()) { needPushBack = true; syncReceivedFirst = true; }
+            if (bakeLogSignature(merged) !== bakeLogSignature(localLogBefore)) syncReceivedFirst = true;
+          } catch (e) {}
           try { localStorage.setItem("sourdoughSyncLastApplied", String(remote.updatedAt)); } catch (e) {}
           syncApplyingRemote = false;
-          if (mergedTestimonials !== null && mergedTestimonials !== (remote.localStorage["sourdoughTestimonials"] || null)) {
+          if (needPushBack || (mergedTestimonials !== null && mergedTestimonials !== (remote.localStorage["sourdoughTestimonials"] || null))) {
             syncPushNow();
           }
           if (syncReceivedFirst) {
@@ -7407,6 +7599,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
           }
         } else {
           syncSetStatus("online");
+          if (!syncReceivedFirst) syncPushNow();
         }
         syncReceivedFirst = true;
       };
@@ -7817,11 +8010,17 @@ async function actionCreatePdfBakeLog() {
         const text = await file.text();
         const data = JSON.parse(text);
         const bag = data.localStorage || data;
+        const currentLog = localStorage.getItem("sourdoughBakeLog");
         Object.keys(bag).forEach((k) => {
           try {
             localStorage.setItem(k, typeof bag[k] === "string" ? bag[k] : JSON.stringify(bag[k]));
           } catch (e) {}
         });
+        try {
+          const backupLog = bag["sourdoughBakeLog"];
+          localStorage.setItem("sourdoughBakeLog", mergeBakeLogs(typeof backupLog === "string" ? backupLog : JSON.stringify(backupLog || []), currentLog, localStorage.getItem(BAKE_DELETED_KEY)));
+          dropStaleSession();
+        } catch (e) {}
         alert("Data imported. Reloading…");
         location.reload();
       } catch (e) {
@@ -7997,7 +8196,7 @@ async function actionCreatePdfBakeLog() {
       <button type="button" class="phase-row" id="settingsIosAlarmBtn" style="background:#E3EBCB; border-color:#C6D3A0;"><span class="phase-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="27" y="3" width="10" height="7" rx="2" fill="#C98A47"/><rect x="45" y="11" width="7" height="6" rx="2" fill="#C98A47" transform="rotate(40 48 14)"/><circle cx="32" cy="36" r="24" fill="#B3712F"/><circle cx="32" cy="36" r="20" fill="#FFF3DC"/><g stroke="#B3712F" stroke-width="2" stroke-linecap="round"><path d="M32 18v4M32 50v4M14 36h4M46 36h4"/></g><path d="M32 36V23" stroke="#5B4B7A" stroke-width="3" stroke-linecap="round"/><path d="M32 36l8 5" stroke="#E091C7" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="36" r="3" fill="#5B4B7A"/></svg></span><span class="serif p-name">iPhone Alarm<span class="s-sub">Rings even when the phone is asleep</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
       <button type="button" class="phase-row" id="settingsMixerBtn" style="background:#D8E4EA; border-color:#B2C8D4;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="smx_body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A7F88"/><stop offset=".55" stop-color="#4A4E56"/><stop offset="1" stop-color="#2A2C31"/></linearGradient><linearGradient id="smx_bowl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".45" stop-color="#F1F3F6"/><stop offset="1" stop-color="#7A808A"/></linearGradient><linearGradient id="smx_base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43464D"/><stop offset="1" stop-color="#1F2125"/></linearGradient><radialGradient id="smx_dough" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#EBCB8E"/></radialGradient><filter id="smx_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44.5" rx="17" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#smx_d)"> <rect x="7" y="37" width="34" height="7" rx="3" fill="url(#smx_base)" stroke="#00000030"/> <rect x="31" y="9" width="9" height="30" rx="3.5" fill="url(#smx_body)" stroke="#00000030"/> <rect x="12" y="7" width="28" height="9" rx="4.5" fill="url(#smx_body)" stroke="#00000030"/> <path d="M9 24h24l-2.2 12.5c-.3 1.6-1.6 2.5-3.2 2.5H14.4c-1.6 0-2.9-.9-3.2-2.5Z" fill="url(#smx_bowl)" stroke="#00000035"/></g><ellipse cx="21" cy="24.2" rx="12" ry="2.6" fill="#5E646E"/><ellipse cx="21" cy="24.6" rx="9.5" ry="2" fill="url(#smx_dough)"/><path d="M21 16v4.5c0 1.4 2.4 1.6 2.4 3s-2.4 1.6-2.4 3" fill="none" stroke="#C9CDD4" stroke-width="2" stroke-linecap="round"/><path d="M14 10.5h20" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".35"/><path d="M33.5 13v22" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".25"/><path d="M12.5 27.5l1.4 8" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></svg></span><span class="serif p-name">OONI Mixer Pro<span class="s-sub" id="settingsMixerSub">Shown on the Bake page</span></span><span class="warm-toggle on" id="settingsMixerToggle" style="width:84px; flex:none; pointer-events:none;"><span class="warm-ico">&#127838;</span><span class="warm-txt">On</span></span></button>
     </div>
-    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.51</p>
+    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.60</p>
   </div>
 </div>
 
@@ -8007,7 +8206,7 @@ async function actionCreatePdfBakeLog() {
       <h1 class="serif" style="margin:0; font-size:30px;">iPhone Alarm</h1>
       <button type="button" class="close-word" id="closeIosAlarmBtn" title="Close">CLOSE</button>
     </div>
-    <p style="margin:0; font-size:14px; color:var(--muted); line-height:1.45;">When this is On, starting the <strong>Autolyse</strong> or <strong>Folds</strong> timer also starts your iPhone&rsquo;s own Clock timer for the same minutes, so it rings even if the phone is locked or asleep.</p>
+    <p style="margin:0; font-size:14px; color:var(--muted); line-height:1.45;">When this is On, starting the <strong>Autolyse</strong>, <strong>Folds</strong> or <strong>Covered Bake</strong> timer also starts your iPhone&rsquo;s own Clock timer for the same minutes, so it rings even if the phone is locked or asleep.</p>
     <div class="warm-row" style="display:flex; gap:10px; width:100%;">
       <div style="display:flex; flex-direction:column; gap:6px; flex:1;">
         <label style="font-size:14px; font-weight:600; color:var(--ink);">Use iPhone timer</label>
@@ -8042,10 +8241,28 @@ async function actionCreatePdfBakeLog() {
     <div style="font-size:15px; color:var(--ink); line-height:1.5;">
       <p style="margin:0 0 10px; color:var(--muted);">A simple guide for this bake timer.</p>
       <div style="margin:0 0 10px; padding:10px 12px; border-radius:12px; background:var(--accent-bg, #F8E6F1); border:1px solid var(--line);">
-        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.51</p>
+        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.60</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Stopped a timer by mistake? Tap <strong>Start Timer</strong> again: the End time is erased and the timer keeps counting from the original Start time.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.59</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">The bottom taskbar is now solid, so the page no longer shows through it.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.58</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Feeding ratios list cleaned up: the standard ratios (1:1:1, 1:2:2, 1:3:3&hellip;) no longer show a percentage.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.57</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">New feeding ratio between your stiff starter and the cool-weather build: <strong>1:2.8:4.6 In between</strong> (25 starter &middot; 70 water &middot; 115 flour).</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.56</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Two of your own builds in the Starter &amp; Levain Calculator&rsquo;s feeding ratios: <strong>1:1.2:2 My stiff starter</strong> (50 starter &middot; 60 water &middot; 100 flour) and <strong>1:8:12 Cool weather, slower</strong> (10 &middot; 80 &middot; 120), listed as Starter:Water:Flour. The calculated amounts, bar and legend follow the same order.. They scale to any total weight.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.55</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">New alarm sound for the Autolyse and Folds alarms: a cheerful <strong>marimba</strong> tune at full volume that repeats until you tap. <strong>Covered Bake</strong> now has its own alarm, set to 5 minutes (change it or turn it Off in Covered Bake).</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.54</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;"><strong>Safer sync:</strong> the Bake Log is now combined across your phone and computer, so a bake saved on one device can never be wiped by the other. When you finish a bake on one device, the other device closes that bake too. Restore from JSON adds the backup&rsquo;s bakes without removing any.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.53</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;"><strong>OONI Mixer Pro</strong> sits right after Autolyse and is crossed out once Bulk Fermentation starts. Each mixing step&rsquo;s text now wraps onto several lines, so long notes are easy to write and read. One <strong>Add step</strong> button holds Add a step, Remove last step and Reset to basic.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.52</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;"><strong>Final Proof</strong> now starts where the last fold ended: tapping its Start Timer counts from the last fold&rsquo;s end time, not from the moment you tap. The Dec 12 bake was corrected the same way.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.51</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;"><strong>Folds alarm:</strong> start the Folds timer for each rest and it rings at 30 minutes (change it or turn it Off in Folds). Alarm sounds now work on iPhone: the app switches its sound on with your first tap, so keep the app open on the screen.</p>
         <p style="margin:0 0 4px; font-weight:700;">v2.50</p>
-        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">New <strong>OONI Mixer Pro</strong> button before Bulk Fermentation: your mixing steps with speed % and minutes (basic: 15% 1 min with levain &amp; salt, 40% 6 min, 45% 2 min if no windowpane). Edit, add or remove steps any time. Mixing by hand? Tap the button at the top of the window to remove the OONI Mixer Pro; turn it back on in Settings.</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">New <strong>OONI Mixer Pro</strong> button: your mixing steps with speed % and minutes (basic: 15% 1 min with levain &amp; salt, 40% 6 min, 45% 2 min if no windowpane). Edit, add or remove steps any time. Mixing by hand? Tap the button at the top of the window to remove the OONI Mixer Pro; turn it back on in Settings.</p>
         <p style="margin:0 0 4px; font-weight:700;">v2.49</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">One-time correction for today&rsquo;s bake: Levain 09:43&ndash;16:30 and Autolyse 16:00&ndash;16:30 marked done, Bulk Fermentation running since 16:30.</p>
         <p style="margin:0 0 4px; font-weight:700;">v2.48</p>
