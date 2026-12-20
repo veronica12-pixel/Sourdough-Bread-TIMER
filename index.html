@@ -649,6 +649,12 @@
     transition: opacity .15s ease;
   }
   .end-btn:hover { opacity: 0.85; }
+  .end-row { display: flex; justify-content: center; align-items: flex-start; gap: 34px; margin-top: 4px; }
+  .end-row .end-btn { margin: 0 !important; }
+  .save-prog-btn .end-btn-label { color: #4F8A5B !important; }
+  .save-prog-btn.saved .end-btn-label { color: #2F6B3D !important; }
+  .save-prog-msg { margin: -6px 0 0; min-height: 0; text-align: center; font-size: 12.5px; color: #4F8A5B; font-weight: 600; }
+  .save-prog-msg:empty { display: none; }
   .end-btn .end-btn-icon {
     font-size: 26px; line-height: 1;
   }
@@ -1024,6 +1030,13 @@
 .save-sheet .sv-status { margin: 6px 0 0; font-size: 12px; color: color-mix(in srgb, var(--tink) 65%, #3B2F22); }
 .save-sheet .sv-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .safety-list { display: flex; flex-direction: column; gap: 6px; }
+#undoDelBar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--tabbarH, 100px) + 10px); width: calc(100% - 24px); max-width: 396px; box-sizing: border-box; z-index: 410;
+  display: flex; align-items: center; gap: 8px; padding: 10px 10px 10px 14px; border-radius: 16px; background: #FFF8EC; border: 1px solid #E8C8A4; box-shadow: 0 6px 18px rgba(110,80,40,.25); }
+#undoDelBar .ue-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; font-size: 13px; color: #6f5f4c; }
+#undoDelBar .ue-txt span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#undoDelBar .ue-txt b { font-size: 15px; color: #3B2F22; }
+#undoDelBar .pill { flex: 0 0 auto; font-size: 15px; padding: 7px 14px 7px 7px; gap: 7px; white-space: nowrap; }
+#undoDelBar .close-word { flex: 0 0 auto; font-size: 11px; }
 #undoEndBar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--tabbarH, 100px) + 10px); width: calc(100% - 24px); max-width: 396px; box-sizing: border-box; z-index: 60;
   display: flex; align-items: center; gap: 8px; padding: 10px 10px 10px 14px; border-radius: 16px; background: #FFF8EC; border: 1px solid #E8C8A4; box-shadow: 0 6px 18px rgba(110,80,40,.25); }
 #undoEndBar .ue-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; font-size: 13px; color: #6f5f4c; }
@@ -1469,6 +1482,17 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
     </div>
   </div>
 
+  <div id="deleteBakeOverlay" style="display:none; position:fixed; inset:0; background:rgba(59,47,34,0.55); z-index:420; align-items:center; justify-content:center; padding:20px; box-sizing:border-box;">
+    <div class="card" style="width:100%; max-width:360px; box-shadow: var(--shadow-lg); gap:14px;">
+      <p class="serif" style="margin:0; font-size:22px; text-align:center;">Delete this bake?</p>
+      <p id="deleteBakeWhat" style="margin:0; font-size:14px; color:var(--muted); text-align:center;"></p>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="pill" id="deleteBakeCancelBtn" style="flex:1; box-sizing:border-box; justify-content:flex-start;"><span class="pill-ico">&#128154;</span>Keep it</button>
+        <button type="button" class="pill solid" id="deleteBakeConfirmBtn" style="flex:1; box-sizing:border-box; justify-content:flex-start; background:var(--danger); border-color:var(--danger); color:#fff;"><span class="pill-ico">&#128465;&#65039;</span>Delete</button>
+      </div>
+    </div>
+  </div>
+
   <div id="bakeLogOverlay" style="display:none; position:fixed; inset:0; background:rgba(59,47,34,0.5); backdrop-filter:blur(2px); z-index:200; align-items:center; justify-content:center; padding:20px; box-sizing:border-box;">
     <div class="card" style="width:100%; max-width:480px; max-height:85vh; overflow-y:auto; box-shadow: var(--shadow-lg);">
       <div style="display:flex; align-items:center; justify-content:space-between;">
@@ -1528,11 +1552,15 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
       </div>
     </div>
 
-    <button class="end-btn" id="endBtn"><span class="end-btn-icon">&#127838;</span><span class="end-btn-label">End Session</span></button>
+    <div class="end-row">
+      <button class="end-btn save-prog-btn" id="saveProgressBtn" type="button"><span class="end-btn-icon">&#128190;</span><span class="end-btn-label" id="saveProgressLabel">Save Progress</span></button>
+      <button class="end-btn" id="endBtn"><span class="end-btn-icon">&#127838;</span><span class="end-btn-label">End Session</span></button>
+    </div>
+
 
     <div style="height:1px; background:var(--line); margin:8px 4px 0;"></div>
 
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.93</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.96</p>
   </div>
 
   <!-- RECIPE TAB -->
@@ -1560,7 +1588,7 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
       <textarea id="recipeNotesInput" placeholder="Notes about this recipe&hellip;" style="width:100%; box-sizing:border-box; height:120px; max-height:220px; overflow-y:auto; resize:vertical; border-radius:12px; border:1px solid var(--line-strong); padding:10px 12px; font-size:15px; font-family:inherit; color:var(--ink); line-height:1.4;"></textarea>
     </div>
     <button type="button" id="recipeBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.93</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.96</p>
   </div>
 
   <!-- TESTIMONIALS TAB -->
@@ -1582,7 +1610,7 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
       </label>
     </div>
     <button type="button" id="testimonialsBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.93</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.96</p>
   </div>
 
   <!-- CALCULATOR TAB -->
@@ -1711,7 +1739,7 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
 
 
     <button type="button" id="calculatorBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.93</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.96</p>
   </div>
 
   <!-- DDT CALCULATOR TAB -->
@@ -1758,7 +1786,7 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
     </div>
 
     <button type="button" id="ddtBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.93</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.96</p>
   </div>
 
   <!-- LOAF WEIGHT CALCULATOR TAB -->
@@ -1799,7 +1827,7 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
     </div>
 
     <button type="button" id="loafWeightBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.93</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.96</p>
   </div>
 
   <button type="button" id="editCornerBox" class="edit-corner" aria-label="Editing unlocked - tap to lock"><span class="unlock-edit"><span class="ue-pen">&#9999;&#65039;</span><span class="ue-word">EDIT</span></span><span class="unlock-hint">&#128275; Tap to lock</span></button>
@@ -2123,10 +2151,10 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
         { key: "bulkWarmSet", label: "Set to", value: "", placeholder: "\u00b0F", logLabel: "Warmer set to" },
       ] },
     { key: "bulkRise", label: "Final Proof", icon: "&#127749;", defaultMinutes: 20, hasDone: true, countUp: true, fields: [
-        { key: "roomTemp", label: "Room Temperature", value: "", placeholder: "\u00b0F" },
-        { key: "doughTemp", label: "Dough Temperature", value: "", placeholder: "\u00b0F" },
-        { key: "finalPH", label: "PH", value: "", placeholder: "4.0" },
-        { key: "riseP", label: "% Rise", value: "", placeholder: "%" },
+        { key: "roomTemp", label: "Room Temperature", value: "", placeholder: "\u00b0F", logLabel: "Room temp" },
+        { key: "doughTemp", label: "Dough Temperature", value: "", placeholder: "\u00b0F", logLabel: "Dough temp" },
+        { key: "finalPH", label: "PH", value: "", placeholder: "4.0", logLabel: "PH" },
+        { key: "riseP", label: "% Rise", value: "", placeholder: "%", logLabel: "Rise" },
         { key: "finalProofWarm", label: "Warming device", type: "toggle", value: "", logLabel: "Warmer" },
         { key: "finalProofWarmSet", label: "Warmer set to", value: "", placeholder: "\u00b0F", logLabel: "Warmer set to" },
       ], checklist: [
@@ -2823,7 +2851,7 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
   }
   const SAFETY_KEY = "sdSessionSafety"; // local only (never synced)
   let safetyCloudLast = 0, safetyCloudSig = "";
-  function saveSafetyCopy(data, why) {
+  function saveSafetyCopy(data, why, force) {
     const prog = sessionProgress(data);
     if (!prog) return;
     const json = typeof data === "string" ? data : JSON.stringify(data);
@@ -2834,20 +2862,20 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
     const top = list[0];
     const sig = obj.sessionStartedAt + ":" + prog;
     // Same bake and same progress as the newest copy: just refresh it.
-    if (top && top.sig === sig) { top.savedAt = now; top.session = json; }
+    if (top && top.sig === sig && !force) { top.savedAt = now; top.session = json; }
     else list.unshift({ savedAt: now, sig, progress: prog, startedAt: obj.sessionStartedAt || null, summary: sessionSummary(obj), recipe: obj.recipeName || "", device: bakeDeviceName(), why: why || "", session: json });
     list = list.slice(0, 15);
     try { localStorage.setItem(SAFETY_KEY, JSON.stringify(list)); }
     catch (e) { try { localStorage.setItem(SAFETY_KEY, JSON.stringify(list.slice(0, 4))); } catch (e2) {} }
     // A second copy in the cloud, one per device, outside the synced data.
     try {
-      if (syncRef && (sig !== safetyCloudSig || now - safetyCloudLast > 60000)) {
+      if (syncRef && (force || sig !== safetyCloudSig || now - safetyCloudLast > 60000)) {
         safetyCloudLast = now; safetyCloudSig = sig;
         const entry = { savedAt: now, progress: prog, startedAt: obj.sessionStartedAt || null, summary: sessionSummary(obj), recipe: obj.recipeName || "", device: bakeDeviceName(), session: json };
         const base = syncRef.child("safety/" + bakeDeviceId());
         base.child("latest").set(entry).catch(() => {});
         // keep the newest copy of each step change too
-        base.child("byProgress/" + String(obj.sessionStartedAt || 0) + "_" + String(prog).padStart(3, "0")).set(entry).catch(() => {});
+        base.child("byProgress/" + String(obj.sessionStartedAt || 0) + "_" + String(prog).padStart(3, "0") + (force ? "_m" + now : "")).set({ ...entry, why: why || "" }).catch(() => {});
         syncRef.child("safetyDevices/" + bakeDeviceId()).set(bakeDeviceName()).catch(() => {});
       }
     } catch (e) {}
@@ -3397,8 +3425,20 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
         const titleColor = highlight ? "var(--accent-dark)" : "var(--ink)";
         rows.push(`<div style="${style}">
           <p style="margin:0; font-weight:700; font-size:15px; color:${titleColor};">${highlight ? `<span style="font-size:1.5em; vertical-align:middle; line-height:1;">&#9829;</span> ` : ""}${p.label}</p>
-          <p style="margin:2px 0 0; font-size:13px; color:var(--muted);">${p.doneNote || "Completed"}</p>
+          <p style="margin:2px 0 0; font-size:13px; color:var(--muted);">${p.doneNote || "Completed"}</p>${tempLine(p)}
         </div>`);
+      }
+      // v2.95: Final Proof shows its room and dough temperature
+      function tempLine(p) {
+        if (!p || p.key !== "bulkRise" || !p.fields) return "";
+        const v = (k) => { const f = p.fields.find((x) => x.key === k); const t = f && String(f.value || "").trim(); return t ? (/^\d+(\.\d+)?$/.test(t) ? t + "\u00b0F" : t) : ""; };
+        const parts = [];
+        if (v("roomTemp")) parts.push("Room temp: " + v("roomTemp"));
+        if (v("doughTemp")) parts.push("Dough temp: " + v("doughTemp"));
+        const raw = (k) => { const f = p.fields.find((x) => x.key === k); return f ? String(f.value || "").trim() : ""; };
+        if (raw("finalPH")) parts.push("PH: " + raw("finalPH"));
+        if (raw("riseP")) parts.push("Rise: " + (/^\d+(\.\d+)?$/.test(raw("riseP")) ? raw("riseP") + "%" : raw("riseP")));
+        return parts.length ? `<p style="margin:2px 0 0; font-size:13px; color:var(--muted);">${escapeHtml(parts.join(" \u00b7 "))}</p>` : "";
       }
       function pushFoldsRow() {
         window.__pnDone++;
@@ -6141,12 +6181,16 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
           });
         });
         if (p.fields) {
+          const fieldLines = [];
           p.fields.forEach((f) => {
             if (f.type === "toggle" || /WarmSet$/.test(f.key)) return;
             if (f.logLabel && f.value && f.value.trim()) {
-              ingredientLines.unshift(f.logLabel + ": " + f.value.trim());
+              const fv = f.value.trim();
+              const num = /^\d+(\.\d+)?$/.test(fv);
+              fieldLines.push(f.logLabel + ": " + ((f.key === "roomTemp" || f.key === "doughTemp") && num ? fv + "\u00b0F" : (f.key === "riseP" && num ? fv + "%" : fv)));
             }
           });
+          ingredientLines.unshift(...fieldLines);
           const wf = p.fields.find((f) => f.type === "toggle");
           if (wf && String(wf.value || "").trim()) {
             const ws = p.fields.find((f) => f.key === wf.key + "Set");
@@ -6452,6 +6496,13 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
     content.querySelectorAll("[data-delete-bake]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = parseInt(btn.getAttribute("data-delete-bake"), 10);
+        const rec = getBakeLog().find((r) => r.id === id);
+        if (!rec) return;
+        askDeleteBake(rec, () => deleteBakeNow(id, rec));
+      });
+    });
+    function deleteBakeNow(id, rec) {
+      {
         const filtered = getBakeLog().filter((r) => r.id !== id);
         try {
           localStorage.setItem("sourdoughBakeLog", JSON.stringify(filtered));
@@ -6460,8 +6511,9 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
         if (bakeLogEditingId === id) bakeLogEditingId = null;
         if (bakeLogExpandedIds) bakeLogExpandedIds.delete(id);
         renderBakeLog();
-      });
-    });
+        try { showUndoDeleteBar(rec); } catch (e) {}
+      }
+    }
     content.querySelectorAll("[data-print-bake]").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const id = parseInt(btn.getAttribute("data-print-bake"), 10);
@@ -7719,6 +7771,69 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
     try { showUndoEndBar(); } catch (e) {}
   }
 
+  // ----- Save Progress button (v2.96) -----
+  document.addEventListener("click", (ev) => {
+    const b = ev.target && ev.target.closest && ev.target.closest("#saveProgressBtn");
+    if (!b) return;
+    const msg = document.getElementById("saveProgressMsg");
+    const lab = document.getElementById("saveProgressLabel");
+    try { snapshotSession(); } catch (e) {}
+    const sess = localStorage.getItem(SESSION_KEY);
+    if (!sess || !sessionProgress(sess)) {
+      if (lab) lab.textContent = "Nothing yet";
+      clearTimeout(b.__t);
+      b.__t = setTimeout(() => { if (lab) lab.textContent = "Save Progress"; }, 3000);
+      return;
+    }
+    try { saveSafetyCopy(sess, "Saved by you", true); } catch (e) {}
+    try { syncPushNow(); } catch (e) {}
+    const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
+    b.classList.add("saved");
+    if (lab) lab.textContent = "Saved " + t;
+    clearTimeout(b.__t);
+    b.__t = setTimeout(() => { b.classList.remove("saved"); if (lab) lab.textContent = "Save Progress"; }, 6000);
+  });
+
+  // ----- Ask before deleting a bake, then offer Undo (v2.94) -----
+  let pendingDeleteFn = null;
+  function askDeleteBake(rec, onYes) {
+    const o = document.getElementById("deleteBakeOverlay");
+    if (!o) { onYes(); return; }
+    const w = document.getElementById("deleteBakeWhat");
+    if (w) w.textContent = (rec.recipeName || "Bake") + " · " + (rec.dateLabel || new Date(rec.date).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" }));
+    pendingDeleteFn = onYes;
+    o.style.display = "flex";
+  }
+  document.addEventListener("click", (ev) => {
+    const t = ev.target; if (!t || !t.closest) return;
+    const o = document.getElementById("deleteBakeOverlay");
+    if (t.closest("#deleteBakeCancelBtn") || t === o) { if (o) o.style.display = "none"; pendingDeleteFn = null; return; }
+    if (t.closest("#deleteBakeConfirmBtn")) { if (o) o.style.display = "none"; const f = pendingDeleteFn; pendingDeleteFn = null; if (f) f(); return; }
+    if (t.closest("#undoDelClose")) { const b = document.getElementById("undoDelBar"); if (b) b.remove(); return; }
+    if (t.closest("#undoDelBtn")) {
+      const b = document.getElementById("undoDelBar");
+      const rec = b && b.__rec; if (b) b.remove();
+      if (!rec) return;
+      // Put it back under a new id (the old id stays on the deleted list on every device).
+      const back = { ...rec, id: Date.now() };
+      const log = getBakeLog(); log.push(back);
+      log.sort((a, b2) => (new Date(b2.date).getTime() || 0) - (new Date(a.date).getTime() || 0));
+      try { localStorage.setItem("sourdoughBakeLog", JSON.stringify(log)); } catch (e) {}
+      try { renderBakeLog(); } catch (e) {}
+    }
+  });
+  function showUndoDeleteBar(rec) {
+    let bar = document.getElementById("undoDelBar"); if (bar) bar.remove();
+    bar = document.createElement("div");
+    bar.id = "undoDelBar"; bar.className = "undo-bar"; bar.__rec = rec;
+    bar.innerHTML = '<div class="ue-txt"><b>Bake deleted</b><span></span></div>' +
+      '<button type="button" class="pill solid" id="undoDelBtn"><span class="pill-ico">&#8617;&#65039;</span>Undo</button>' +
+      '<button type="button" class="close-word" id="undoDelClose">CLOSE</button>';
+    bar.querySelector(".ue-txt span").textContent = rec.recipeName || "Bake";
+    document.body.appendChild(bar);
+    setTimeout(() => { if (bar.isConnected) bar.remove(); }, 5 * 60 * 1000);
+  }
+
   // ----- Undo End Session (v2.92) -----
   const UNDO_WINDOW_MS = 30 * 60 * 1000;
   function getUndoEnd() {
@@ -8502,11 +8617,46 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
     if (!unc || !unc.completed || !last.length) return null;
     return Math.max.apply(null, last.map((ph) => ph.completedAt));
   }
+  // v2.96: typed times have no date, so "20:00" used to be read as TODAY 20:00.
+  // Now the clock follows the steps in order (Levain → … → now), adding a day
+  // whenever the times roll past midnight — the same way the Bake Log works.
+  function bakeClockChainSeconds(finished) {
+    const levain = phases.find((ph) => ph.key === "levain");
+    if (!levain || !levain.startTime) return null;
+    // A Levain timer that is still running knows its real start: use it.
+    if (!finished && levain.timerStartedAt && !levain.endTime) return Math.max(0, Math.floor((Date.now() - levain.timerStartedAt) / 1000));
+    const ranges = [];
+    let running = null;
+    phases.forEach((ph) => {
+      if (!ph.startTime || ph.doneNote === "Skipped") return;
+      if (ph.endTime) ranges.push({ start: ph.startTime, end: ph.endTime });
+      else if (ph.timerStartedAt) { ranges.push({ start: ph.startTime, end: ph.startTime }); running = ph; }
+      else if (ph.key === "levain") ranges.push({ start: ph.startTime, end: ph.startTime });
+    });
+    if (finished) return chainedSpanSeconds(ranges);
+    if (running) {
+      // steps up to the running one by their times, then the real time it has been running
+      const upTo = chainedSpanSeconds(ranges.slice(0, ranges.findIndex((r) => r.start === running.startTime && r.end === running.startTime) + 1));
+      if (upTo !== null) return upTo + Math.max(0, Math.floor((Date.now() - running.timerStartedAt) / 1000));
+    }
+    const n = new Date(), hm = String(n.getHours()).padStart(2, "0") + ":" + String(n.getMinutes()).padStart(2, "0");
+    ranges.push({ start: hm, end: hm });
+    const secs = chainedSpanSeconds(ranges);
+    return secs === null ? null : secs + n.getSeconds();
+  }
   function updateBakeClock() {
     const box = el("bakeClock");
     if (!box) return;
     let startMs = null;
     try { startMs = bakeClockAnchor(); } catch (e) {}
+    try {
+      const lev = phases.find((ph) => ph.key === "levain");
+      if (startMs && lev && lev.startTime) {
+        const fin = !!bakeClockEnd();
+        const cs = bakeClockChainSeconds(fin);
+        if (cs !== null) startMs = (fin ? bakeClockEnd() : Date.now()) - cs * 1000;
+      }
+    } catch (e) {}
     if (!startMs) {
       // v2.69: no Levain yet, but a phase timer is running -> still show the
       // strip so the screen sign (sun / moon) can be checked
@@ -8736,7 +8886,7 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
       // newest first; one row per bake + progress step
       const seen = new Set();
       items = items.filter((x) => x && x.session).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0)).filter((x) => {
-        const k = (x.startedAt || 0) + ":" + (x.progress || 0);
+        const k = (x.startedAt || 0) + ":" + (x.progress || 0) + (x.why === "Saved by you" ? ":m" + Math.round((x.savedAt || 0) / 60000) : "");
         if (seen.has(k)) return false; seen.add(k); return true;
       }).slice(0, 8);
       safetyItems = items;
@@ -8745,7 +8895,7 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
       box.innerHTML = items.map((x, i) =>
         '<div class="safety-row"><div class="sf-txt"><div class="sf-when">' + esc(fmtSafetyWhen(x.savedAt)) + (x.recipe ? " &middot; " + esc(x.recipe) : "") + '</div>' +
         '<div class="sf-what">' + esc(x.summary || "") + '</div>' +
-        '<div class="sf-dev">' + esc(x.device || "") + (x.where === "cloud" ? " &middot; cloud copy" : " &middot; saved here") + '</div></div>' +
+        '<div class="sf-dev">' + (x.why === "Saved by you" ? "&#128190; Saved by you &middot; " : "") + esc(x.device || "") + (x.where === "cloud" ? " &middot; cloud copy" : " &middot; saved here") + '</div></div>' +
         '<button type="button" class="pill solid safety-restore" data-i="' + i + '"><span class="pill-ico">&#8617;&#65039;</span>Restore</button></div>'
       ).join("");
     });
@@ -9127,7 +9277,7 @@ async function actionCreatePdfBakeLog() {
       <button type="button" class="phase-row" id="settingsMixerPickBtn" style="background:#D8E4EA; border-color:#B2C8D4;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="smx_body2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A7F88"/><stop offset=".55" stop-color="#4A4E56"/><stop offset="1" stop-color="#2A2C31"/></linearGradient><linearGradient id="smx_bowl2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".45" stop-color="#F1F3F6"/><stop offset="1" stop-color="#7A808A"/></linearGradient><linearGradient id="smx_base2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43464D"/><stop offset="1" stop-color="#1F2125"/></linearGradient><radialGradient id="smx_dough2" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#EBCB8E"/></radialGradient><filter id="smx_d2" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44.5" rx="17" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#smx_d2)"> <rect x="7" y="37" width="34" height="7" rx="3" fill="url(#smx_base2)" stroke="#00000030"/> <rect x="31" y="9" width="9" height="30" rx="3.5" fill="url(#smx_body2)" stroke="#00000030"/> <rect x="12" y="7" width="28" height="9" rx="4.5" fill="url(#smx_body2)" stroke="#00000030"/> <path d="M9 24h24l-2.2 12.5c-.3 1.6-1.6 2.5-3.2 2.5H14.4c-1.6 0-2.9-.9-3.2-2.5Z" fill="url(#smx_bowl2)" stroke="#00000035"/></g><ellipse cx="21" cy="24.2" rx="12" ry="2.6" fill="#5E646E"/><ellipse cx="21" cy="24.6" rx="9.5" ry="2" fill="url(#smx_dough2)"/><path d="M21 16v4.5c0 1.4 2.4 1.6 2.4 3s-2.4 1.6-2.4 3" fill="none" stroke="#C9CDD4" stroke-width="2" stroke-linecap="round"/><path d="M14 10.5h20" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".35"/><path d="M33.5 13v22" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".25"/><path d="M12.5 27.5l1.4 8" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></svg></span><span class="serif p-name">Choose your mixer<span class="s-sub" id="settingsMixerPickSub">OONI Mixer Pro</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9662;</span></button>
       <div id="mixerPickList" class="mixer-pick-list" style="display:none;"></div>
     </div>
-    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.93</p>
+    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.96</p>
   </div>
 </div>
 
@@ -9182,7 +9332,14 @@ async function actionCreatePdfBakeLog() {
     <div style="font-size:15px; color:var(--ink); line-height:1.5;">
       <p style="margin:0 0 10px; color:var(--muted);">A simple guide for this bake timer.</p>
       <div style="margin:0 0 10px; padding:10px 12px; border-radius:12px; background:var(--accent-bg, #F8E6F1); border:1px solid var(--line);">
-        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.93</p>
+        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.96</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Fixed: the <strong>Bake Clock</strong> now counts across midnight. A Levain started at 20:00 yesterday shows 24+ hours instead of starting over from today&rsquo;s 20:00.</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;"><strong>Save Progress</strong> button next to End Session. Tap it any time during a bake: it saves where you are right now, on this device and in the cloud, without ending the bake. Each save is kept as its own copy in Settings &rarr; Save &amp; Backup &rarr; Restore, marked &ldquo;Saved by you&rdquo;.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.95</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;"><strong>Final Proof temperatures.</strong> The Room temp, Dough temp, PH and % Rise you enter in Final Proof now show in Progress, are saved in the Bake Log, and print on the bake&rsquo;s PDF.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.94</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;"><strong>Safer delete in the Bake Log.</strong> Tapping Delete now asks first (Keep it / Delete). After deleting, an <strong>Undo</strong> bar appears for 5 minutes to bring the bake back, on every device.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.93</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Settings is simpler: the How to use button is gone, and the Editing lock button is now the same size as the other buttons, with its 3D lock inside.</p>
         <p style="margin:0 0 4px; font-weight:700;">v2.92</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;"><strong>Undo End Session.</strong> Tapped End Session and Save (or Discard) by mistake? An <strong>Undo</strong> bar appears above the taskbar for 30 minutes. Tap it and the bake comes back exactly where it was, timers still running, and its Bake Log entry is removed.</p>
