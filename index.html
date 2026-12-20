@@ -1469,6 +1469,30 @@ body.settings-page #settingsOverlay > .card > div:first-child { position: relati
 body.settings-page #settingsOverlay > .card > div:first-child h1 { font-size: 44px !important; text-align: center; }
 body.settings-page #settingsOverlay #closeSettingsBtn { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
 body.settings-page #settingsOverlay .app-copyright { margin-top: 12px !important; }
+
+/* v3.02 Covered Bake card folds shut when done */
+#coveredCard .covered-title { display: flex; align-items: baseline; justify-content: center; gap: 10px; flex-wrap: wrap; }
+#coveredCard .covered-done { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; color: #4F8A5B; }
+#coveredCard.covered-can-toggle .covered-title { cursor: pointer; }
+#coveredCard.covered-shut > *:not(.covered-title) { display: none !important; }
+#coveredCard.covered-shut { padding-top: 14px !important; padding-bottom: 14px !important; }
+
+/* v3.03 Uncovered Bake tip */
+.bake-tip { display: flex; align-items: flex-start; gap: 8px; margin: -4px 0 0; padding: 9px 12px; border-radius: 14px; background: #FFF6DC; border: 1px solid #EBD49A; color: #6B5A3A; font-size: 14px; font-weight: 500; line-height: 1.35; }
+.bake-tip strong { font-weight: 700; color: #5A4A2A; }
+.bake-tip-ico { font-size: 16px; line-height: 1.25; }
+
+/* v3.04 Bake Log chart switch */
+.bake-chart-wrap { display: flex; align-items: flex-start; }
+.bake-chart-axis { flex: 0 0 auto; display: block; }
+.bake-chart-scroll { flex: 1 1 auto; min-width: 0; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; padding-bottom: 6px; scrollbar-width: thin; scrollbar-color: #C9B6DE #F3ECF9; }
+.bake-chart-scroll::-webkit-scrollbar { height: 6px; }
+.bake-chart-scroll::-webkit-scrollbar-track { background: #F3ECF9; border-radius: 3px; }
+.bake-chart-scroll::-webkit-scrollbar-thumb { background: #C9B6DE; border-radius: 3px; }
+.bake-chart-hint { margin: 2px 0 0; text-align: center; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.chart-mode { display: flex; gap: 8px; justify-content: center; margin: 0 0 10px; }
+.chart-mode button { flex: 1 1 0; max-width: 170px; padding: 7px 8px; border-radius: 999px; border: 1px solid #DCCBEA; background: #FBF7FD; color: #7D6B98; font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; cursor: pointer; box-shadow: 0 2px 0 #E5D8EF; }
+.chart-mode button.on { background: linear-gradient(180deg, #EBDDF7, #D9C4EE); color: #4B3B6B; border-color: #C3A9DE; box-shadow: 0 2px 0 #B79BD6, inset 0 1px 0 #fff; }
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -1615,7 +1639,7 @@ body.settings-page #settingsOverlay .app-copyright { margin-top: 12px !important
 
     <div style="height:1px; background:var(--line); margin:8px 4px 0;"></div>
 
-    <p class="app-copyright">&copy; 2026 Thor · Timer v3.01</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v3.04</p>
   </div>
 
   <!-- RECIPE TAB -->
@@ -1643,7 +1667,7 @@ body.settings-page #settingsOverlay .app-copyright { margin-top: 12px !important
       <textarea id="recipeNotesInput" placeholder="Notes about this recipe&hellip;" style="width:100%; box-sizing:border-box; height:120px; max-height:220px; overflow-y:auto; resize:vertical; border-radius:12px; border:1px solid var(--line-strong); padding:10px 12px; font-size:15px; font-family:inherit; color:var(--ink); line-height:1.4;"></textarea>
     </div>
     <button type="button" id="recipeBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v3.01</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v3.04</p>
   </div>
 
   <!-- TESTIMONIALS TAB -->
@@ -1665,7 +1689,7 @@ body.settings-page #settingsOverlay .app-copyright { margin-top: 12px !important
       </label>
     </div>
     <button type="button" id="testimonialsBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v3.01</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v3.04</p>
   </div>
 
   <!-- CALCULATOR TAB -->
@@ -1794,7 +1818,7 @@ body.settings-page #settingsOverlay .app-copyright { margin-top: 12px !important
 
 
     <button type="button" id="calculatorBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v3.01</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v3.04</p>
   </div>
 
   <!-- DDT CALCULATOR TAB -->
@@ -1841,7 +1865,7 @@ body.settings-page #settingsOverlay .app-copyright { margin-top: 12px !important
     </div>
 
     <button type="button" id="ddtBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v3.01</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v3.04</p>
   </div>
 
   <!-- LOAF WEIGHT CALCULATOR TAB -->
@@ -1882,7 +1906,7 @@ body.settings-page #settingsOverlay .app-copyright { margin-top: 12px !important
     </div>
 
     <button type="button" id="loafWeightBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v3.01</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v3.04</p>
   </div>
 
   <button type="button" id="editCornerBox" class="edit-corner" aria-label="Editing unlocked - tap to lock"><span class="unlock-edit"><span class="ue-pen">&#9999;&#65039;</span><span class="ue-word">EDIT</span></span><span class="unlock-hint">&#128275; Tap to lock</span></button>
@@ -2677,7 +2701,9 @@ body.settings-page #settingsOverlay .app-copyright { margin-top: 12px !important
               // Keep parent Bake panel open unless this was Uncovered Bake
               if (opts.phaseKey === "uncoveredBake") {
                 if (typeof bakePanelOpen !== "undefined") bakePanelOpen = false;
-              } else if (opts.phaseKey === "coveredBake" || opts.phaseKey === "scoreTimer") {
+              } else if (opts.phaseKey === "coveredBake") {
+                window.__coveredReopen = false; // v3.02: fold the Covered Bake card shut, Bake panel stays open
+              } else if (opts.phaseKey === "scoreTimer") {
                 // leave bakePanelOpen as-is
               } else {
                 p.open = false;
@@ -3396,6 +3422,30 @@ body.settings-page #settingsOverlay .app-copyright { margin-top: 12px !important
         const p = phases.find((ph) => ph.key === key);
         if (p) renderPhasePanel(p);
       });
+      // v3.02: once Covered Bake is done, its card folds shut (tap the title to open it again)
+      try {
+        const cc = el("coveredCard"), cv = phases.find((ph) => ph.key === "coveredBake");
+        if (cc && cv) {
+          const shut = !!cv.completed && !window.__coveredReopen;
+          cc.classList.toggle("covered-shut", shut);
+          cc.classList.toggle("covered-can-toggle", !!cv.completed);
+          const tag = el("coveredDoneTag");
+          if (tag) {
+            let d = null; try { d = durationBetweenTimes(cv.startTime, cv.endTime); } catch (e) {}
+            const txt = cv.completed ? ("\u2713 Done" + (d ? " \u00b7 " + formatDurationCompact(d) : "")) : "";
+            if (tag.textContent !== txt) tag.textContent = txt;
+          }
+          if (!cc.__wired) {
+            cc.__wired = true;
+            el("coveredCardTitle").addEventListener("click", () => {
+              const c2 = phases.find((ph) => ph.key === "coveredBake");
+              if (!c2 || !c2.completed) return;
+              window.__coveredReopen = !window.__coveredReopen;
+              keepInPlace("#coveredCardTitle", el("coveredCardTitle"), render);
+            });
+          }
+        }
+      } catch (e) {}
     }
 
     // loaf weight row (standalone, sums all ingredient/inclusion weights)
@@ -4355,11 +4405,13 @@ body.settings-page #settingsOverlay .app-copyright { margin-top: 12px !important
 
       alertUser(p.label + " is done", "Tap to continue your bake.", {
         phaseKey: p.key,
-        keepOpen: p.key === "coveredBake" || p.key === "scoreTimer"
+        keepOpen: p.key === "scoreTimer"
       });
 
       if (p.key === "uncoveredBake") {
         bakePanelOpen = false;
+      } else if (p.key === "coveredBake") {
+        window.__coveredReopen = false; // v3.02: fold the Covered Bake card shut
       } else if (!BAKE_SUB_KEYS.includes(p.key)) {
         p.open = false;
       }
@@ -4546,8 +4598,8 @@ body.settings-page #settingsOverlay .app-copyright { margin-top: 12px !important
       return;
     }
     container.innerHTML = `
-      <div class="card">
-        <p class="serif" style="font-size:22px;margin:0;">Covered Bake</p>
+      <div class="card" id="coveredCard">
+        <p class="serif covered-title" id="coveredCardTitle" style="font-size:22px;margin:0;"><span>Covered Bake</span><span class="covered-done" id="coveredDoneTag"></span></p>
         <p class="ingredients-title" style="margin:0;">Start baking and Score after</p>
         <div id="phasePanel-scoreTimer" style="display:flex; flex-direction:column; gap:12px;"></div>
         <div style="height:1px; background:var(--line); margin:0;"></div>
@@ -4556,6 +4608,7 @@ body.settings-page #settingsOverlay .app-copyright { margin-top: 12px !important
       </div>
       <div class="card">
         <p class="serif" style="font-size:22px;margin:0;">Uncovered Bake</p>
+        <div class="bake-tip"><span class="bake-tip-ico">&#128161;</span><span><strong>Tip:</strong> If your loaf has a decorative score or design, lay a loose sheet of foil on top to keep it from burning.</span></div>
         <div id="phasePanel-uncoveredBake" style="display:flex; flex-direction:column; gap:12px; flex:1;"></div>
       </div>
     `;
@@ -5144,43 +5197,61 @@ body.settings-page #settingsOverlay .app-copyright { margin-top: 12px !important
   }
   function buildBakeComparisonChart(log) {
     // v2.77: months of the year across, bulk fermentation length up; dots only, tap one for details
+    // v3.04: switch between Total bake time and Bulk fermentation
+    let mode = "total";
+    try { mode = localStorage.getItem("sdChartMode") === "bulk" ? "bulk" : "total"; } catch (e) {}
     const pts = [];
     (log || []).forEach((record) => {
       if (!record || !record.phases) return;
       const bulk = record.phases.find((p) => p.label === "Bulk Fermentation");
-      const secs = bulk && typeof bulk.elapsedSeconds === "number" ? bulk.elapsedSeconds : 0;
+      const bulkSecs = bulk && typeof bulk.elapsedSeconds === "number" ? bulk.elapsedSeconds : 0;
+      const totSecs = typeof record.totalSeconds === "number" ? record.totalSeconds : 0;
+      const secs = mode === "total" ? totSecs : bulkSecs;
       if (!(secs > 0)) return;
       const d = new Date(record.date || record.dateLabel);
       if (isNaN(d)) return;
       const r = extractBulkFermentationPoint(record);
       const temp = r && r.point ? r.point.temp : NaN;
-      pts.push({ d, hours: secs / 3600, temp, recipeName: record.recipeName, label: record.dateLabel });
+      pts.push({ d, hours: secs / 3600, bulkHours: bulkSecs / 3600, totalHours: totSecs / 3600, temp, recipeName: record.recipeName, label: record.dateLabel });
     });
-    if (!pts.length) return "";
+    const chips = `<div class="chart-mode">
+        <button type="button" data-chart-mode="total" class="${mode === "total" ? "on" : ""}">Total bake time</button>
+        <button type="button" data-chart-mode="bulk" class="${mode === "bulk" ? "on" : ""}">Bulk fermentation</button>
+      </div>`;
+    if (!pts.length) return `<div style="padding:14px 0; border-bottom:1px solid var(--line);">${chips}<p style="margin:8px 0 0; font-size:13px; color:var(--muted);">No bakes with this time yet.</p></div>`;
     pts.sort((a, b) => a.d - b.d);
     pts.forEach((p, i) => { p.color = BAKE_DOT_COLORS[i % BAKE_DOT_COLORS.length]; p.idx = i; });
 
-    const left = 34, right = 10, top = 14, bottom = 26;
-    const w = 340, h = 230;
-    const plotW = w - left - right, plotH = h - top - bottom;
+    // v3.04: newest month on the LEFT, going back in time to the right; scrolls sideways through the years
+    const axisW = 34, top = 16, bottom = 40, h = 240, colW = 26, padL = 14, padR = 16;
+    const plotH = h - top - bottom;
     const maxHrs = Math.max(...pts.map((p) => p.hours));
-    const step = maxHrs <= 4 ? 1 : maxHrs <= 8 ? 2 : maxHrs <= 16 ? 4 : 6;
-    const yMax = Math.max(step, Math.ceil((maxHrs * 1.1) / step) * step);
-    const xPos = (d) => { const m = d.getMonth(); const days = new Date(d.getFullYear(), m + 1, 0).getDate(); return left + ((m + (d.getDate() - 0.5) / days) / 12) * plotW; };
+    const step = maxHrs <= 4 ? 1 : maxHrs <= 8 ? 2 : maxHrs <= 16 ? 4 : maxHrs <= 30 ? 6 : 10;
+    const yMax = Math.max(step, Math.ceil((maxHrs * 1.02) / step) * step);
     const yPos = (hrs) => top + plotH - (hrs / yMax) * plotH;
+    const mIndex = (d) => d.getFullYear() * 12 + d.getMonth();
+    const nowD = new Date();
+    const newestM = Math.max(mIndex(nowD), ...pts.map((p) => mIndex(p.d)));
+    const oldestM = Math.min(newestM - 11, ...pts.map((p) => mIndex(p.d)));
+    const nMonths = newestM - oldestM + 1;
+    const w = padL + nMonths * colW + padR;
+    const xPos = (d) => { const days = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); return padL + (newestM - mIndex(d)) * colW + (1 - (d.getDate() - 0.5) / days) * colW; };
 
-    let grid = "";
+    let grid = "", axis = "";
     for (let v = 0; v <= yMax + 1e-9; v += step) {
       const yy = yPos(v).toFixed(1);
-      grid += `<line x1="${left}" y1="${yy}" x2="${w - right}" y2="${yy}" stroke="${v === 0 ? "#9E8CB8" : "#E7D9F2"}" stroke-width="${v === 0 ? 1.5 : 1}" />`
-        + `<text x="${left - 5}" y="${(+yy + 3.5).toFixed(1)}" font-size="10" fill="#9E8CB8" text-anchor="end">${v}h</text>`;
+      grid += `<line x1="0" y1="${yy}" x2="${w}" y2="${yy}" stroke="${v === 0 ? "#9E8CB8" : "#E7D9F2"}" stroke-width="${v === 0 ? 1.5 : 1}" />`;
+      axis += `<text x="${axisW - 5}" y="${(+yy + 3.5).toFixed(1)}" font-size="10" fill="#9E8CB8" text-anchor="end">${v}h</text>`;
     }
     const MONTHS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
     let months = "";
-    for (let m = 0; m < 12; m++) {
-      const x0 = left + (m / 12) * plotW, xc = left + ((m + 0.5) / 12) * plotW;
-      if (m > 0) months += `<line x1="${x0.toFixed(1)}" y1="${top}" x2="${x0.toFixed(1)}" y2="${(top + plotH).toFixed(1)}" stroke="#F1E8F8" stroke-width="1" />`;
-      months += `<text x="${xc.toFixed(1)}" y="${h - 9}" font-size="10.5" font-weight="700" fill="#9E8CB8" text-anchor="middle">${MONTHS[m]}</text>`;
+    for (let i = 0; i < nMonths; i++) {
+      const mi = newestM - i, y = Math.floor(mi / 12), m = mi % 12;
+      const x0 = padL + i * colW, xc = x0 + colW / 2;
+      const yearEdge = m === 11 && i > 0; // December starts a new (older) year to the right
+      if (i > 0) months += `<line x1="${x0.toFixed(1)}" y1="${top}" x2="${x0.toFixed(1)}" y2="${(top + plotH + (yearEdge ? 26 : 0)).toFixed(1)}" stroke="${yearEdge ? "#C9B6DE" : "#F1E8F8"}" stroke-width="${yearEdge ? 1.5 : 1}" />`;
+      months += `<text x="${xc.toFixed(1)}" y="${h - 24}" font-size="10.5" font-weight="700" fill="#9E8CB8" text-anchor="middle">${MONTHS[m]}</text>`;
+      if (i === 0 || m === 11) months += `<text x="${(x0 + 3).toFixed(1)}" y="${h - 8}" font-size="10.5" font-weight="800" fill="#7D6B98">${y}</text>`;
     }
     const dots = pts.map((p) => {
       const cx = xPos(p.d).toFixed(1), cy = yPos(p.hours).toFixed(1);
@@ -5198,12 +5269,16 @@ body.settings-page #settingsOverlay .app-copyright { margin-top: 12px !important
     const fmtH = (hrs) => formatDurationCompact(Math.round(hrs * 3600));
     window.__bakeChartPoints = pts.map((p) => ({
       idx: p.idx, color: p.color,
-      html: `<b>${escapeHtml(p.d.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric", year: "numeric" }))}</b> &middot; ${escapeHtml(p.recipeName || "Bake")}<br>Bulk fermentation: <b>${fmtH(p.hours)}</b>${isNaN(p.temp) ? "" : " &middot; Dough temp: <b>" + p.temp + "&deg;F</b>"}`,
+      html: `<b>${escapeHtml(p.d.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric", year: "numeric" }))}</b> &middot; ${escapeHtml(p.recipeName || "Bake")}<br>${p.totalHours > 0 ? `Total bake: <b>${fmtH(p.totalHours)}</b>` : ""}${p.totalHours > 0 && p.bulkHours > 0 ? " &middot; " : ""}${p.bulkHours > 0 ? `Bulk: <b>${fmtH(p.bulkHours)}</b>` : ""}${isNaN(p.temp) ? "" : " &middot; Dough temp: <b>" + p.temp + "&deg;F</b>"}`,
     }));
     return `<div style="padding:14px 0; border-bottom:1px solid var(--line);">
-      <p style="margin:0 0 2px; font-weight:700; color:var(--ink);">Bulk fermentation through the year</p>
-      <p style="margin:0 0 10px; font-size:12px; color:var(--muted);">Each bread is one bake. Tap a bread to see which bake it was.</p>
-      <svg viewBox="0 0 ${w} ${h}" style="width:100%; max-width:380px; height:auto; display:block; margin:0 auto;">
+      ${chips}
+      <p style="margin:0 0 2px; font-weight:700; color:var(--ink);">${mode === "total" ? "Total bake time, newest first" : "Bulk fermentation, newest first"}</p>
+      <p style="margin:0 0 10px; font-size:12px; color:var(--muted);">Each bread is one bake${mode === "total" ? " &mdash; from Levain to out of the oven" : ""}. Tap a bread to see which bake it was.</p>
+      <div class="bake-chart-wrap">
+      <svg class="bake-chart-axis" width="${axisW}" height="${h}" viewBox="0 0 ${axisW} ${h}">${axis}<line x1="${axisW - 0.75}" y1="${top}" x2="${axisW - 0.75}" y2="${top + plotH}" stroke="#9E8CB8" stroke-width="1.5" /></svg>
+      <div class="bake-chart-scroll">
+      <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block;">
         <defs>
  <radialGradient id="tbi_bake_c_ch" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#EFC07A"/><stop offset=".55" stop-color="#B9772E"/><stop offset="1" stop-color="#6B3A12"/></radialGradient>
  <linearGradient id="tbi_bake_b_ch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8D5B33"/><stop offset="1" stop-color="#4F2F17"/></linearGradient>
@@ -5213,13 +5288,23 @@ body.settings-page #settingsOverlay .app-copyright { margin-top: 12px !important
  <linearGradient id="tbi_bake_g_ch" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E3F0EC" stop-opacity=".95"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#E3F0EC" stop-opacity=".9"/></linearGradient>
  <filter id="tbi_bake_d_ch" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs>
         ${months}${grid}
-        <line x1="${left}" y1="${top}" x2="${left}" y2="${top + plotH}" stroke="#9E8CB8" stroke-width="1.5" />
         ${dots}${tempLabels}
       </svg>
+      </div>
+      </div>
+      <p class="bake-chart-hint">${nMonths > 12 ? "&larr; newest &nbsp;&middot;&nbsp; swipe to see older bakes &rarr;" : "&larr; newest &nbsp;&middot;&nbsp; older &rarr;"}</p>
       <div id="bakeDotDetail" style="min-height:20px; margin:8px 0 0; padding:9px 12px; border-radius:12px; background:#FFF9EC; border:1px solid #E6CFA0; font-size:13px; line-height:1.45; color:var(--ink);">Tap a bread to see the bake.</div>
     </div>`;
   }
 
+  document.addEventListener("click", (e) => {
+    const cm = e.target.closest && e.target.closest("[data-chart-mode]");
+    if (cm) {
+      try { localStorage.setItem("sdChartMode", cm.getAttribute("data-chart-mode")); } catch (er) {}
+      try { renderBakeLog(); } catch (er) {}
+      return;
+    }
+  });
   document.addEventListener("click", (e) => {
     const g = e.target.closest && e.target.closest("[data-bake-dot]");
     if (!g || !window.__bakeChartPoints) return;
@@ -9374,7 +9459,7 @@ async function actionCreatePdfBakeLog() {
       <button type="button" class="phase-row" id="settingsMixerPickBtn" style="background:#D8E4EA; border-color:#B2C8D4;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="smx_body2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A7F88"/><stop offset=".55" stop-color="#4A4E56"/><stop offset="1" stop-color="#2A2C31"/></linearGradient><linearGradient id="smx_bowl2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".45" stop-color="#F1F3F6"/><stop offset="1" stop-color="#7A808A"/></linearGradient><linearGradient id="smx_base2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43464D"/><stop offset="1" stop-color="#1F2125"/></linearGradient><radialGradient id="smx_dough2" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#EBCB8E"/></radialGradient><filter id="smx_d2" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44.5" rx="17" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#smx_d2)"> <rect x="7" y="37" width="34" height="7" rx="3" fill="url(#smx_base2)" stroke="#00000030"/> <rect x="31" y="9" width="9" height="30" rx="3.5" fill="url(#smx_body2)" stroke="#00000030"/> <rect x="12" y="7" width="28" height="9" rx="4.5" fill="url(#smx_body2)" stroke="#00000030"/> <path d="M9 24h24l-2.2 12.5c-.3 1.6-1.6 2.5-3.2 2.5H14.4c-1.6 0-2.9-.9-3.2-2.5Z" fill="url(#smx_bowl2)" stroke="#00000035"/></g><ellipse cx="21" cy="24.2" rx="12" ry="2.6" fill="#5E646E"/><ellipse cx="21" cy="24.6" rx="9.5" ry="2" fill="url(#smx_dough2)"/><path d="M21 16v4.5c0 1.4 2.4 1.6 2.4 3s-2.4 1.6-2.4 3" fill="none" stroke="#C9CDD4" stroke-width="2" stroke-linecap="round"/><path d="M14 10.5h20" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".35"/><path d="M33.5 13v22" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".25"/><path d="M12.5 27.5l1.4 8" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></svg></span><span class="serif p-name">Choose your mixer<span class="s-sub" id="settingsMixerPickSub">OONI Mixer Pro</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9662;</span></button>
       <div id="mixerPickList" class="mixer-pick-list" style="display:none;"></div>
     </div>
-    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v3.01</p>
+    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v3.04</p>
   </div>
 </div>
 
@@ -9429,7 +9514,13 @@ async function actionCreatePdfBakeLog() {
     <div style="font-size:15px; color:var(--ink); line-height:1.5;">
       <p style="margin:0 0 10px; color:var(--muted);">A simple guide for this bake timer.</p>
       <div style="margin:0 0 10px; padding:10px 12px; border-radius:12px; background:var(--accent-bg, #F8E6F1); border:1px solid var(--line);">
-        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v3.01</p>
+        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v3.04</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Bake Log chart now has two buttons: <strong>Total bake time</strong> (from Levain to out of the oven, same number as each bake&rsquo;s card) and <strong>Bulk fermentation</strong>. The height scale adjusts to fit, and tapping a bread shows both times. Your newest bake is now on the <strong>left</strong>, and the months run back in time to the right with the year underneath &mdash; swipe sideways to go through older years.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v3.03</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Uncovered Bake has a tip: lay foil on top if your loaf has a decorative score or design, to keep it from burning.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v3.02</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Marking <strong>Covered Bake</strong> done now folds its section shut to just &ldquo;Covered Bake &#10003; Done&rdquo;, so Uncovered Bake is right there. Tap the title to open it again.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v3.01</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;"><strong>Settings is its own page</strong>, like Recipes &mdash; same buttons, no pop-up. Tap any taskbar button (or CLOSE) to leave it.</p>
         <p style="margin:0 0 4px; font-weight:700;">v3.00</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;"><strong>Sun / moon switch.</strong> Tap the &#9728;&#65039; on the Bake Clock to let the screen sleep: it turns into a &#127769; on a dark night sky and stays that way until you tap it again. While the screen may sleep, the app&rsquo;s own alarm can&rsquo;t ring &mdash; use the iPhone Clock button.</p>
