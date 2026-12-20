@@ -1493,9 +1493,25 @@ body.settings-page #settingsOverlay .app-copyright { margin-top: 12px !important
 .chart-mode { display: flex; gap: 8px; justify-content: center; margin: 0 0 10px; }
 .chart-mode button { flex: 1 1 0; max-width: 170px; padding: 7px 8px; border-radius: 999px; border: 1px solid #DCCBEA; background: #FBF7FD; color: #7D6B98; font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; cursor: pointer; box-shadow: 0 2px 0 #E5D8EF; }
 .chart-mode button.on { background: linear-gradient(180deg, #EBDDF7, #D9C4EE); color: #4B3B6B; border-color: #C3A9DE; box-shadow: 0 2px 0 #B79BD6, inset 0 1px 0 #fff; }
+
+/* v3.05 Bigger text (Settings switch): the whole page is drawn a little larger and still fits the screen */
+html.big-text .wrap > *:not(nav):not(script):not(style) { zoom: 1.22; }
+html.big-text .end-row { gap: 14px; flex-wrap: wrap; }
+html.big-text .warm-row { zoom: 0.9; } /* the 3-across Alarm row stays close to normal size so its labels fit */
+html.big-text .timerbig { gap: 6px !important; padding-left: 8px !important; padding-right: 8px !important; }
+html.big-text .timerbig .tb-ico { width: 40px !important; height: 40px !important; }
+html.big-text .timerbig .tb-text b { font-size: 15.5px !important; }
+html.big-text .timerbig .tb-disp { font-size: 13.5px !important; padding: 5px 6px !important; letter-spacing: 0 !important; min-width: 0 !important; width: auto !important; }
+html.big-text .end-row .end-btn { max-width: 48%; }
+html.big-text .wrap .phase-row { min-height: 0; }
+#settingsBigTextBtn .big-text-switch { flex: 0 0 auto; width: 46px; height: 28px; border-radius: 999px; background: #D9D1E6; box-shadow: inset 0 1px 3px rgba(0,0,0,.18); position: relative; transition: background .2s; }
+#settingsBigTextBtn .big-text-switch span { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(180deg,#fff,#ECE6F3); box-shadow: 0 2px 3px rgba(0,0,0,.25); transition: left .2s; }
+html.big-text #settingsBigTextBtn .big-text-switch { background: #7FB77E; }
+html.big-text #settingsBigTextBtn .big-text-switch span { left: 21px; }
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>try { if (localStorage.getItem("sdBigText") === "1") document.documentElement.classList.add("big-text"); } catch (e) {}</script>
 </head>
 <body>
 
@@ -1639,7 +1655,7 @@ body.settings-page #settingsOverlay .app-copyright { margin-top: 12px !important
 
     <div style="height:1px; background:var(--line); margin:8px 4px 0;"></div>
 
-    <p class="app-copyright">&copy; 2026 Thor · Timer v3.04</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v3.05</p>
   </div>
 
   <!-- RECIPE TAB -->
@@ -1667,7 +1683,7 @@ body.settings-page #settingsOverlay .app-copyright { margin-top: 12px !important
       <textarea id="recipeNotesInput" placeholder="Notes about this recipe&hellip;" style="width:100%; box-sizing:border-box; height:120px; max-height:220px; overflow-y:auto; resize:vertical; border-radius:12px; border:1px solid var(--line-strong); padding:10px 12px; font-size:15px; font-family:inherit; color:var(--ink); line-height:1.4;"></textarea>
     </div>
     <button type="button" id="recipeBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v3.04</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v3.05</p>
   </div>
 
   <!-- TESTIMONIALS TAB -->
@@ -1689,7 +1705,7 @@ body.settings-page #settingsOverlay .app-copyright { margin-top: 12px !important
       </label>
     </div>
     <button type="button" id="testimonialsBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v3.04</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v3.05</p>
   </div>
 
   <!-- CALCULATOR TAB -->
@@ -1818,7 +1834,7 @@ body.settings-page #settingsOverlay .app-copyright { margin-top: 12px !important
 
 
     <button type="button" id="calculatorBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v3.04</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v3.05</p>
   </div>
 
   <!-- DDT CALCULATOR TAB -->
@@ -1865,7 +1881,7 @@ body.settings-page #settingsOverlay .app-copyright { margin-top: 12px !important
     </div>
 
     <button type="button" id="ddtBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v3.04</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v3.05</p>
   </div>
 
   <!-- LOAF WEIGHT CALCULATOR TAB -->
@@ -1906,7 +1922,7 @@ body.settings-page #settingsOverlay .app-copyright { margin-top: 12px !important
     </div>
 
     <button type="button" id="loafWeightBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v3.04</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v3.05</p>
   </div>
 
   <button type="button" id="editCornerBox" class="edit-corner" aria-label="Editing unlocked - tap to lock"><span class="unlock-edit"><span class="ue-pen">&#9999;&#65039;</span><span class="ue-word">EDIT</span></span><span class="unlock-hint">&#128275; Tap to lock</span></button>
@@ -7934,6 +7950,23 @@ body.settings-page #settingsOverlay .app-copyright { margin-top: 12px !important
     try { showUndoEndBar(); } catch (e) {}
   }
 
+  // ----- Bigger text switch (v3.05), this device only -----
+  function paintBigText() {
+    const on = document.documentElement.classList.contains("big-text");
+    const tg = document.getElementById("settingsBigTextToggle");
+    if (tg) { tg.classList.toggle("on", on); const tx = tg.querySelector(".warm-txt"); if (tx) tx.textContent = on ? "On" : "Off"; }
+  }
+  document.addEventListener("click", (ev) => {
+    const b = ev.target && ev.target.closest && ev.target.closest("#settingsBigTextBtn");
+    if (!b) return;
+    const on = !document.documentElement.classList.contains("big-text");
+    document.documentElement.classList.toggle("big-text", on);
+    try { if (on) localStorage.setItem("sdBigText", "1"); else localStorage.removeItem("sdBigText"); } catch (e) {}
+    paintBigText();
+    try { const t = document.getElementById("bakeClock"); if (t) t.style.transform = "translateZ(0)"; } catch (e) {}
+  });
+  setTimeout(paintBigText, 0);
+
   // ----- Save Progress button (v2.96) -----
   document.addEventListener("click", (ev) => {
     const b = ev.target && ev.target.closest && ev.target.closest("#saveProgressBtn");
@@ -9457,9 +9490,10 @@ async function actionCreatePdfBakeLog() {
       <button type="button" class="phase-row" id="settingsIosAlarmBtn" style="background:#F5E8BE; border-color:#E4D393;"><span class="phase-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="27" y="3" width="10" height="7" rx="2" fill="#C98A47"/><rect x="45" y="11" width="7" height="6" rx="2" fill="#C98A47" transform="rotate(40 48 14)"/><circle cx="32" cy="36" r="24" fill="#B3712F"/><circle cx="32" cy="36" r="20" fill="#FFF3DC"/><g stroke="#B3712F" stroke-width="2" stroke-linecap="round"><path d="M32 18v4M32 50v4M14 36h4M46 36h4"/></g><path d="M32 36V23" stroke="#5B4B7A" stroke-width="3" stroke-linecap="round"/><path d="M32 36l8 5" stroke="#E091C7" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="36" r="3" fill="#5B4B7A"/></svg></span><span class="serif p-name">iPhone Alarm<span class="s-sub">Rings even when the phone is asleep</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
       <button type="button" class="phase-row" id="settingsMixerBtn" style="background:#E3EBCB; border-color:#C6D3A0;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="smx_body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A7F88"/><stop offset=".55" stop-color="#4A4E56"/><stop offset="1" stop-color="#2A2C31"/></linearGradient><linearGradient id="smx_bowl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".45" stop-color="#F1F3F6"/><stop offset="1" stop-color="#7A808A"/></linearGradient><linearGradient id="smx_base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43464D"/><stop offset="1" stop-color="#1F2125"/></linearGradient><radialGradient id="smx_dough" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#EBCB8E"/></radialGradient><filter id="smx_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44.5" rx="17" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#smx_d)"> <rect x="7" y="37" width="34" height="7" rx="3" fill="url(#smx_base)" stroke="#00000030"/> <rect x="31" y="9" width="9" height="30" rx="3.5" fill="url(#smx_body)" stroke="#00000030"/> <rect x="12" y="7" width="28" height="9" rx="4.5" fill="url(#smx_body)" stroke="#00000030"/> <path d="M9 24h24l-2.2 12.5c-.3 1.6-1.6 2.5-3.2 2.5H14.4c-1.6 0-2.9-.9-3.2-2.5Z" fill="url(#smx_bowl)" stroke="#00000035"/></g><ellipse cx="21" cy="24.2" rx="12" ry="2.6" fill="#5E646E"/><ellipse cx="21" cy="24.6" rx="9.5" ry="2" fill="url(#smx_dough)"/><path d="M21 16v4.5c0 1.4 2.4 1.6 2.4 3s-2.4 1.6-2.4 3" fill="none" stroke="#C9CDD4" stroke-width="2" stroke-linecap="round"/><path d="M14 10.5h20" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".35"/><path d="M33.5 13v22" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".25"/><path d="M12.5 27.5l1.4 8" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></svg></span><span class="serif p-name"><span id="settingsMixerName">OONI Mixer Pro</span><span class="s-sub" id="settingsMixerSub">Shown on the Bake page</span></span><span class="warm-toggle on" id="settingsMixerToggle" style="width:84px; flex:none; pointer-events:none;"><span class="warm-ico">&#127838;</span><span class="warm-txt">On</span></span></button>
       <button type="button" class="phase-row" id="settingsMixerPickBtn" style="background:#D8E4EA; border-color:#B2C8D4;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="smx_body2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A7F88"/><stop offset=".55" stop-color="#4A4E56"/><stop offset="1" stop-color="#2A2C31"/></linearGradient><linearGradient id="smx_bowl2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".45" stop-color="#F1F3F6"/><stop offset="1" stop-color="#7A808A"/></linearGradient><linearGradient id="smx_base2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43464D"/><stop offset="1" stop-color="#1F2125"/></linearGradient><radialGradient id="smx_dough2" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#EBCB8E"/></radialGradient><filter id="smx_d2" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44.5" rx="17" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#smx_d2)"> <rect x="7" y="37" width="34" height="7" rx="3" fill="url(#smx_base2)" stroke="#00000030"/> <rect x="31" y="9" width="9" height="30" rx="3.5" fill="url(#smx_body2)" stroke="#00000030"/> <rect x="12" y="7" width="28" height="9" rx="4.5" fill="url(#smx_body2)" stroke="#00000030"/> <path d="M9 24h24l-2.2 12.5c-.3 1.6-1.6 2.5-3.2 2.5H14.4c-1.6 0-2.9-.9-3.2-2.5Z" fill="url(#smx_bowl2)" stroke="#00000035"/></g><ellipse cx="21" cy="24.2" rx="12" ry="2.6" fill="#5E646E"/><ellipse cx="21" cy="24.6" rx="9.5" ry="2" fill="url(#smx_dough2)"/><path d="M21 16v4.5c0 1.4 2.4 1.6 2.4 3s-2.4 1.6-2.4 3" fill="none" stroke="#C9CDD4" stroke-width="2" stroke-linecap="round"/><path d="M14 10.5h20" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".35"/><path d="M33.5 13v22" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".25"/><path d="M12.5 27.5l1.4 8" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></svg></span><span class="serif p-name">Choose your mixer<span class="s-sub" id="settingsMixerPickSub">OONI Mixer Pro</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9662;</span></button>
+      <button type="button" class="phase-row" id="settingsBigTextBtn" style="background:#E5DDF6; border-color:#C9BCE6;"><span class="phase-ico aa-ico" aria-hidden="true"><svg viewBox="0 0 48 48" width="34" height="34"><defs><linearGradient id="aaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E78C8"/><stop offset="1" stop-color="#4E3B86"/></linearGradient></defs><text x="3" y="38" font-family="Georgia, serif" font-size="34" font-weight="700" fill="url(#aaG)" stroke="#00000022" stroke-width=".6">A</text><text x="27" y="38" font-family="Georgia, serif" font-size="22" font-weight="700" fill="url(#aaG)" stroke="#00000022" stroke-width=".5">a</text></svg></span><span class="serif p-name">Bigger text<span class="s-sub" id="settingsBigTextSub">Larger words and buttons</span></span><span class="warm-toggle" id="settingsBigTextToggle" style="width:84px; flex:none; pointer-events:none;"><span class="warm-ico">&#127838;</span><span class="warm-txt">Off</span></span></button>
       <div id="mixerPickList" class="mixer-pick-list" style="display:none;"></div>
     </div>
-    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v3.04</p>
+    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v3.05</p>
   </div>
 </div>
 
@@ -9514,7 +9548,9 @@ async function actionCreatePdfBakeLog() {
     <div style="font-size:15px; color:var(--ink); line-height:1.5;">
       <p style="margin:0 0 10px; color:var(--muted);">A simple guide for this bake timer.</p>
       <div style="margin:0 0 10px; padding:10px 12px; border-radius:12px; background:var(--accent-bg, #F8E6F1); border:1px solid var(--line);">
-        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v3.04</p>
+        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v3.05</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;"><strong>Bigger text</strong> switch in Settings: makes the words and buttons a little larger, still fitting the screen. Tap again to go back. It&rsquo;s saved on each device separately.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v3.04</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Bake Log chart now has two buttons: <strong>Total bake time</strong> (from Levain to out of the oven, same number as each bake&rsquo;s card) and <strong>Bulk fermentation</strong>. The height scale adjusts to fit, and tapping a bread shows both times. Your newest bake is now on the <strong>left</strong>, and the months run back in time to the right with the year underneath &mdash; swipe sideways to go through older years.</p>
         <p style="margin:0 0 4px; font-weight:700;">v3.03</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Uncovered Bake has a tip: lay foil on top if your loaf has a decorative score or design, to keep it from burning.</p>
