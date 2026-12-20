@@ -71,7 +71,7 @@
   .wrap {
     max-width: 420px;
     margin: 0 auto;
-    padding: 32px 20px calc(110px + env(safe-area-inset-bottom));
+    padding: 32px 20px calc(var(--tabbarH, 110px) + 14px);
     display: flex;
     flex-direction: column;
     gap: 24px;
@@ -1173,7 +1173,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
 #mixerPanel .mx-menu .pill-ico { width: 24px; height: 24px; font-size: 15px; }
 
 /* v2.59 solid bottom bar (not see-through); the solid color also fills the screen edges on wider screens */
-body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: calc(101px + env(safe-area-inset-bottom) + 6px); background: #F6E6C4; border-top: 1px solid #E4CFA3; z-index: 29; pointer-events: none; }
+body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: var(--tabbarH, calc(101px + env(safe-area-inset-bottom) + 6px)); background: #F6E6C4; border-top: 1px solid #E4CFA3; z-index: 29; pointer-events: none; }
 
 /* === v2.65 calculator: dropdown list, apply button + °F/°C in app colors === */
 .ratio-pick { width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:left; font-family:inherit; font-size:15px; color:var(--ink); padding:10px 14px; border-radius:14px; cursor:pointer; position:relative; top:0;
@@ -1383,6 +1383,12 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
 .dig-txt { font-family: Menlo, "SF Mono", Consolas, monospace; font-weight: 700; font-size: 17px; letter-spacing: .04em; color: #7CF2B8; text-shadow: 0 0 6px rgba(124,242,184,.55); }
 .iphone-now.sent { border-color: #3C6B2A !important; box-shadow: 0 3px 0 #2C4F1F, 0 0 0 2px #9BD27A, 0 4px 10px rgba(60,110,40,.35), inset 0 1px 0 rgba(255,255,255,.18) !important; }
 .iphone-now.sent .dig-txt { color: #C8FFE0; text-shadow: 0 0 9px rgba(160,255,200,.85); }
+
+/* v2.90 slimmer taskbar: less empty space under it on iPhone */
+nav.tabbar { padding: 4px 4px calc(2px + env(safe-area-inset-bottom) * 0.4) !important; }
+nav.tabbar .tabbtn { padding-top: 4px !important; padding-bottom: 4px !important; gap: 1px !important; }
+nav.tabbar .tabbtn-icon, nav.tabbar .tabbtn-icon svg { width: 38px !important; height: 38px !important; }
+nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -1514,7 +1520,7 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
 
     <div style="height:1px; background:var(--line); margin:8px 4px 0;"></div>
 
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.89</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.90</p>
   </div>
 
   <!-- RECIPE TAB -->
@@ -1542,7 +1548,7 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
       <textarea id="recipeNotesInput" placeholder="Notes about this recipe&hellip;" style="width:100%; box-sizing:border-box; height:120px; max-height:220px; overflow-y:auto; resize:vertical; border-radius:12px; border:1px solid var(--line-strong); padding:10px 12px; font-size:15px; font-family:inherit; color:var(--ink); line-height:1.4;"></textarea>
     </div>
     <button type="button" id="recipeBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.89</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.90</p>
   </div>
 
   <!-- TESTIMONIALS TAB -->
@@ -1564,7 +1570,7 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
       </label>
     </div>
     <button type="button" id="testimonialsBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.89</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.90</p>
   </div>
 
   <!-- CALCULATOR TAB -->
@@ -1693,7 +1699,7 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
 
 
     <button type="button" id="calculatorBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.89</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.90</p>
   </div>
 
   <!-- DDT CALCULATOR TAB -->
@@ -1740,7 +1746,7 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
     </div>
 
     <button type="button" id="ddtBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.89</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.90</p>
   </div>
 
   <!-- LOAF WEIGHT CALCULATOR TAB -->
@@ -1781,7 +1787,7 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
     </div>
 
     <button type="button" id="loafWeightBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.89</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.90</p>
   </div>
 
   <button type="button" id="editCornerBox" class="edit-corner" aria-label="Editing unlocked - tap to lock"><span class="unlock-edit"><span class="ue-pen">&#9999;&#65039;</span><span class="ue-word">EDIT</span></span><span class="unlock-hint">&#128275; Tap to lock</span></button>
@@ -1836,7 +1842,7 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
   <circle cx="15" cy="33" r="2.200" fill="#fff" opacity=".7"/><circle cx="23" cy="37" r="1.500" fill="#fff" opacity=".75"/><circle cx="30" cy="31.500" r="2.500" fill="#fff" opacity=".65"/><circle cx="33.500" cy="38" r="1.200" fill="#fff" opacity=".75"/>
   <rect x="7.600" y="27.600" width="32.800" height="1.800" fill="#C8863E" opacity=".85"/>
   <path d="M11.500 18v18" stroke="#fff" stroke-width="2.400" stroke-linecap="round" opacity="0.5599999999999999"/></svg></span>
-      <span class="tabbtn-3line">Starter<br>&amp; Levain<br>Calculator</span>
+      <span class="tabbtn-2line">Starter<br>&amp; Levain</span>
     </button>
     <button type="button" class="tabbtn tab-loafweight" id="tabBtn_loafweight_7" data-tab="loafweight">
       <span class="tabbtn-icon"><svg viewBox="0 0 48 48"><defs>
@@ -1855,7 +1861,7 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
   <path d="M8 15.500c0 3.600 7 5.500 16 5.500s16-1.900 16-5.500Z" fill="url(#tbi_scale_m)" stroke="#00000030" filter="url(#tbi_scale_d)"/>
   <ellipse cx="24" cy="15.500" rx="16" ry="3.600" fill="#F7D6A0" stroke="#00000030"/>
   <path d="M15 14c3-1 7-1.300 11-.8" stroke="#fff" stroke-width="1.400" stroke-linecap="round" opacity="0.7" fill="none"/></svg></span>
-      <span class="tabbtn-3line">Loaf<br>Weight<br>Calculator</span>
+      <span class="tabbtn-2line">Loaf<br>Weight</span>
     </button>
     <button type="button" class="tabbtn tab-ddt" id="tabBtn_ddt_7" data-tab="ddt">
       <span class="tabbtn-icon"><svg viewBox="0 0 48 48"><defs>
@@ -1874,7 +1880,7 @@ div:has(> h1.serif):has(> .close-word) > .close-word { position: absolute; right
   <circle cx="22.700" cy="35" r="5" fill="#C8863E" stroke="#7C4A1B" stroke-width="1"/>
   <ellipse cx="21" cy="33.600" rx="1.500" ry="1.800" fill="#fff" opacity="0.595"/>
   <path d="M21.200 9.500v5" stroke="#fff" stroke-width="1.200" stroke-linecap="round" opacity="0.7"/></svg></span>
-      <span class="tabbtn-3line">Desired<br>Dough<br>Calculator</span>
+      <span class="tabbtn-2line">Desired<br>Dough</span>
     </button>
     <button type="button" class="tabbtn tab-bakelog" id="bottomBakeLogBtn_7" data-action="open-bake-log">
       <span class="tabbtn-icon"><svg viewBox="0 0 48 48"><defs>
@@ -9039,7 +9045,7 @@ async function actionCreatePdfBakeLog() {
       <button type="button" class="phase-row" id="settingsMixerPickBtn" style="background:#E5DDF6; border-color:#C9BCE6;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="smx_body2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A7F88"/><stop offset=".55" stop-color="#4A4E56"/><stop offset="1" stop-color="#2A2C31"/></linearGradient><linearGradient id="smx_bowl2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".45" stop-color="#F1F3F6"/><stop offset="1" stop-color="#7A808A"/></linearGradient><linearGradient id="smx_base2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43464D"/><stop offset="1" stop-color="#1F2125"/></linearGradient><radialGradient id="smx_dough2" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#EBCB8E"/></radialGradient><filter id="smx_d2" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44.5" rx="17" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#smx_d2)"> <rect x="7" y="37" width="34" height="7" rx="3" fill="url(#smx_base2)" stroke="#00000030"/> <rect x="31" y="9" width="9" height="30" rx="3.5" fill="url(#smx_body2)" stroke="#00000030"/> <rect x="12" y="7" width="28" height="9" rx="4.5" fill="url(#smx_body2)" stroke="#00000030"/> <path d="M9 24h24l-2.2 12.5c-.3 1.6-1.6 2.5-3.2 2.5H14.4c-1.6 0-2.9-.9-3.2-2.5Z" fill="url(#smx_bowl2)" stroke="#00000035"/></g><ellipse cx="21" cy="24.2" rx="12" ry="2.6" fill="#5E646E"/><ellipse cx="21" cy="24.6" rx="9.5" ry="2" fill="url(#smx_dough2)"/><path d="M21 16v4.5c0 1.4 2.4 1.6 2.4 3s-2.4 1.6-2.4 3" fill="none" stroke="#C9CDD4" stroke-width="2" stroke-linecap="round"/><path d="M14 10.5h20" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".35"/><path d="M33.5 13v22" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".25"/><path d="M12.5 27.5l1.4 8" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></svg></span><span class="serif p-name">Choose your mixer<span class="s-sub" id="settingsMixerPickSub">OONI Mixer Pro</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9662;</span></button>
       <div id="mixerPickList" class="mixer-pick-list" style="display:none;"></div>
     </div>
-    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.89</p>
+    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.90</p>
   </div>
 </div>
 
@@ -9094,7 +9100,9 @@ async function actionCreatePdfBakeLog() {
     <div style="font-size:15px; color:var(--ink); line-height:1.5;">
       <p style="margin:0 0 10px; color:var(--muted);">A simple guide for this bake timer.</p>
       <div style="margin:0 0 10px; padding:10px 12px; border-radius:12px; background:var(--accent-bg, #F8E6F1); border:1px solid var(--line);">
-        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.89</p>
+        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.90</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;"><strong>Slimmer bottom bar.</strong> Much less empty space under the taskbar, so you see more of each page. The calculator buttons now read <strong>Starter &amp; Levain</strong>, <strong>Loaf Weight</strong> and <strong>Desired Dough</strong>.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.89</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;"><strong>Your bake in progress is protected.</strong> A device that opens with old or empty data can no longer wipe a bake that&rsquo;s running on another device: the app now reads the cloud before it sends anything, and an empty bake is never allowed to replace one with steps started or done. Only <strong>End Session</strong> &rarr; Save or Discard closes a bake.</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;"><strong>Safety copies.</strong> As you bake, copies are kept on each device and in the cloud. If a bake ever goes missing: Settings &rarr; <strong>Save &amp; Backup</strong> &rarr; <strong>Restore</strong> &rarr; pick the copy &rarr; tap <strong>Restore</strong> twice.</p>
         <p style="margin:0 0 4px; font-weight:700;">v2.88</p>
@@ -9515,6 +9523,14 @@ async function actionCreatePdfBakeLog() {
   }
   document.addEventListener("input", (e) => { if (e.target && e.target.id === "notes") paint(); });
   setInterval(paint, 1500); setTimeout(paint, 400);
+})();
+</script>
+<script>
+(function () {
+  function setTabbarH() {
+    try { const n = document.querySelector("nav.tabbar"); if (n) document.documentElement.style.setProperty("--tabbarH", n.offsetHeight + "px"); } catch (e) {}
+  }
+  setTabbarH(); window.addEventListener("resize", setTabbarH); window.addEventListener("load", setTabbarH); setTimeout(setTabbarH, 500);
 })();
 </script>
 </body>
