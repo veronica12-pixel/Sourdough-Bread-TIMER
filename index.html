@@ -1024,6 +1024,12 @@
 .save-sheet .sv-status { margin: 6px 0 0; font-size: 12px; color: color-mix(in srgb, var(--tink) 65%, #3B2F22); }
 .save-sheet .sv-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .safety-list { display: flex; flex-direction: column; gap: 6px; }
+#undoEndBar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--tabbarH, 100px) + 10px); width: calc(100% - 24px); max-width: 396px; box-sizing: border-box; z-index: 60;
+  display: flex; align-items: center; gap: 8px; padding: 10px 10px 10px 14px; border-radius: 16px; background: #FFF8EC; border: 1px solid #E8C8A4; box-shadow: 0 6px 18px rgba(110,80,40,.25); }
+#undoEndBar .ue-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; font-size: 13px; color: #6f5f4c; }
+#undoEndBar .ue-txt b { font-size: 15px; color: #3B2F22; }
+#undoEndBar .pill { flex: 0 0 auto; font-size: 15px; padding: 7px 14px 7px 7px; gap: 7px; white-space: nowrap; }
+#undoEndBar .close-word { flex: 0 0 auto; font-size: 11px; }
 .safety-empty { margin: 0; font-size: 13px; color: #9a8a76; font-style: italic; }
 .safety-row { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.6); border: 1px solid var(--tint-border, #E8C8A4); border-radius: 12px; padding: 7px 8px 7px 10px; }
 .safety-row .sf-txt { flex: 1 1 auto; min-width: 0; line-height: 1.25; }
@@ -1389,6 +1395,12 @@ nav.tabbar { padding: 4px 4px calc(2px + env(safe-area-inset-bottom) * 0.4) !imp
 nav.tabbar .tabbtn { padding-top: 4px !important; padding-bottom: 4px !important; gap: 1px !important; }
 nav.tabbar .tabbtn-icon, nav.tabbar .tabbtn-icon svg { width: 38px !important; height: 38px !important; }
 nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
+
+/* v2.93 Editing lock: same size as the other Settings buttons, the 3D lock stands on its own */
+#settingsOverlay .settings-lock { padding: 3px 10px 3px 8px !important; gap: 10px !important; }
+#settingsOverlay .lock-ico { width: 28px !important; height: 28px !important; align-items: center; justify-content: center; overflow: visible; }
+#settingsOverlay .lock-ico svg { width: 30px !important; height: 30px !important; margin: 0; filter: drop-shadow(0 1.5px 1.5px rgba(90,60,30,.35)); }
+#settingsOverlay .settings-lock .p-name { font-size: 16px !important; }
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -1520,7 +1532,7 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
 
     <div style="height:1px; background:var(--line); margin:8px 4px 0;"></div>
 
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.90</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.93</p>
   </div>
 
   <!-- RECIPE TAB -->
@@ -1548,7 +1560,7 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
       <textarea id="recipeNotesInput" placeholder="Notes about this recipe&hellip;" style="width:100%; box-sizing:border-box; height:120px; max-height:220px; overflow-y:auto; resize:vertical; border-radius:12px; border:1px solid var(--line-strong); padding:10px 12px; font-size:15px; font-family:inherit; color:var(--ink); line-height:1.4;"></textarea>
     </div>
     <button type="button" id="recipeBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.90</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.93</p>
   </div>
 
   <!-- TESTIMONIALS TAB -->
@@ -1570,7 +1582,7 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
       </label>
     </div>
     <button type="button" id="testimonialsBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.90</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.93</p>
   </div>
 
   <!-- CALCULATOR TAB -->
@@ -1699,7 +1711,7 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
 
 
     <button type="button" id="calculatorBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.90</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.93</p>
   </div>
 
   <!-- DDT CALCULATOR TAB -->
@@ -1746,7 +1758,7 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
     </div>
 
     <button type="button" id="ddtBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.90</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.93</p>
   </div>
 
   <!-- LOAF WEIGHT CALCULATOR TAB -->
@@ -1787,7 +1799,7 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
     </div>
 
     <button type="button" id="loafWeightBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v2.90</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v2.93</p>
   </div>
 
   <button type="button" id="editCornerBox" class="edit-corner" aria-label="Editing unlocked - tap to lock"><span class="unlock-edit"><span class="ue-pen">&#9999;&#65039;</span><span class="ue-word">EDIT</span></span><span class="unlock-hint">&#128275; Tap to lock</span></button>
@@ -2753,6 +2765,7 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
           inclusions: (s.inclusions || []).map((i) => ({ ...i })),
         };
       });
+      try { const prev = JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); if (prev && prev.restoredAt && prev.sessionStartedAt === sessionStartedAt) data.restoredAt = prev.restoredAt; } catch (e) {}
       localStorage.setItem(SESSION_KEY, JSON.stringify(data));
       try { saveSafetyCopy(data); } catch (e) {}
     } catch (e) {}
@@ -6713,7 +6726,7 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
   ${phases}
   ${folds}
   ${notes}
-  <div class="footer">Sourdough Bake Timer · printed ${new Date().toLocaleString()}</div>
+  <div class="footer">Sourdough Bake Timer · printed ${new Date().toLocaleString([], { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })}</div>
   <button type="button" onclick="window.close()" style="margin-top:16px; border:none; border-radius:999px; padding:12px 20px; font-size:14px; font-weight:700; font-family:system-ui, sans-serif; background:#5a9a78; color:#fff; cursor:pointer;">Close</button>
   <script>
     window.onload = function () {
@@ -6851,8 +6864,7 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
     return true;
   }
   function iphoneAskBtn(key, mins, on) {
-    const m = iphoneMode();
-    if (!m.on || m.mode !== "ask" || !on) return "";
+    // v2.91: the digital iPhone Clock button always shows, on every device
     return `<div style="display:flex; flex-direction:column; gap:6px; flex:1;"><label style="font-size:14px; font-weight:600; color:var(--ink);">iPhone Clock</label><button type="button" class="iphone-now${(window.__iphSent && window.__iphSent[key] > Date.now()) ? " sent" : ""}" data-role="iphoneNow" data-key="${key}" title="Ring my iPhone Clock"><span class="dig-screen"><span class="dig-txt">${window.__digLabel ? window.__digLabel(key) : "--:--"}</span></span></button></div>`;
   }
   window.__iphoneAskBtn = iphoneAskBtn;
@@ -7661,7 +7673,19 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
     setTimeout(() => { try { box.remove(); } catch (e) {} }, 5200);
     playFanfare();
   }
+  const UNDO_END_KEY = "sdUndoEnd"; // local only
+  function rememberEndedBake() {
+    try {
+      snapshotSession();
+      const sess = localStorage.getItem(SESSION_KEY);
+      if (!sess || !sessionProgress(sess)) return;
+      const top = getBakeLog()[0];
+      const bakeId = top && (Date.now() - new Date(top.date).getTime() < 120000) ? top.id : null;
+      localStorage.setItem(UNDO_END_KEY, JSON.stringify({ at: Date.now(), bakeId, session: sess }));
+    } catch (e) {}
+  }
   function resetSessionAfterRecap() {
+    rememberEndedBake();
     phases = makePhases();
     foldsAlarmOn = true; foldsAlarmMinutes = 30;
     FOLD_GROUPS.forEach((g) => {
@@ -7692,7 +7716,68 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
     clearSavedSession();
     if (typeof applyFlatBakePreset === "function") applyFlatBakePreset();
     render();
+    try { showUndoEndBar(); } catch (e) {}
   }
+
+  // ----- Undo End Session (v2.92) -----
+  const UNDO_WINDOW_MS = 30 * 60 * 1000;
+  function getUndoEnd() {
+    try { const u = JSON.parse(localStorage.getItem(UNDO_END_KEY) || "null"); if (u && Date.now() - u.at < UNDO_WINDOW_MS) return u; } catch (e) {}
+    return null;
+  }
+  // Put a bake back exactly as it was, take its entry out of the Bake Log, send it to the cloud and reload.
+  function bringBakeBack(sessJson, bakeIds) {
+    const sess = JSON.parse(sessJson);
+    sess.restoredAt = Date.now();
+    sess.sessionStarted = true;
+    const ids = (bakeIds || []).filter((x) => x !== null && x !== undefined).map(String);
+    if (ids.length) {
+      const del = new Set(parseList(localStorage.getItem(BAKE_DELETED_KEY)).map(String));
+      ids.forEach((id) => del.add(id));
+      localStorage.setItem(BAKE_DELETED_KEY, JSON.stringify([...del]));
+      localStorage.setItem("sourdoughBakeLog", JSON.stringify(getBakeLog().filter((r) => !ids.includes(String(r.id)))));
+    }
+    localStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+    try { localStorage.removeItem(UNDO_END_KEY); } catch (e) {}
+    const done = () => location.reload();
+    try {
+      if (syncRef && syncFirstPullDone) {
+        const data = getAllAppData(); const at = Date.now();
+        try { localStorage.setItem("sourdoughSyncLastApplied", String(at)); } catch (e) {}
+        clearTimeout(syncPushTimer);
+        syncRef.update({ updatedAt: at, localStorage: data.localStorage }).then(done, done);
+        setTimeout(done, 4000);
+        return;
+      }
+    } catch (e) {}
+    setTimeout(done, 300);
+  }
+  window.__bringBakeBack = bringBakeBack;
+  function showUndoEndBar() {
+    let bar = document.getElementById("undoEndBar");
+    const u = getUndoEnd();
+    if (!u || (typeof sessionStarted !== "undefined" && sessionStarted && sessionProgress(localStorage.getItem(SESSION_KEY)))) { if (bar) bar.remove(); return; }
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "undoEndBar";
+      bar.innerHTML = '<div class="ue-txt"><b>' + (u.bakeId ? "Bake saved to Bake Log" : "Bake ended") + '</b><span>Ended by mistake? Tap Undo.</span></div>' +
+        '<button type="button" class="pill solid" id="undoEndBtn"><span class="pill-ico">&#8617;&#65039;</span>Undo</button>' +
+        '<button type="button" class="close-word" id="undoEndClose">CLOSE</button>';
+      document.body.appendChild(bar);
+    }
+  }
+  document.addEventListener("click", (ev) => {
+    const t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest("#undoEndClose")) { const b = document.getElementById("undoEndBar"); if (b) b.remove(); return; }
+    if (t.closest("#undoEndBtn")) {
+      const u = getUndoEnd(); if (!u) { const b = document.getElementById("undoEndBar"); if (b) b.remove(); return; }
+      const btn = t.closest("#undoEndBtn"); btn.innerHTML = '<span class="pill-ico">&#9989;</span>Bringing it back…';
+      try { bringBakeBack(u.session, [u.bakeId]); } catch (e) { alert("Undo failed: " + (e && e.message ? e.message : e)); }
+    }
+  });
+  setTimeout(() => { try { showUndoEndBar(); } catch (e) {} }, 1500);
+  setInterval(() => { try { if (document.getElementById("undoEndBar") && !getUndoEnd()) document.getElementById("undoEndBar").remove(); } catch (e) {} }, 30000);
 
   el("startNewBakeBtn").addEventListener("click", async () => {
     await saveBakeToLog();
@@ -8255,7 +8340,7 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
   function dropStaleSession() {
     try {
       const raw = localStorage.getItem(SESSION_KEY); if (!raw) return false;
-      const sess = JSON.parse(raw); const started = sess && sess.sessionStartedAt;
+      const sess = JSON.parse(raw); const started = sess && Math.max(sess.sessionStartedAt || 0, sess.restoredAt || 0);
       if (!started) return false;
       const newest = parseList(localStorage.getItem("sourdoughBakeLog")).reduce((m, r) => Math.max(m, new Date(r.date).getTime() || 0), 0);
       if (newest > started) { localStorage.removeItem(SESSION_KEY); return true; }
@@ -8623,7 +8708,7 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
     try {
       const d = new Date(ms);
       const today = new Date();
-      const t = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      const t = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
       if (d.toDateString() === today.toDateString()) return "Today " + t;
       const y = new Date(today); y.setDate(y.getDate() - 1);
       if (d.toDateString() === y.toDateString()) return "Yesterday " + t;
@@ -8680,21 +8765,18 @@ nav.tabbar .tabbtn-2line { font-size: 10.5px; line-height: 1.15; }
     try {
       const cur = localStorage.getItem(SESSION_KEY);
       if (cur && cur !== x.session) saveSafetyCopy(cur, "before restore");
-      localStorage.setItem(SESSION_KEY, x.session);
+      // If this same bake was already saved to the Bake Log (ended by mistake),
+      // take that entry out so it isn't there twice when you finish.
+      const sess = JSON.parse(x.session);
+      const started = sess.sessionStartedAt || 0;
+      const name = (sess.recipeName || "").trim() || "Untitled bake";
+      const ids = started ? getBakeLog().filter((r) => {
+        const t = new Date(r.date).getTime() || 0;
+        return t >= started && t - started < 3 * 86400000 && String(r.recipeName || "").trim() === name;
+      }).map((r) => r.id) : [];
+      b.innerHTML = '<span class="pill-ico">&#9989;</span>Restored';
+      bringBakeBack(x.session, ids);
     } catch (e) { alert("Could not restore: " + (e && e.message ? e.message : e)); return; }
-    b.innerHTML = '<span class="pill-ico">&#9989;</span>Restored';
-    const done = () => location.reload();
-    try {
-      if (syncRef && syncFirstPullDone) {
-        const data = getAllAppData(); const at = Date.now();
-        try { localStorage.setItem("sourdoughSyncLastApplied", String(at)); } catch (e) {}
-        clearTimeout(syncPushTimer);
-        syncRef.update({ updatedAt: at, localStorage: data.localStorage }).then(done, done);
-        setTimeout(done, 4000);
-        return;
-      }
-    } catch (e) {}
-    setTimeout(done, 300);
   });
 
   function closeSavePanel() {
@@ -9038,14 +9120,14 @@ async function actionCreatePdfBakeLog() {
     </div>
     <div class="settings-list">
       <button type="button" class="phase-row settings-lock" id="bakeLogLockBtn3" style="background:#F6DDD3; border-color:#E6BFB0;"><span class="lock-ico" id="settingsLockIco"><svg viewBox="0 0 48 48" overflow="visible"><defs><linearGradient id="lkc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFAE5A"/><stop offset="1" stop-color="#A45A1A"/></linearGradient><radialGradient id="lkm" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#F2D69A"/></radialGradient><linearGradient id="lkb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE68A"/><stop offset=".55" stop-color="#E0A91E"/><stop offset="1" stop-color="#8A5C06"/></linearGradient><linearGradient id="lks" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".5" stop-color="#EEF1F5"/><stop offset="1" stop-color="#6F747E"/></linearGradient><filter id="lkd" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#3b2a14" flood-opacity="0.38"/></filter></defs><path d="M14 13.5V6.5a10 10 0 0 1 20 0V13.5" fill="none" stroke="url(#lks)" stroke-width="4.8" stroke-linecap="round"/><g transform="translate(4.80 10.00) scale(0.8)"><ellipse cx="24" cy="46.5" rx="15" ry="1.8" fill="#3b2a14" opacity=".16"/><path d="M9 45V22C3 20.5 3 7.5 13.5 6.5C18 2.5 30 2.5 34.5 6.5C45 7.5 45 20.5 39 22V45Z" fill="url(#lkc)" stroke="#00000030" filter="url(#lkd)"/><path d="M12.5 42V19.8C8 18.8 8 10 15 9.6C18.8 6.4 29.2 6.4 33 9.6C40 10 40 18.8 35.5 19.8V42Z" fill="url(#lkm)"/><ellipse cx="17" cy="15" rx="1.2" ry="0.96" fill="#E2BC72" opacity=".55"/><ellipse cx="30" cy="13" rx="1" ry="0.8" fill="#E2BC72" opacity=".55"/><ellipse cx="20" cy="27" rx="0.9" ry="0.7200000000000001" fill="#E2BC72" opacity=".55"/><ellipse cx="31" cy="31" rx="1.3" ry="1.04" fill="#E2BC72" opacity=".55"/><ellipse cx="17" cy="36" rx="1" ry="0.8" fill="#E2BC72" opacity=".55"/><ellipse cx="26" cy="20" rx="0.8" ry="0.6400000000000001" fill="#E2BC72" opacity=".55"/><path d="M15 12.5c3-2.4 7-3.2 10-2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".7"/></g><circle cx="24" cy="28.5" r="4.2" fill="#5A3A10"/><path d="M21.9 30.0h4.2l1.5 8.8h-7.1Z" fill="#5A3A10"/></svg></span><span class="serif p-name"><span id="settingsLockTitle">Editing Locked</span><span class="s-sub" id="settingsLockSub">Tap to unlock and edit entries.</span></span></button>
-      <button type="button" class="phase-row" id="settingsHelpBtn" style="background:#F7E2CB; border-color:#E8C8A4;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="sh_b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6B5B"/><stop offset="1" stop-color="#143A31"/></linearGradient><linearGradient id="sh_p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#EAD9B6"/></linearGradient><filter id="sh_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44" rx="14" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#sh_d)"><rect x="11" y="7" width="28" height="34" rx="3" fill="url(#sh_p)" stroke="#00000030"/><rect x="9" y="5" width="27" height="34" rx="3" fill="url(#sh_b)" stroke="#00000030"/></g><rect x="14" y="11" width="17" height="7" rx="1.5" fill="#FBEFC8"/><text x="22.5" y="34" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="13" fill="#FBEFC8">?</text><path d="M12 9v26" stroke="#fff" stroke-width="1.6" opacity=".35" stroke-linecap="round"/></svg></span><span class="serif p-name">How to use this app<span class="s-sub">Step-by-step guide &amp; what&rsquo;s new</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
-      <button type="button" class="phase-row" id="settingsSaveBtn" style="background:#F5E8BE; border-color:#E4D393;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="sd_b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E7BC4"/><stop offset="1" stop-color="#4A3A7E"/></linearGradient><linearGradient id="sd_l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#EADFC8"/></linearGradient><filter id="sd_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44" rx="14" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#sd_d)"><path d="M8 9a3 3 0 0 1 3-3h22l7 7v24a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3Z" fill="url(#sd_b)" stroke="#00000030"/></g><rect x="14" y="6" width="17" height="11" rx="1.5" fill="#D9D3E8"/><rect x="25" y="8" width="4" height="7" rx="1" fill="#4A3A7E"/><rect x="13" y="24" width="22" height="14" rx="2" fill="url(#sd_l)"/><path d="M16 29h16M16 33h12" stroke="#B9A88A" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="serif p-name">Save &amp; Backup<span class="s-sub">Save a copy, restore, PDF, sync, share</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
-      <button type="button" class="phase-row" id="settingsIosAlarmBtn" style="background:#E3EBCB; border-color:#C6D3A0;"><span class="phase-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="27" y="3" width="10" height="7" rx="2" fill="#C98A47"/><rect x="45" y="11" width="7" height="6" rx="2" fill="#C98A47" transform="rotate(40 48 14)"/><circle cx="32" cy="36" r="24" fill="#B3712F"/><circle cx="32" cy="36" r="20" fill="#FFF3DC"/><g stroke="#B3712F" stroke-width="2" stroke-linecap="round"><path d="M32 18v4M32 50v4M14 36h4M46 36h4"/></g><path d="M32 36V23" stroke="#5B4B7A" stroke-width="3" stroke-linecap="round"/><path d="M32 36l8 5" stroke="#E091C7" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="36" r="3" fill="#5B4B7A"/></svg></span><span class="serif p-name">iPhone Alarm<span class="s-sub">Rings even when the phone is asleep</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
-      <button type="button" class="phase-row" id="settingsMixerBtn" style="background:#D8E4EA; border-color:#B2C8D4;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="smx_body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A7F88"/><stop offset=".55" stop-color="#4A4E56"/><stop offset="1" stop-color="#2A2C31"/></linearGradient><linearGradient id="smx_bowl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".45" stop-color="#F1F3F6"/><stop offset="1" stop-color="#7A808A"/></linearGradient><linearGradient id="smx_base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43464D"/><stop offset="1" stop-color="#1F2125"/></linearGradient><radialGradient id="smx_dough" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#EBCB8E"/></radialGradient><filter id="smx_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44.5" rx="17" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#smx_d)"> <rect x="7" y="37" width="34" height="7" rx="3" fill="url(#smx_base)" stroke="#00000030"/> <rect x="31" y="9" width="9" height="30" rx="3.5" fill="url(#smx_body)" stroke="#00000030"/> <rect x="12" y="7" width="28" height="9" rx="4.5" fill="url(#smx_body)" stroke="#00000030"/> <path d="M9 24h24l-2.2 12.5c-.3 1.6-1.6 2.5-3.2 2.5H14.4c-1.6 0-2.9-.9-3.2-2.5Z" fill="url(#smx_bowl)" stroke="#00000035"/></g><ellipse cx="21" cy="24.2" rx="12" ry="2.6" fill="#5E646E"/><ellipse cx="21" cy="24.6" rx="9.5" ry="2" fill="url(#smx_dough)"/><path d="M21 16v4.5c0 1.4 2.4 1.6 2.4 3s-2.4 1.6-2.4 3" fill="none" stroke="#C9CDD4" stroke-width="2" stroke-linecap="round"/><path d="M14 10.5h20" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".35"/><path d="M33.5 13v22" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".25"/><path d="M12.5 27.5l1.4 8" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></svg></span><span class="serif p-name"><span id="settingsMixerName">OONI Mixer Pro</span><span class="s-sub" id="settingsMixerSub">Shown on the Bake page</span></span><span class="warm-toggle on" id="settingsMixerToggle" style="width:84px; flex:none; pointer-events:none;"><span class="warm-ico">&#127838;</span><span class="warm-txt">On</span></span></button>
-      <button type="button" class="phase-row" id="settingsMixerPickBtn" style="background:#E5DDF6; border-color:#C9BCE6;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="smx_body2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A7F88"/><stop offset=".55" stop-color="#4A4E56"/><stop offset="1" stop-color="#2A2C31"/></linearGradient><linearGradient id="smx_bowl2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".45" stop-color="#F1F3F6"/><stop offset="1" stop-color="#7A808A"/></linearGradient><linearGradient id="smx_base2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43464D"/><stop offset="1" stop-color="#1F2125"/></linearGradient><radialGradient id="smx_dough2" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#EBCB8E"/></radialGradient><filter id="smx_d2" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44.5" rx="17" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#smx_d2)"> <rect x="7" y="37" width="34" height="7" rx="3" fill="url(#smx_base2)" stroke="#00000030"/> <rect x="31" y="9" width="9" height="30" rx="3.5" fill="url(#smx_body2)" stroke="#00000030"/> <rect x="12" y="7" width="28" height="9" rx="4.5" fill="url(#smx_body2)" stroke="#00000030"/> <path d="M9 24h24l-2.2 12.5c-.3 1.6-1.6 2.5-3.2 2.5H14.4c-1.6 0-2.9-.9-3.2-2.5Z" fill="url(#smx_bowl2)" stroke="#00000035"/></g><ellipse cx="21" cy="24.2" rx="12" ry="2.6" fill="#5E646E"/><ellipse cx="21" cy="24.6" rx="9.5" ry="2" fill="url(#smx_dough2)"/><path d="M21 16v4.5c0 1.4 2.4 1.6 2.4 3s-2.4 1.6-2.4 3" fill="none" stroke="#C9CDD4" stroke-width="2" stroke-linecap="round"/><path d="M14 10.5h20" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".35"/><path d="M33.5 13v22" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".25"/><path d="M12.5 27.5l1.4 8" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></svg></span><span class="serif p-name">Choose your mixer<span class="s-sub" id="settingsMixerPickSub">OONI Mixer Pro</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9662;</span></button>
+      <button type="button" class="phase-row" id="settingsHelpBtn" style="display:none; background:#F7E2CB; border-color:#E8C8A4;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="sh_b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6B5B"/><stop offset="1" stop-color="#143A31"/></linearGradient><linearGradient id="sh_p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#EAD9B6"/></linearGradient><filter id="sh_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44" rx="14" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#sh_d)"><rect x="11" y="7" width="28" height="34" rx="3" fill="url(#sh_p)" stroke="#00000030"/><rect x="9" y="5" width="27" height="34" rx="3" fill="url(#sh_b)" stroke="#00000030"/></g><rect x="14" y="11" width="17" height="7" rx="1.5" fill="#FBEFC8"/><text x="22.5" y="34" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="13" fill="#FBEFC8">?</text><path d="M12 9v26" stroke="#fff" stroke-width="1.6" opacity=".35" stroke-linecap="round"/></svg></span><span class="serif p-name">How to use this app<span class="s-sub">Step-by-step guide &amp; what&rsquo;s new</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
+      <button type="button" class="phase-row" id="settingsSaveBtn" style="background:#F7E2CB; border-color:#E8C8A4;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="sd_b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E7BC4"/><stop offset="1" stop-color="#4A3A7E"/></linearGradient><linearGradient id="sd_l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#EADFC8"/></linearGradient><filter id="sd_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44" rx="14" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#sd_d)"><path d="M8 9a3 3 0 0 1 3-3h22l7 7v24a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3Z" fill="url(#sd_b)" stroke="#00000030"/></g><rect x="14" y="6" width="17" height="11" rx="1.5" fill="#D9D3E8"/><rect x="25" y="8" width="4" height="7" rx="1" fill="#4A3A7E"/><rect x="13" y="24" width="22" height="14" rx="2" fill="url(#sd_l)"/><path d="M16 29h16M16 33h12" stroke="#B9A88A" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="serif p-name">Save &amp; Backup<span class="s-sub">Save a copy, restore, PDF, sync, share</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
+      <button type="button" class="phase-row" id="settingsIosAlarmBtn" style="background:#F5E8BE; border-color:#E4D393;"><span class="phase-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="27" y="3" width="10" height="7" rx="2" fill="#C98A47"/><rect x="45" y="11" width="7" height="6" rx="2" fill="#C98A47" transform="rotate(40 48 14)"/><circle cx="32" cy="36" r="24" fill="#B3712F"/><circle cx="32" cy="36" r="20" fill="#FFF3DC"/><g stroke="#B3712F" stroke-width="2" stroke-linecap="round"><path d="M32 18v4M32 50v4M14 36h4M46 36h4"/></g><path d="M32 36V23" stroke="#5B4B7A" stroke-width="3" stroke-linecap="round"/><path d="M32 36l8 5" stroke="#E091C7" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="36" r="3" fill="#5B4B7A"/></svg></span><span class="serif p-name">iPhone Alarm<span class="s-sub">Rings even when the phone is asleep</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9654;</span></button>
+      <button type="button" class="phase-row" id="settingsMixerBtn" style="background:#E3EBCB; border-color:#C6D3A0;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="smx_body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A7F88"/><stop offset=".55" stop-color="#4A4E56"/><stop offset="1" stop-color="#2A2C31"/></linearGradient><linearGradient id="smx_bowl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".45" stop-color="#F1F3F6"/><stop offset="1" stop-color="#7A808A"/></linearGradient><linearGradient id="smx_base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43464D"/><stop offset="1" stop-color="#1F2125"/></linearGradient><radialGradient id="smx_dough" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#EBCB8E"/></radialGradient><filter id="smx_d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44.5" rx="17" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#smx_d)"> <rect x="7" y="37" width="34" height="7" rx="3" fill="url(#smx_base)" stroke="#00000030"/> <rect x="31" y="9" width="9" height="30" rx="3.5" fill="url(#smx_body)" stroke="#00000030"/> <rect x="12" y="7" width="28" height="9" rx="4.5" fill="url(#smx_body)" stroke="#00000030"/> <path d="M9 24h24l-2.2 12.5c-.3 1.6-1.6 2.5-3.2 2.5H14.4c-1.6 0-2.9-.9-3.2-2.5Z" fill="url(#smx_bowl)" stroke="#00000035"/></g><ellipse cx="21" cy="24.2" rx="12" ry="2.6" fill="#5E646E"/><ellipse cx="21" cy="24.6" rx="9.5" ry="2" fill="url(#smx_dough)"/><path d="M21 16v4.5c0 1.4 2.4 1.6 2.4 3s-2.4 1.6-2.4 3" fill="none" stroke="#C9CDD4" stroke-width="2" stroke-linecap="round"/><path d="M14 10.5h20" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".35"/><path d="M33.5 13v22" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".25"/><path d="M12.5 27.5l1.4 8" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></svg></span><span class="serif p-name"><span id="settingsMixerName">OONI Mixer Pro</span><span class="s-sub" id="settingsMixerSub">Shown on the Bake page</span></span><span class="warm-toggle on" id="settingsMixerToggle" style="width:84px; flex:none; pointer-events:none;"><span class="warm-ico">&#127838;</span><span class="warm-txt">On</span></span></button>
+      <button type="button" class="phase-row" id="settingsMixerPickBtn" style="background:#D8E4EA; border-color:#B2C8D4;"><span class="phase-ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="smx_body2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A7F88"/><stop offset=".55" stop-color="#4A4E56"/><stop offset="1" stop-color="#2A2C31"/></linearGradient><linearGradient id="smx_bowl2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A8F99"/><stop offset=".45" stop-color="#F1F3F6"/><stop offset="1" stop-color="#7A808A"/></linearGradient><linearGradient id="smx_base2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43464D"/><stop offset="1" stop-color="#1F2125"/></linearGradient><radialGradient id="smx_dough2" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#EBCB8E"/></radialGradient><filter id="smx_d2" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3b2a14" flood-opacity="0.4"/></filter></defs><ellipse cx="24" cy="44.5" rx="17" ry="2.4" fill="#3b2a14" opacity=".18"/><g filter="url(#smx_d2)"> <rect x="7" y="37" width="34" height="7" rx="3" fill="url(#smx_base2)" stroke="#00000030"/> <rect x="31" y="9" width="9" height="30" rx="3.5" fill="url(#smx_body2)" stroke="#00000030"/> <rect x="12" y="7" width="28" height="9" rx="4.5" fill="url(#smx_body2)" stroke="#00000030"/> <path d="M9 24h24l-2.2 12.5c-.3 1.6-1.6 2.5-3.2 2.5H14.4c-1.6 0-2.9-.9-3.2-2.5Z" fill="url(#smx_bowl2)" stroke="#00000035"/></g><ellipse cx="21" cy="24.2" rx="12" ry="2.6" fill="#5E646E"/><ellipse cx="21" cy="24.6" rx="9.5" ry="2" fill="url(#smx_dough2)"/><path d="M21 16v4.5c0 1.4 2.4 1.6 2.4 3s-2.4 1.6-2.4 3" fill="none" stroke="#C9CDD4" stroke-width="2" stroke-linecap="round"/><path d="M14 10.5h20" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".35"/><path d="M33.5 13v22" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".25"/><path d="M12.5 27.5l1.4 8" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></svg></span><span class="serif p-name">Choose your mixer<span class="s-sub" id="settingsMixerPickSub">OONI Mixer Pro</span></span><span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:14px;">&#9662;</span></button>
       <div id="mixerPickList" class="mixer-pick-list" style="display:none;"></div>
     </div>
-    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.90</p>
+    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v2.93</p>
   </div>
 </div>
 
@@ -9100,7 +9182,15 @@ async function actionCreatePdfBakeLog() {
     <div style="font-size:15px; color:var(--ink); line-height:1.5;">
       <p style="margin:0 0 10px; color:var(--muted);">A simple guide for this bake timer.</p>
       <div style="margin:0 0 10px; padding:10px 12px; border-radius:12px; background:var(--accent-bg, #F8E6F1); border:1px solid var(--line);">
-        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.90</p>
+        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v2.93</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Settings is simpler: the How to use button is gone, and the Editing lock button is now the same size as the other buttons, with its 3D lock inside.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.92</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;"><strong>Undo End Session.</strong> Tapped End Session and Save (or Discard) by mistake? An <strong>Undo</strong> bar appears above the taskbar for 30 minutes. Tap it and the bake comes back exactly where it was, timers still running, and its Bake Log entry is removed.</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Restoring a safety copy (Settings &rarr; Save &amp; Backup &rarr; Restore) now also takes that bake&rsquo;s entry out of the Bake Log if it was already saved, and the bake stays restored on every device.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.91</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">The digital <strong>iPhone Clock</strong> button now always shows next to each alarm, on every device &mdash; no setting needed. Tap it to start your iPhone&rsquo;s Clock timer.</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Every time in the app is shown in <strong>24-hour</strong> format (for example 19:30), including the bake safety copies and the printed Bake Log.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v2.90</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;"><strong>Slimmer bottom bar.</strong> Much less empty space under the taskbar, so you see more of each page. The calculator buttons now read <strong>Starter &amp; Levain</strong>, <strong>Loaf Weight</strong> and <strong>Desired Dough</strong>.</p>
         <p style="margin:0 0 4px; font-weight:700;">v2.89</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;"><strong>Your bake in progress is protected.</strong> A device that opens with old or empty data can no longer wipe a bake that&rsquo;s running on another device: the app now reads the cloud before it sends anything, and an empty bake is never allowed to replace one with steps started or done. Only <strong>End Session</strong> &rarr; Save or Discard closes a bake.</p>
