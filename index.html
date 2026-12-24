@@ -1561,13 +1561,13 @@ html.big-text .donebig .tb-text b { font-size: 15.5px !important; }
 /* v3.12 OONI mixing chart */
 .oo-total { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 12px; background: linear-gradient(180deg,#F6E08A,#E7C54F); border: 1px solid #D2AE3A; color: #4B3A10; line-height: 1.2; }
 .oo-total b { font-family: Georgia, serif; font-size: 15.5px; white-space: nowrap; } .oo-total span { font-size: 12px; font-weight: 600; text-align: right; }
-.oo-head, .oo-row { display: grid; grid-template-columns: 22px minmax(0,1fr) 56px 40px 34px; column-gap: 6px; align-items: start; }
+.oo-head, .oo-row { display: grid; grid-template-columns: 22px minmax(0,1fr) 54px 38px 32px; column-gap: 5px; align-items: start; }
 .oo-head { padding: 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #85700F; text-align: center; }
 .oo-head span:first-child { grid-column: 1 / 3; text-align: left; }
 .oo-row { padding: 6px; border-radius: 12px; } .oo-row + .oo-row { border-top: 1px solid rgba(168,138,24,.28); border-top-left-radius: 0; border-top-right-radius: 0; }
 .oo-row.rest { background: rgba(255,255,255,.5); }
 .oo-row .mx-num { margin-top: 6px; } .oo-row .mx-unit, .oo-row .mx-min { width: 100% !important; box-sizing: border-box; }
-.oo-row .mx-name { width: 100%; box-sizing: border-box; font-weight: 700; font-size: 15.5px !important; line-height: 1.25; text-align: left !important; resize: none; overflow: hidden; min-height: 0; background: transparent !important; border: 1px solid transparent !important; box-shadow: none !important; padding: 6px 0 4px !important; display: block; overflow-wrap: break-word; }
+.oo-row .mx-name { width: 100%; box-sizing: border-box; font-weight: 700; font-size: 14.5px !important; letter-spacing: -.01em; line-height: 1.25; text-align: left !important; resize: none; overflow: hidden; min-height: 0; background: transparent !important; border: 1px solid transparent !important; box-shadow: none !important; padding: 6px 0 4px !important; display: block; overflow-wrap: break-word; }
 .oo-row .mx-name:focus { background: #fff !important; border-color: var(--line-strong) !important; border-radius: 8px; }
 .oo-row .mx-unit input, .oo-row .mx-min { text-align: center; padding-left: 4px !important; }
 html.big-text .oo-head, html.big-text .oo-row { grid-template-columns: 20px minmax(0,1fr) 50px 32px 28px; column-gap: 4px; padding-left: 0; padding-right: 0; }
@@ -1585,7 +1585,7 @@ html.big-text .oo-line { grid-template-columns: 1fr; gap: 0; }
 .oo-dd .p-name { flex: 1; min-width: 0; font-size: 16px; font-weight: 700; line-height: 1.2; color: var(--ink); } .oo-dd .s-sub { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 1px; }
 .oo-dd .sv-arrow { width: 32px; height: 32px; font-size: 14px; pointer-events: none; } .oo-dd .sv-arrow::before { content: "\25B6\FE0E"; } .oo-dd[open] .sv-arrow::before { content: "\25BC\FE0E"; }
 .oo-body { padding: 6px 12px 12px; font-size: 13.5px; line-height: 1.4; color: var(--ink); } .oo-body p { margin: 0; } .oo-body p + p { margin-top: 6px; }
-.oo-ready { background: #E3EBCB; border-color: #C6D3A0; } .oo-incl { background: #D6E8DB; border-color: #B0CDB8; } .oo-after { background: #D8E4EA; border-color: #B2C8D4; } .oo-tips { background: #E4DEEC; border-color: #C6BBD6; }
+.oo-ready { background: #E3EBCB; border-color: #C6D3A0; } .oo-incl { background: #D6E8DB; border-color: #B0CDB8; } .oo-after { background: #D8E4EA; border-color: #B2C8D4; }
 .oo-line { display: grid; grid-template-columns: 74px minmax(0,1fr); gap: 8px; padding: 4px 0; } .oo-line + .oo-line { border-top: 1px solid rgba(63,138,94,.2); }
 /* v3.09 Progress / Timeline / Notes: three across */
 .pn-pair { grid-template-columns: 1fr 1fr 1fr !important; gap: 8px !important; }
@@ -1774,7 +1774,7 @@ html.big-text .pn-pair { zoom: 0.84; }
 
     <div style="height:1px; background:var(--line); margin:8px 4px 0;"></div>
 
-    <p class="app-copyright">&copy; 2026 Thor · Timer v3.13</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v3.14</p>
   </div>
 
   <!-- RECIPE TAB -->
@@ -1802,7 +1802,7 @@ html.big-text .pn-pair { zoom: 0.84; }
       <textarea id="recipeNotesInput" placeholder="Notes about this recipe&hellip;" style="width:100%; box-sizing:border-box; height:120px; max-height:220px; overflow-y:auto; resize:vertical; border-radius:12px; border:1px solid var(--line-strong); padding:10px 12px; font-size:15px; font-family:inherit; color:var(--ink); line-height:1.4;"></textarea>
     </div>
     <button type="button" id="recipeBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v3.13</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v3.14</p>
   </div>
 
   <!-- TESTIMONIALS TAB -->
@@ -1824,7 +1824,7 @@ html.big-text .pn-pair { zoom: 0.84; }
       </label>
     </div>
     <button type="button" id="testimonialsBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v3.13</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v3.14</p>
   </div>
 
   <!-- CALCULATOR TAB -->
@@ -1953,7 +1953,7 @@ html.big-text .pn-pair { zoom: 0.84; }
 
 
     <button type="button" id="calculatorBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v3.13</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v3.14</p>
   </div>
 
   <!-- DDT CALCULATOR TAB -->
@@ -2000,7 +2000,7 @@ html.big-text .pn-pair { zoom: 0.84; }
     </div>
 
     <button type="button" id="ddtBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v3.13</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v3.14</p>
   </div>
 
   <!-- LOAF WEIGHT CALCULATOR TAB -->
@@ -2041,7 +2041,7 @@ html.big-text .pn-pair { zoom: 0.84; }
     </div>
 
     <button type="button" id="loafWeightBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v3.13</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v3.14</p>
   </div>
 
   <button type="button" id="editCornerBox" class="edit-corner" aria-label="Editing unlocked - tap to lock"><span class="unlock-edit"><span class="ue-pen">&#9999;&#65039;</span><span class="ue-word">EDIT</span></span><span class="unlock-hint">&#128275; Tap to lock</span></button>
@@ -7395,7 +7395,6 @@ html.big-text .pn-pair { zoom: 0.84; }
         <div class="oo-line"><b>Good</b><span>Cheese, jalape&ntilde;os, nuts, seeds, dried fruit, herbs</span></div>
         <div class="oo-line"><b>Not in the mixer</b><span>Wet ones (pesto, Nutella, jam, fresh blueberries): laminate them in before final shaping</span></div></div></details>
       <details class="oo-dd oo-after" data-oo="after"${ooOpen.after ? " open" : ""}><summary><span class="oo-ico">&#128080;</span><span class="serif p-name">After mixing<span class="s-sub">Stretch &amp; folds</span></span><span class="collapse-btn sv-arrow" aria-hidden="true"></span></summary><div class="oo-body"><p><b>1 round of stretch &amp; folds.</b> Two rounds at most.</p></div></details>
-      <details class="oo-dd oo-tips" data-oo="tips"${ooOpen.tips ? " open" : ""}><summary><span class="oo-ico">&#128161;</span><span class="serif p-name">Mixer tips<span class="s-sub">Hook, amount, changing steps</span></span><span class="collapse-btn sv-arrow" aria-hidden="true"></span></summary><div class="oo-body"><p>Use the spiral dough hook and breaker bar. The mixer works better with more dough, so a double recipe is ideal.</p><p>Change any step above; it&rsquo;s saved for next time. Choose another mixer in Settings.</p><p>Method: keepitsweetkitchen.com</p></div></details>
 ` : `
       <p class="phase-sub" style="margin:0;"><strong>${esc(mixerModel().name)}</strong> &middot; ${esc(mixerModel().note)}. Change any step; it&rsquo;s saved for next time. Choose another mixer in Settings.</p>`}`;
     panel.querySelectorAll("details[data-oo]").forEach((d) => d.addEventListener("toggle", () => { ooOpen[d.getAttribute("data-oo")] = d.open; }));
@@ -9710,7 +9709,7 @@ async function actionCreatePdfBakeLog() {
       <button type="button" class="phase-row" id="settingsBigTextBtn" style="background:#E5DDF6; border-color:#C9BCE6;"><span class="phase-ico aa-ico" aria-hidden="true"><svg viewBox="0 0 48 48" width="34" height="34"><defs><linearGradient id="aaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E78C8"/><stop offset="1" stop-color="#4E3B86"/></linearGradient></defs><text x="3" y="38" font-family="Georgia, serif" font-size="34" font-weight="700" fill="url(#aaG)" stroke="#00000022" stroke-width=".6">A</text><text x="27" y="38" font-family="Georgia, serif" font-size="22" font-weight="700" fill="url(#aaG)" stroke="#00000022" stroke-width=".5">a</text></svg></span><span class="serif p-name">Bigger text<span class="s-sub" id="settingsBigTextSub">Larger words and buttons</span></span><span class="warm-toggle" id="settingsBigTextToggle" style="width:84px; flex:none; pointer-events:none;"><span class="warm-ico">&#127838;</span><span class="warm-txt">Off</span></span></button>
       <div id="mixerPickList" class="mixer-pick-list" style="display:none;"></div>
     </div>
-    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v3.13</p>
+    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v3.14</p>
   </div>
 </div>
 
@@ -9765,10 +9764,12 @@ async function actionCreatePdfBakeLog() {
     <div style="font-size:15px; color:var(--ink); line-height:1.5;">
       <p style="margin:0 0 10px; color:var(--muted);">A simple guide for this bake timer.</p>
       <div style="margin:0 0 10px; padding:10px 12px; border-radius:12px; background:var(--accent-bg, #F8E6F1); border:1px solid var(--line);">
-        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v3.13</p>
+        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v3.14</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Removed the Mixer tips button from the OONI window.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v3.13</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">The words above every box are now centered over the box, and the <strong>iPhone Clock</strong> button has a new color instead of black. It still turns green-edged after you tap it.</p>
         <p style="margin:0 0 4px; font-weight:700;">v3.12</p>
-        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;"><strong>OONI mixing chart.</strong> The OONI Mixer Pro button now has the full chart: five steps with speed and minutes you can change. Tap the round check when a step is done and it turns green; the checks clear when you end the bake. Tap a button underneath for more: Is the dough ready?, Inclusions, After mixing, Mixer tips.</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;"><strong>OONI mixing chart.</strong> The OONI Mixer Pro button now has the full chart: five steps with speed and minutes you can change. Tap the round check when a step is done and it turns green; the checks clear when you end the bake. Tap a button underneath for more: Is the dough ready?, Inclusions, After mixing.</p>
         <p style="margin:0 0 4px; font-weight:700;">v3.11</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;"><strong>Timers count down.</strong> Every step with &ldquo;Ring after&rdquo; minutes now starts from those minutes and counts down, like the iPhone Clock. When the time is up, the extra time shows in red with a +. Steps without minutes still count up. Pre-Shape &amp; Bench Rest, Final Shaping and Uncovered Bake now start at 30 minutes.</p>
         <p style="margin:0 0 4px; font-weight:700;">v3.10</p>
