@@ -1146,7 +1146,7 @@ div:has(> [data-role="closePanel"]), div:has(> #closeFoldsBtn), div:has(> #close
 #iosAlarmOverlay .pill-ico { width: 26px; height: 26px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,.6); font-size: 15px; margin-right: 6px; }
 
 /* === v2.50 OONI Mixer Pro === */
-#mixerPanel { flex-direction: column; gap: 10px; }
+#mixerPanel { flex-direction: column; gap: 10px; width: 100%; }
 .mixer-box { gap: 6px !important; }
 .mixer-row { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; border-bottom: 1px solid color-mix(in srgb, var(--tint-border) 70%, transparent); }
 .mixer-row:last-of-type { border-bottom: none; }
@@ -1558,6 +1558,15 @@ html.big-text .donebig .tb-text b { font-size: 15.5px !important; }
 .dig-txt { color: #4B3015; text-shadow: none; }
 .iphone-now.sent { border-color: #4F8F42 !important; box-shadow: 0 3px 0 #35652C, 0 0 0 2px #9BD27A, 0 4px 8px rgba(60,110,40,.25), inset 0 1px 0 rgba(255,255,255,.6) !important; }
 .iphone-now.sent .dig-txt { color: #2C6B22; text-shadow: none; }
+.oo-title { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+html.big-text .p-name.done + .row-mixer, .phase-row[data-key="bulk"] .p-name.done + .row-mixer { display: none; } .phase-row .p-name:has(+ .row-mixer) { flex: 0 1 auto; } .row-mixer { flex-shrink: 0; margin-right: auto; }
+/* v3.18 mixer area in a deeper shade of its window */
+#autoMixBox { background: linear-gradient(180deg,#F0CDA0,#E6B884) !important; border-color: #C9945A !important; }
+#mixerPanel .mixer-box { background: linear-gradient(180deg,#EBD27C,#DDBF5C) !important; border-color: #B99A35 !important; }
+:is(#autoMixBox, #mixerPanel) :is(.oo-head, .oo-na) { color: #5A3F0C; }
+:is(#autoMixBox, #mixerPanel) .oo-row + .oo-row { border-top-color: rgba(90,63,12,.3); }
+:is(#autoMixBox, #mixerPanel) .oo-row.rest:not(.done) { background: rgba(255,255,255,.38); }
+:is(#autoMixBox, #mixerPanel) :is(.oo-title, .oo-row small, .mx-name) { color: #43336A !important; }
 /* v3.12 OONI mixing chart */
 .oo-total { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 12px; background: linear-gradient(180deg,#F6E08A,#E7C54F); border: 1px solid #D2AE3A; color: #4B3A10; line-height: 1.2; }
 .oo-total b { font-family: Georgia, serif; font-size: 15.5px; white-space: nowrap; } .oo-total span { font-size: 12px; font-weight: 600; text-align: right; }
@@ -1572,7 +1581,10 @@ html.big-text .donebig .tb-text b { font-size: 15.5px !important; }
 .oo-row .mx-unit input, .oo-row .mx-min { text-align: center; padding-left: 4px !important; }
 html.big-text .oo-head, html.big-text .oo-row { grid-template-columns: 20px minmax(0,1fr) 50px 32px 28px; column-gap: 4px; padding-left: 0; padding-right: 0; }
 .oo-head { letter-spacing: .02em !important; } html.big-text .oo-head { font-size: 9px; } html.big-text .oo-check { width: 26px; height: 26px; } html.big-text .oo-row .mx-unit input { padding-right: 13px !important; padding-left: 1px !important; } html.big-text .oo-row .mx-unit span { right: 4px; font-size: 11px; } html.big-text .oo-row .mx-name { font-size: 14px !important; }
-html.big-text .oo-total { flex-direction: column; align-items: flex-start; gap: 2px; } html.big-text #mixerHandBtn { white-space: normal; text-align: left; }
+html.big-text .oo-total { flex-direction: column; align-items: flex-start; gap: 2px; } #autoMixBox .mixer-tools { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+#autoMixBox .mx-add { width: 100%; display: flex; align-items: center; justify-content: flex-start; gap: 10px; text-align: left; padding: 6px 12px 6px 8px; box-sizing: border-box; }
+#autoMixBox .mx-add .pill-ico { width: 28px; height: 28px; margin: 0; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; background: rgba(255,255,255,.7); box-shadow: 0 1px 2px rgba(90,60,30,.2); font-weight: 700; }
+.oo-row .oo-bowl { font-weight: 700; } .oo-bowl:empty { display: none; } #autoMixBox .oo-row.rest .oo-na { font-size: 15px; } html.big-text .mixer-hand-btn { white-space: normal; text-align: left; }
 html.big-text .oo-line { grid-template-columns: 1fr; gap: 0; }
 .oo-row > small { grid-column: 2 / -1; margin: 0; font-size: 12px; font-weight: 500; line-height: 1.3; color: var(--ink); }
 .oo-na { text-align: center; font-size: 13px; font-weight: 700; color: #85700F; padding-top: 8px; }
@@ -1774,7 +1786,7 @@ html.big-text .pn-pair { zoom: 0.84; }
 
     <div style="height:1px; background:var(--line); margin:8px 4px 0;"></div>
 
-    <p class="app-copyright">&copy; 2026 Thor · Timer v3.14</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v3.18</p>
   </div>
 
   <!-- RECIPE TAB -->
@@ -1802,7 +1814,7 @@ html.big-text .pn-pair { zoom: 0.84; }
       <textarea id="recipeNotesInput" placeholder="Notes about this recipe&hellip;" style="width:100%; box-sizing:border-box; height:120px; max-height:220px; overflow-y:auto; resize:vertical; border-radius:12px; border:1px solid var(--line-strong); padding:10px 12px; font-size:15px; font-family:inherit; color:var(--ink); line-height:1.4;"></textarea>
     </div>
     <button type="button" id="recipeBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v3.14</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v3.18</p>
   </div>
 
   <!-- TESTIMONIALS TAB -->
@@ -1824,7 +1836,7 @@ html.big-text .pn-pair { zoom: 0.84; }
       </label>
     </div>
     <button type="button" id="testimonialsBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v3.14</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v3.18</p>
   </div>
 
   <!-- CALCULATOR TAB -->
@@ -1953,7 +1965,7 @@ html.big-text .pn-pair { zoom: 0.84; }
 
 
     <button type="button" id="calculatorBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v3.14</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v3.18</p>
   </div>
 
   <!-- DDT CALCULATOR TAB -->
@@ -2000,7 +2012,7 @@ html.big-text .pn-pair { zoom: 0.84; }
     </div>
 
     <button type="button" id="ddtBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v3.14</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v3.18</p>
   </div>
 
   <!-- LOAF WEIGHT CALCULATOR TAB -->
@@ -2041,7 +2053,7 @@ html.big-text .pn-pair { zoom: 0.84; }
     </div>
 
     <button type="button" id="loafWeightBackBtnBottom" title="Back to Bake" style="width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin:12px auto 0;"><span style="display:inline-block; transform:rotate(-90deg); font-size:14px; color:var(--ink);">&#9650;</span></button>
-    <p class="app-copyright">&copy; 2026 Thor · Timer v3.14</p>
+    <p class="app-copyright">&copy; 2026 Thor · Timer v3.18</p>
   </div>
 
   <button type="button" id="editCornerBox" class="edit-corner" aria-label="Editing unlocked - tap to lock"><span class="unlock-edit"><span class="ue-pen">&#9999;&#65039;</span><span class="ue-word">EDIT</span></span><span class="unlock-hint">&#128275; Tap to lock</span></button>
@@ -3430,19 +3442,6 @@ html.big-text .pn-pair { zoom: 0.84; }
     }).map((p) => {
       let rowCls = "phase-row";
       let nameCls = "p-name" + (p.completed ? " done" : "");
-      let mixerRowHtml = "";
-      if (p.key === "bulk" && !mixerHidden()) {
-        // OONI Mixer Pro sits right after Autolyse; crossed out once Bulk Fermentation starts.
-        const mc = RAINBOW_PALETTE[colorIdx % RAINBOW_PALETTE.length];
-        colorIdx++;
-        const bulkStarted = !!(p.startTime || p.timerStartedAt || p.completed);
-        mixerRowHtml = `<button class="phase-row" id="mixerToggleRow" type="button" style="background:${mc.bg}; border-color:${mc.border};">
-          <span class="phase-ico">${(typeof mixerIconSvg === "function" ? mixerIconSvg(null, "home") : PHASE_ICONS_3D.mixer)}</span><span class="serif p-name${bulkStarted ? " done" : ""}">${(typeof mixerModel === "function" ? mixerModel().name : "OONI Mixer Pro")}</span>
-          ${bulkStarted ? `<span class="check" style="color:${mc.ink};">&#9829;</span>` : ""}
-          <span class="collapse-btn" style="pointer-events:none; width:32px; height:32px; font-size:16px;">&#127838;</span>
-        </button>
-        <div class="card tinted" id="mixerPanel" style="display:none; --tint-bg:${mc.bg}; --tint-border:${mc.border}; --tb1:${mc.b1}; --tb2:${mc.b2}; --tink:${mc.tink}; --tedge:${mc.tedge};"></div>`;
-      }
       const color = RAINBOW_PALETTE[colorIdx % RAINBOW_PALETTE.length];
       colorIdx++;
       let tag = p.completed
@@ -3456,8 +3455,9 @@ html.big-text .pn-pair { zoom: 0.84; }
       }
       const colorStyle = `style="background:${color.bg}; border-color:${color.border};"`;
       const rowLabel = p.label;
-      let rowHtml = mixerRowHtml + `<button class="${rowCls}" data-key="${p.key}" ${colorStyle}>
+      let rowHtml = `<button class="${rowCls}" data-key="${p.key}" ${colorStyle}>
         ${phaseIco(p.key)}<span class="serif ${nameCls}">${rowLabel}</span>
+        ${!mixerHidden() && (p.key === "bulk" || (p.key === "autolyse" && mixSplit(mixerSteps()))) ? `<span class="phase-ico row-mixer" title="Mixer steps inside">${mixerIconSvg(null, "row_" + p.key)}</span>` : ""}
         ${durationBadge}
         ${tag}
         <span class="collapse-btn${p.open ? "" : " collapsed"}" style="pointer-events:none; width:32px; height:32px; font-size:16px;">&#127838;</span>
@@ -4092,6 +4092,8 @@ html.big-text .pn-pair { zoom: 0.84; }
       <div class="btn-row">
         <button class="pill" data-role="skip" style="flex:1;">Skip this step</button>
       </div>` : ""}
+      ${p.key === "autolyse" ? `<div class="ingredients-box mixer-box" id="autoMixBox" style="display:none;"></div>` : ""}
+      ${p.key === "bulk" ? `<div id="mixerPanel" style="display:none;"></div>` : ""}
       ${p.ingredients ? `
       <div class="ingredients-box">
         <p class="ingredients-title">Ingredients</p>
@@ -7331,7 +7333,7 @@ html.big-text .pn-pair { zoom: 0.84; }
   let MIXER_DEFAULT = mixerDefaultFor(MIXER_MODELS[0]);
   const mixerKeyFor = (m) => (m.id === "ooni" ? "sdMixerProgram" : "sdMixerProgram_" + m.id);
   const ooOpen = {}; // which info drop-downs are open
-  let mixerOpen = false, mixerAlarmLoop = null, mixerMenuOpen = false;
+  let mixerAlarmLoop = null, mixerMenuOpen = false;
   function mixerHidden() { try { return localStorage.getItem("sdMixerHidden") === "1"; } catch (e) { return false; } }
   function mixerSetHidden(h) { try { if (h) localStorage.setItem("sdMixerHidden", "1"); else localStorage.removeItem("sdMixerHidden"); } catch (e) {} }
   function mixerSteps() {
@@ -7344,60 +7346,27 @@ html.big-text .pn-pair { zoom: 0.84; }
   function mixerSetRun(r) { try { if (r) localStorage.setItem(MIXER_RUN_KEY, JSON.stringify(r)); else localStorage.removeItem(MIXER_RUN_KEY); } catch (e) {} }
   function fmtMS(ms) { const t = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); }
   function esc(v) { return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
-  function renderMixerPanel() {
-    const panel = document.getElementById("mixerPanel"); if (!panel) return;
-    panel.style.display = mixerOpen ? "flex" : "none";
-    if (!mixerOpen) return;
-    const steps = mixerSteps(), run = mixerRun();
-    let nextIdx = null; try { const nv = localStorage.getItem("sdMixerNext"); nextIdx = nv === null || nv === "" ? null : +nv; } catch (e) {}
-    const runStep = run ? steps[run.idx] : null;
-    const ooni = mixerModel().id === "ooni";
-    const mixTotal = () => {
-      const s = mixerSteps(), n = (x) => parseFloat(x.mins) || 0, f = (v) => String(Math.round(v * 10) / 10);
-      const mix = s.filter((x) => !x.rest).reduce((a, x) => a + n(x), 0), rest = s.filter((x) => x.rest).reduce((a, x) => a + n(x), 0);
-      return "<b>About " + f(mix) + " min of mixing</b>" + (rest ? "<span>plus a " + f(rest) + "-min rest</span>" : "");
-    };
-    panel.innerHTML = `
-      <button type="button" class="pill mixer-hand-btn" id="mixerHandBtn"><span class="pill-ico">&#9995;</span>Mixing by hand? Remove this step</button>
-      <div class="ingredients-box mixer-box">
-        ${ooni ? `<div class="oo-total" id="ooTotal">${mixTotal()}</div>
-        <div class="oo-head"><span>Step</span><span>Speed</span><span>Min</span><span>Done</span></div>` : ""}
-        ${ooni ? steps.map((st, i) => `
+  // v3.15: with the OONI, the steps up to the covered rest live in the Autolyse window; the rest stay in the mixer window
+  const mixSplit = (steps) => (mixerModel().id === "ooni" ? steps.findIndex((x) => x.rest) + 1 : 0);
+  // the rest time is the Autolyse "Ring after" time, so there is only one number to change
+  const autoRestMins = (st) => { const a = phases.find((x) => x.key === "autolyse"); return a && parseFloat(a.alarmMinutes) > 0 ? a.alarmMinutes : st.mins; };
+  // what goes in the bowl comes straight from the ingredient lists (Autolyse for step 1, Bulk for Levain + salt)
+  const mixFrom = (i) => { const sp = mixSplit(mixerSteps()); return !sp ? "" : i === 0 ? "autolyse" : i === sp ? "bulk" : ""; };
+  const mixBowl = (key) => {
+    const p = phases.find((x) => x.key === key), n = ((p && p.ingredients) || []).map((g) => String(g.name || "").trim()).filter(Boolean);
+    return n.length ? "In the bowl: " + n.join(", ") : "";
+  };
+  const mixRowHtml = (st, i) => `
         <div class="oo-row${st.rest ? " rest" : ""}${mixerDone[i] ? " done" : ""}" data-mix-idx="${i}">
           <span class="mx-num">${i + 1}</span>
           <div class="oo-what"><textarea class="field-input mx-name" data-mx="name" rows="1" placeholder="What to do">${esc(st.name)}</textarea></div>
           ${st.rest ? `<span class="oo-na">Rest</span>` : `<div class="mx-unit"><input class="field-input" type="text" inputmode="numeric" data-mx="speed" value="${esc(st.speed)}" placeholder="0" /><span>%</span></div>`}
-          <input class="field-input mx-min" type="text" inputmode="decimal" data-mx="mins" value="${esc(st.mins)}" placeholder="0" />
+          ${st.rest ? `<span class="oo-na" data-rest-min>${esc(autoRestMins(st))}</span>` : `<input class="field-input mx-min" type="text" inputmode="decimal" data-mx="mins" value="${esc(st.mins)}" placeholder="0" />`}
           <button type="button" class="oo-check" data-mix-check="${i}" aria-pressed="${!!mixerDone[i]}" title="${mixerDone[i] ? "Done - tap to undo" : "Tap when this step is done"}">&#10003;&#xFE0E;</button>
-          ${st.d ? `<small>${esc(st.d)}</small>` : ""}
-        </div>`).join("") : steps.map((st, i) => `
-        <div class="mixer-row" data-mix-idx="${i}">
-          <div class="mx-line1"><span class="mx-num">${i + 1}</span><textarea class="field-input mx-name" data-mx="name" rows="1" placeholder="What to do">${esc(st.name)}</textarea></div>
-          <div class="mx-line2">
-            <label>Speed</label><div class="mx-unit"><input class="field-input" type="text" inputmode="${mixerModel().unit === "%" ? "numeric" : "text"}" data-mx="speed" value="${esc(st.speed)}" />${mixerModel().unit === "%" ? "<span>%</span>" : ""}</div>
-            <label>Min</label><input class="field-input mx-min" type="text" inputmode="decimal" data-mx="mins" value="${esc(st.mins)}" />
-          </div>
-        </div>`).join("")}
-        <div class="mixer-tools">
-          <button type="button" class="pill mx-add" id="mixerMenuBtn"><span class="pill-ico">&#43;</span>Add step<span class="mx-caret">${mixerMenuOpen ? "&#9652;" : "&#9662;"}</span></button>
-          ${mixerMenuOpen ? `
-          <div class="mx-menu">
-            <button type="button" class="pill" id="mixerAddBtn"><span class="pill-ico">&#43;</span>Add a step</button>
-            ${steps.length > 1 ? `<button type="button" class="pill" id="mixerRemoveBtn"><span class="pill-ico">&minus;</span>Remove last step</button>` : ""}
-            <button type="button" class="pill" id="mixerResetBtn"><span class="pill-ico">&#8634;</span>Reset to basic</button>
-          </div>` : ""}
-        </div>
-      </div>
-      ${ooni ? `
-<details class="oo-dd oo-ready" data-oo="ready"${ooOpen.ready ? " open" : ""}><summary><span class="oo-ico">&#128064;</span><span class="serif p-name">Is the dough ready?<span class="s-sub">What to look for</span></span><span class="collapse-btn sv-arrow" aria-hidden="true"></span></summary><div class="oo-body"><p>It holds together in a <b>pumpkin shape</b>, smooth and silky. With wet hands, stretch a small piece: you can almost see through it. If it tears early, do step 5 and check again. It doesn&rsquo;t have to be perfect; the folds finish the job.</p></div></details>
-      <details class="oo-dd oo-incl" data-oo="incl"${ooOpen.incl ? " open" : ""}><summary><span class="oo-ico">&#129472;</span><span class="serif p-name">Inclusions<span class="s-sub">When and how to add them</span></span><span class="collapse-btn sv-arrow" aria-hidden="true"></span></summary><div class="oo-body"><div class="oo-line"><b>Rest</b><span>10&ndash;15 min in the bowl, lid on</span></div>
-        <div class="oo-line"><b>Mix</b><span>15% for 1&ndash;2 min, sprinkle them in</span></div>
-        <div class="oo-line"><b>Good</b><span>Cheese, jalape&ntilde;os, nuts, seeds, dried fruit, herbs</span></div>
-        <div class="oo-line"><b>Not in the mixer</b><span>Wet ones (pesto, Nutella, jam, fresh blueberries): laminate them in before final shaping</span></div></div></details>
-      <details class="oo-dd oo-after" data-oo="after"${ooOpen.after ? " open" : ""}><summary><span class="oo-ico">&#128080;</span><span class="serif p-name">After mixing<span class="s-sub">Stretch &amp; folds</span></span><span class="collapse-btn sv-arrow" aria-hidden="true"></span></summary><div class="oo-body"><p><b>1 round of stretch &amp; folds.</b> Two rounds at most.</p></div></details>
-` : `
-      <p class="phase-sub" style="margin:0;"><strong>${esc(mixerModel().name)}</strong> &middot; ${esc(mixerModel().note)}. Change any step; it&rsquo;s saved for next time. Choose another mixer in Settings.</p>`}`;
-    panel.querySelectorAll("details[data-oo]").forEach((d) => d.addEventListener("toggle", () => { ooOpen[d.getAttribute("data-oo")] = d.open; }));
+          ${mixFrom(i) ? `<small class="oo-bowl" data-mix-from="${mixFrom(i)}">${esc(mixBowl(mixFrom(i)))}</small>` : ""}
+          ${st.d ? `<small>${esc(st.rest ? "Lid on. Start the timer above." : st.d)}</small>` : ""}
+        </div>`;
+  function wireMixRows(panel) {
     panel.querySelectorAll("[data-mix-check]").forEach((b) => b.addEventListener("click", (e) => {
       e.preventDefault();
       const i = +b.getAttribute("data-mix-check"), on = !mixerDone[i];
@@ -7411,19 +7380,99 @@ html.big-text .pn-pair { zoom: 0.84; }
     const growMx = (t) => { t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; };
     panel.querySelectorAll("textarea.mx-name").forEach((t) => { growMx(t); t.addEventListener("input", () => growMx(t)); });
     panel.querySelectorAll("[data-mx]").forEach((inp) => inp.addEventListener("input", () => {
-      const row = inp.closest("[data-mix-idx]"); setTimeout(() => { const t = document.getElementById("ooTotal"); if (t) t.innerHTML = mixTotal(); }, 0); const i = +row.getAttribute("data-mix-idx");
+      const row = inp.closest("[data-mix-idx]"); const i = +row.getAttribute("data-mix-idx");
       const s2 = mixerSteps(); const k = inp.getAttribute("data-mx");
       s2[i][k] = k === "name" ? inp.value : inp.value.replace(",", ".");
       mixerSave(s2);
     }));
+  }
+  document.addEventListener("input", (ev) => {
+    if (!ev.target || !ev.target.closest || !ev.target.closest(".ingredient-name")) return;
+    setTimeout(() => document.querySelectorAll("[data-mix-from]").forEach((x) => { x.textContent = mixBowl(x.getAttribute("data-mix-from")); }), 0);
+  });
+  function renderAutoMix() {
+    const box = document.getElementById("autoMixBox"); if (!box) return;
+    if (box.contains(document.activeElement) && document.activeElement.matches("input,textarea")) return;
+    const steps = mixerSteps(), split = mixSplit(steps);
+    if (mixerHidden() || !split) { box.style.display = "none"; box.innerHTML = ""; return; }
+    box.style.display = "flex";
+    box.innerHTML = `<div class="oo-title"><span class="phase-ico">${mixerIconSvg(null, "autoin")}</span><span class="serif">${esc(mixerModel().name)}</span></div>
+      <div class="oo-head"><span>Step</span><span>Speed</span><span>Min</span><span>Done</span></div>
+      ${steps.slice(0, split).map(mixRowHtml).join("")}
+      <div class="mixer-tools">
+        <button type="button" class="pill mx-add" id="autoAddBtn"><span class="pill-ico">&#43;</span>Add step</button>
+        ${split > 2 ? `<button type="button" class="pill mx-add" id="autoRemBtn"><span class="pill-ico">&minus;</span>Remove added step</button>` : ""}
+      </div>`;
+    wireMixRows(box);
+    // an added step goes in just before the covered rest; checks move along with their steps
+    box.querySelector("#autoAddBtn").addEventListener("click", (e) => {
+      e.preventDefault(); const s2 = mixerSteps(), at = mixSplit(s2) - 1;
+      s2.splice(at, 0, { name: "", speed: 20, mins: 1 }); mixerSave(s2);
+      const d = s2.map((x, k) => !!mixerDone[k < at ? k : k - 1]); d[at] = false; mixerDone = d; snapshotSession(); renderMixerPanel();
+      const t = document.querySelector('#autoMixBox [data-mix-idx="' + at + '"] textarea'); if (t) t.focus();
+    });
+    const rem = box.querySelector("#autoRemBtn");
+    if (rem) rem.addEventListener("click", (e) => {
+      e.preventDefault(); const s2 = mixerSteps(), at = mixSplit(s2) - 2; if (at < 1) return;
+      s2.splice(at, 1); mixerSave(s2); mixerDone = mixerDone.slice(); mixerDone.splice(at, 1); snapshotSession(); renderMixerPanel();
+    });
+  }
+  document.addEventListener("input", (ev) => {
+    if (!ev.target || !ev.target.closest || !ev.target.closest('#phasePanel-autolyse [data-role="alarmMinutes"]')) return;
+    setTimeout(() => { document.querySelectorAll("#autoMixBox [data-rest-min]").forEach((x) => { x.textContent = autoRestMins({ mins: 30 }); }); }, 0);
+  });
+  function renderMixerPanel() {
+    renderAutoMix();
+    const panel = document.getElementById("mixerPanel"); if (!panel) return;
+    if (panel.contains(document.activeElement) && document.activeElement.matches("input,textarea")) return;
+    panel.style.display = mixerHidden() ? "none" : "flex";
+    if (mixerHidden()) { panel.innerHTML = ""; return; }
+    const steps = mixerSteps(), run = mixerRun();
+    let nextIdx = null; try { const nv = localStorage.getItem("sdMixerNext"); nextIdx = nv === null || nv === "" ? null : +nv; } catch (e) {}
+    const runStep = run ? steps[run.idx] : null;
+    const ooni = mixerModel().id === "ooni", split = mixSplit(steps);
+    panel.innerHTML = `
+      ${split ? "" : `<button type="button" class="pill mixer-hand-btn" id="mixerHandBtn"><span class="pill-ico">&#9995;</span>Mixing by hand? Remove this step</button>`}
+      <div class="ingredients-box mixer-box">
+        <div class="oo-title"><span class="phase-ico">${mixerIconSvg(null, "bulkin")}</span><span class="serif">${esc(mixerModel().name)}</span></div>
+        ${ooni ? `<div class="oo-head"><span>Step</span><span>Speed</span><span>Min</span><span>Done</span></div>` : ""}
+        ${ooni ? steps.map((st, i) => (i < split ? "" : mixRowHtml(st, i))).join("") : steps.map((st, i) => `
+        <div class="mixer-row" data-mix-idx="${i}">
+          <div class="mx-line1"><span class="mx-num">${i + 1}</span><textarea class="field-input mx-name" data-mx="name" rows="1" placeholder="What to do">${esc(st.name)}</textarea></div>
+          <div class="mx-line2">
+            <label>Speed</label><div class="mx-unit"><input class="field-input" type="text" inputmode="${mixerModel().unit === "%" ? "numeric" : "text"}" data-mx="speed" value="${esc(st.speed)}" />${mixerModel().unit === "%" ? "<span>%</span>" : ""}</div>
+            <label>Min</label><input class="field-input mx-min" type="text" inputmode="decimal" data-mx="mins" value="${esc(st.mins)}" />
+          </div>
+        </div>`).join("")}
+        <div class="mixer-tools">
+          <button type="button" class="pill mx-add" id="mixerMenuBtn"><span class="pill-ico">&#43;</span>Add step<span class="mx-caret">${mixerMenuOpen ? "&#9652;" : "&#9662;"}</span></button>
+          ${mixerMenuOpen ? `
+          <div class="mx-menu">
+            <button type="button" class="pill" id="mixerAddBtn"><span class="pill-ico">&#43;</span>Add a step</button>
+            ${steps.length > split + 1 ? `<button type="button" class="pill" id="mixerRemoveBtn"><span class="pill-ico">&minus;</span>Remove last step</button>` : ""}
+            <button type="button" class="pill" id="mixerResetBtn"><span class="pill-ico">&#8634;</span>Reset to basic</button>
+          </div>` : ""}
+        </div>
+      </div>
+      ${ooni ? `
+<details class="oo-dd oo-ready" data-oo="ready"${ooOpen.ready ? " open" : ""}><summary><span class="oo-ico">&#128064;</span><span class="serif p-name">Is the dough ready?<span class="s-sub">What to look for</span></span><span class="collapse-btn sv-arrow" aria-hidden="true"></span></summary><div class="oo-body"><p>It holds together in a <b>pumpkin shape</b>, smooth and silky. With wet hands, stretch a small piece: you can almost see through it. If it tears early, do the Finish step and check again. It doesn&rsquo;t have to be perfect; the folds finish the job.</p></div></details>
+      <details class="oo-dd oo-incl" data-oo="incl"${ooOpen.incl ? " open" : ""}><summary><span class="oo-ico">&#129472;</span><span class="serif p-name">Inclusions<span class="s-sub">When and how to add them</span></span><span class="collapse-btn sv-arrow" aria-hidden="true"></span></summary><div class="oo-body"><div class="oo-line"><b>Rest</b><span>10&ndash;15 min in the bowl, lid on</span></div>
+        <div class="oo-line"><b>Mix</b><span>15% for 1&ndash;2 min, sprinkle them in</span></div>
+        <div class="oo-line"><b>Good</b><span>Cheese, jalape&ntilde;os, nuts, seeds, dried fruit, herbs</span></div>
+        <div class="oo-line"><b>Not in the mixer</b><span>Wet ones (pesto, Nutella, jam, fresh blueberries): laminate them in before final shaping</span></div></div></details>
+      <details class="oo-dd oo-after" data-oo="after"${ooOpen.after ? " open" : ""}><summary><span class="oo-ico">&#128080;</span><span class="serif p-name">After mixing<span class="s-sub">Stretch &amp; folds</span></span><span class="collapse-btn sv-arrow" aria-hidden="true"></span></summary><div class="oo-body"><p><b>1 round of stretch &amp; folds.</b> Two rounds at most.</p></div></details>
+` : `
+      <p class="phase-sub" style="margin:0;"><strong>${esc(mixerModel().name)}</strong> &middot; ${esc(mixerModel().note)}. Change any step; it&rsquo;s saved for next time. Choose another mixer in Settings.</p>`}`;
+    panel.querySelectorAll("details[data-oo]").forEach((d) => d.addEventListener("toggle", () => { ooOpen[d.getAttribute("data-oo")] = d.open; }));
+    wireMixRows(panel);
     const menuBtn = panel.querySelector("#mixerMenuBtn");
     if (menuBtn) menuBtn.addEventListener("click", (e) => { e.preventDefault(); mixerMenuOpen = !mixerMenuOpen; renderMixerPanel(); });
     const add = panel.querySelector("#mixerAddBtn");
     if (add) add.addEventListener("click", (e) => { e.preventDefault(); const s2 = mixerSteps(); s2.push({ name: "", speed: 40, mins: 1 }); mixerSave(s2); mixerMenuOpen = false; renderMixerPanel(); });
     const rem = panel.querySelector("#mixerRemoveBtn");
-    if (rem) rem.addEventListener("click", (e) => { e.preventDefault(); const s2 = mixerSteps(); if (s2.length > 1) s2.pop(); mixerSave(s2); mixerDone = mixerDone.slice(0, s2.length); snapshotSession(); mixerMenuOpen = false; renderMixerPanel(); });
+    if (rem) rem.addEventListener("click", (e) => { e.preventDefault(); const s2 = mixerSteps(); if (s2.length > mixSplit(s2) + 1) s2.pop(); mixerSave(s2); mixerDone = mixerDone.slice(0, s2.length); snapshotSession(); mixerMenuOpen = false; renderMixerPanel(); });
     const hand = panel.querySelector("#mixerHandBtn");
-    if (hand) hand.addEventListener("click", (e) => { e.preventDefault(); mixerSetHidden(true); mixerOpen = false; render(); mixerPaintSetting(); });
+    if (hand) hand.addEventListener("click", (e) => { e.preventDefault(); mixerSetHidden(true); render(); mixerPaintSetting(); });
     const rst = panel.querySelector("#mixerResetBtn");
     if (rst) rst.addEventListener("click", (e) => { e.preventDefault(); mixerSave(mixerDefaultFor(mixerModel())); mixerMenuOpen = false; renderMixerPanel(); });
   }
@@ -7496,9 +7545,6 @@ html.big-text .pn-pair { zoom: 0.84; }
   });
   function mixerAfterRender() {
     mixerPaintSetting();
-    const row = document.getElementById("mixerToggleRow"); if (!row) return;
-    const ch = row.querySelector(".collapse-btn"); if (ch) ch.classList.toggle("collapsed", !mixerOpen);
-    if (!row.__wired) { row.__wired = true; row.addEventListener("click", () => { mixerOpen = !mixerOpen; renderMixerPanel(); const c = row.querySelector(".collapse-btn"); if (c) c.classList.toggle("collapsed", !mixerOpen); }); }
     renderMixerPanel();
   }
   function updateBakeLogLockUI() {
@@ -9709,7 +9755,7 @@ async function actionCreatePdfBakeLog() {
       <button type="button" class="phase-row" id="settingsBigTextBtn" style="background:#E5DDF6; border-color:#C9BCE6;"><span class="phase-ico aa-ico" aria-hidden="true"><svg viewBox="0 0 48 48" width="34" height="34"><defs><linearGradient id="aaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E78C8"/><stop offset="1" stop-color="#4E3B86"/></linearGradient></defs><text x="3" y="38" font-family="Georgia, serif" font-size="34" font-weight="700" fill="url(#aaG)" stroke="#00000022" stroke-width=".6">A</text><text x="27" y="38" font-family="Georgia, serif" font-size="22" font-weight="700" fill="url(#aaG)" stroke="#00000022" stroke-width=".5">a</text></svg></span><span class="serif p-name">Bigger text<span class="s-sub" id="settingsBigTextSub">Larger words and buttons</span></span><span class="warm-toggle" id="settingsBigTextToggle" style="width:84px; flex:none; pointer-events:none;"><span class="warm-ico">&#127838;</span><span class="warm-txt">Off</span></span></button>
       <div id="mixerPickList" class="mixer-pick-list" style="display:none;"></div>
     </div>
-    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v3.14</p>
+    <p class="app-copyright" style="margin-top:4px;">&copy; 2026 Thor · Timer v3.18</p>
   </div>
 </div>
 
@@ -9764,7 +9810,15 @@ async function actionCreatePdfBakeLog() {
     <div style="font-size:15px; color:var(--ink); line-height:1.5;">
       <p style="margin:0 0 10px; color:var(--muted);">A simple guide for this bake timer.</p>
       <div style="margin:0 0 10px; padding:10px 12px; border-radius:12px; background:var(--accent-bg, #F8E6F1); border:1px solid var(--line);">
-        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v3.14</p>
+        <p style="margin:0 0 4px; font-weight:700;">What&rsquo;s new &middot; v3.18</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">The mixer area in Autolyse and Bulk Fermentation is shaded darker so it stands out.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v3.17</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">The separate mixer button is gone from the Bake page. Its steps are now inside <strong>Bulk Fermentation</strong>; the first ones stay in Autolyse. The little mixer picture shows which buttons have mixing steps inside.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v3.16</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">The Autolyse button, and the mixing steps inside it, now show the little mixer picture, because the first OONI steps are inside.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v3.15</p>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">OONI steps 1 and 2 (Flour + water, Covered rest) are now in the <strong>Autolyse</strong> window. Each mixing step lists what goes in the bowl, taken from your ingredient lists, and <strong>Add step</strong> puts another mix in before the rest. &ldquo;Mixing by hand?&rdquo; and the total minutes are gone from the OONI; turn the mixer off in Settings. The OONI window starts at step 3, Levain + salt. The rest time follows the Autolyse &ldquo;Ring after&rdquo; minutes.</p>
+        <p style="margin:0 0 4px; font-weight:700;">v3.14</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">Removed the Mixer tips button from the OONI window.</p>
         <p style="margin:0 0 4px; font-weight:700;">v3.13</p>
         <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">The words above every box are now centered over the box, and the <strong>iPhone Clock</strong> button has a new color instead of black. It still turns green-edged after you tap it.</p>
